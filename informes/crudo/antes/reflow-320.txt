@@ -1,0 +1,18 @@
+REV claro / scrollHorizontal=false (320/320) objetivos<24px=4 ["a \"El marco\" 73x23","a \"Guía por rol\" 97x23","a \"Los 3 agentes\" 118x23","a \"Instalación\" 92x23"]
+REV claro /marco scrollHorizontal=true (516/320) objetivos<24px=0
+REV claro /roles scrollHorizontal=false (320/320) objetivos<24px=3 ["a \"Product Owner\" 129x23","a \"Developers\" 98x23","a \"Scrum Master\" 122x23"]
+OK  claro /roles/product-owner scrollHorizontal=false (320/320) objetivos<24px=0
+OK  claro /roles/developers scrollHorizontal=false (320/320) objetivos<24px=0
+OK  claro /roles/scrum-master scrollHorizontal=false (320/320) objetivos<24px=0
+REV claro /agentes scrollHorizontal=true (326/320) objetivos<24px=0
+OK  claro /instalacion scrollHorizontal=false (320/320) objetivos<24px=0
+OK  claro /no-existe scrollHorizontal=false (320/320) objetivos<24px=0
+REV oscuro / scrollHorizontal=false (320/320) objetivos<24px=4 ["a \"El marco\" 73x23","a \"Guía por rol\" 97x23","a \"Los 3 agentes\" 118x23","a \"Instalación\" 92x23"]
+REV oscuro /marco scrollHorizontal=true (516/320) objetivos<24px=0
+REV oscuro /roles scrollHorizontal=false (320/320) objetivos<24px=3 ["a \"Product Owner\" 129x23","a \"Developers\" 98x23","a \"Scrum Master\" 122x23"]
+OK  oscuro /roles/product-owner scrollHorizontal=false (320/320) objetivos<24px=0
+OK  oscuro /roles/developers scrollHorizontal=false (320/320) objetivos<24px=0
+OK  oscuro /roles/scrum-master scrollHorizontal=false (320/320) objetivos<24px=0
+REV oscuro /agentes scrollHorizontal=true (326/320) objetivos<24px=0
+OK  oscuro /instalacion scrollHorizontal=false (320/320) objetivos<24px=0
+OK  oscuro /no-existe scrollHorizontal=false (320/320) objetivos<24px=0

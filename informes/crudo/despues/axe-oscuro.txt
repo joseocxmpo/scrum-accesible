@@ -1,0 +1,45 @@
+Running axe-core 4.14.1 in chrome-headless
+
+Testing http://localhost:4173/?tema=oscuro ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+ 0 violations found!
+
+Testing http://localhost:4173/marco?tema=oscuro ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+ 0 violations found!
+
+Testing http://localhost:4173/roles?tema=oscuro ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+ 0 violations found!
+
+Testing http://localhost:4173/roles/product-owner?tema=oscuro ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+ 0 violations found!
+
+Testing http://localhost:4173/roles/developers?tema=oscuro ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+ 0 violations found!
+
+Testing http://localhost:4173/roles/scrum-master?tema=oscuro ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+ 0 violations found!
+
+Testing http://localhost:4173/agentes?tema=oscuro ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+ 0 violations found!
+
+Testing http://localhost:4173/instalacion?tema=oscuro ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+ 0 violations found!
+
+Testing http://localhost:4173/no-existe?tema=oscuro ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+ 0 violations found!
+Testing complete of 9 pages
+
+Saved file at /Users/joseocampo/Documents/MTI/scrum-accesible/informes/crudo/despues/axe-oscuro.json 
+
+Please note that only 20% to 50% of all accessibility issues can automatically be detected. 
+Manual testing is always required. For more information see:
+https://dequeuniversity.com/class/testing
+
