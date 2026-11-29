@@ -404,13 +404,13 @@ export const PRACTICAS: Practica[] = [
   },
   {
     id: "P16",
-    titulo: "Review solo con ítems que cumplen la DoD",
+    titulo: "Review solo con ítems con evidencia de la DoD",
     rol: "SM",
     elemento: "Sprint Review",
     puntoInsercion: "Sprint Review",
     tipo: "a",
     queSeHace:
-      "Antes del Review, el SM usa la checklist de Review (C3) para confirmar que cada ítem a presentar tiene la evidencia de P14. Los que no la tienen no se presentan y vuelven al Product Backlog. En el Review se muestra el estado de verificación: criterios cumplidos y hallazgos abiertos.",
+      "Antes del Review, el SM usa la checklist de Review (C3) para confirmar que cada ítem a presentar tiene la evidencia de P14. Los que no la tienen no se presentan y vuelven al Product Backlog. En el Review se muestra el estado de verificación: criterios verificados con herramientas automatizadas y revisión manual, y hallazgos pendientes. El SM no juzga la conformidad; solo comprueba que exista la evidencia.",
     criterio:
       "Evidencia observable: cero ítems presentados sin evidencia; checklist de Review completa.",
     evidencia:

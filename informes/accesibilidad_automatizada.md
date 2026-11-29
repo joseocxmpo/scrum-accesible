@@ -80,6 +80,8 @@ Hallazgo de pa11y en /marco (HTML_CodeSniffer, `WCAG2AA.Principle3.Guideline3_2.
 | /instalacion | 0 / 0 | 0 | 0 / 0 | 5 | Sin hallazgos |
 | /no-existe | 0 / 0 | 0 | 0 / 0 | 1 | Sin hallazgos |
 
+**Qué no se analizó.** Las cifras de la tabla corresponden al estado inicial de cada página. No se analizaron el contenido plegado de los `<details>` de las 19 prácticas en /marco (criterio, evidencia, respaldo, alternativa y contraargumento), los estados de los filtros de /marco (otros valores de rol, evento o artefacto y tipo, ni la lista vacía), ni el menú de tema abierto. La columna de reflow y objetivos sale de `scripts/reflow.mjs`, una comprobación propia, no de axe ni de pa11y.
+
 Advertencias de pa11y (todas de HTML_CodeSniffer; requieren juicio humano, no son errores). Totales de las 18 corridas:
 
 | Código | Total | Qué es | Situación |
@@ -91,7 +93,7 @@ Advertencias de pa11y (todas de HTML_CodeSniffer; requieren juicio humano, no so
 
 axe-core reporta, además, una frase fija: solo una parte de los problemas de accesibilidad se puede detectar automáticamente.
 
-Comprobaciones de teclado hechas con puppeteer (no sustituyen la revisión manual): el orden de Tab empieza en "Saltar al contenido", que lleva el foco a `#contenido`; todos los elementos enfocados probados muestran contorno sólido de 3 px; el menú de tema se abre con Enter, se recorre con flechas y cambia el tema; al navegar entre páginas el foco pasa al contenido principal y cambia el título del documento.
+Comprobaciones propias de teclado hechas con puppeteer (no sustituyen la revisión manual): el orden de Tab empieza en "Saltar al contenido", que lleva el foco a `#contenido`; todos los elementos enfocados probados muestran contorno sólido de 3 px; el menú de tema se abre con Enter, se recorre con flechas y cambia el tema; al navegar entre páginas el foco pasa al contenido principal y cambia el título del documento.
 
 Resultados crudos: `informes/crudo/antes/` e `informes/crudo/despues/`. Los JSON de axe (unos 4 MB cada uno) no se versionan; se regeneran con `scripts/a11y.sh`.
 
@@ -122,4 +124,10 @@ Resultados crudos: `informes/crudo/antes/` e `informes/crudo/despues/`. Los JSON
 - [ ] Espaciado de texto aumentado (interlineado, espaciado de letras y palabras): no se corta texto.
 - [ ] Contraste de las insignias, del aviso de borrador y del texto atenuado, medido a mano en ambos temas.
 - [ ] Con "reducir movimiento" activado en el sistema, el menú de tema no se anima.
-- [ ] Objetivos táctiles de al menos 24 px en un dispositivo real.
+- [ ] Abrir los `<details>` de las prácticas y cambiar los filtros de /marco, y repetir axe y pa11y en esos estados (no se analizaron).
+
+## Vuelta 1 de revisión (2026-11-29)
+
+Cambios: comandos de /instalacion alineados con la skill actualizada; P16, guía del Scrum Master y agente Developers sincronizados con las fuentes; Inicio dice "dos o más equipos piloto"; descargas copiadas de nuevo (idénticas a propuestas_skills/ salvo .gitkeep, comprobado con `diff -r`).
+
+Se repitieron axe, pa11y y `scripts/reflow.mjs` con los mismos comandos en las rutas que cambiaron (/, /marco, /roles/scrum-master, /agentes, /instalacion), en ambos temas. axe: 0 violaciones y 0 incompletos. pa11y: 0 errores; advertencias por ruta iguales a la tabla final. Reflow a 320 px: sin hallazgos en las 18 combinaciones. Resultados crudos: `informes/crudo/vuelta1/`. Sigue valiendo la sección "Qué no se analizó".

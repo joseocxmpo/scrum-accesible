@@ -1,7 +1,7 @@
 # Comandos de axe-core y pa11y verificados
 
 Fecha: 2026-11-29. Entorno: macOS 26.5.2, Node 26.13.1, npm 11.20.0, Google Chrome 158.0.8127.37.
-Verificados contra este sitio servido en local (`npx vite preview --port 4173`). Sirven para actualizar el paso 3 de la skill `verificacion-accesibilidad`, que hoy los marca como "ejemplo por verificar". Antes de usarlos en el equipo piloto, verifícalos en su entorno.
+Verificados contra este sitio servido en local (`npx vite preview --port 4173`). La skill `verificacion-accesibilidad` y `agente-developers.md` ya los incorporan (paso 3), con la marca "verificado el 2026-11-29 en macOS; puede variar según la versión de Chrome". Antes de usarlos en los equipos piloto, verifícalos en su entorno.
 
 Ningún resultado limpio de estas herramientas significa conformidad: falta la revisión manual.
 
@@ -26,7 +26,7 @@ Alternativa que sugiere el propio axe y que no se probó: `npx browser-driver-ma
 | `npx pa11y --standard WCAG2AA --runner axe --runner htmlcs <url>` | Funcionó. Corre los dos motores. |
 | `npx pa11y --standard WCAG2AA --runner axe --runner htmlcs --include-warnings --reporter json <url>` | Funcionó. Incluye advertencias que requieren juicio humano; salida JSON para adjuntar al registro C4. |
 
-## Texto propuesto para la skill (la autora decide si se cambia)
+## Texto propuesto para la skill (ya incorporado en la versión actual de la skill)
 
 ```
 - `npx @axe-core/cli <url> --chromedriver-path <ruta/al/chromedriver>` (verificado 2026-11-29 con 4.14.1; chromedriver debe tener la misma versión que Chrome: `npx @puppeteer/browsers install chromedriver@<versión>`).

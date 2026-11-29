@@ -51,7 +51,7 @@ export default function Inicio() {
         <h2 id="para-quien" className="text-2xl font-semibold">Para quién es</h2>
         <p>
           Equipos Scrum de 5 a 10 personas que desarrollan productos web y usan Jira. El marco se
-          probará con un equipo piloto. Quedan fuera de alcance SAFe, Kanban, móvil, la
+          probará con dos o más equipos piloto. Quedan fuera de alcance SAFe, Kanban, móvil, la
           sincronización total con Jira, un modelo de madurez propio y la participación de personas
           con discapacidad en la evaluación.
         </p>

@@ -39,15 +39,18 @@ cp "$DESCARGAS"/dod-retro-accesible/SKILL.md        .claude/skills/dod-retro-acc
 cp "$DESCARGAS"/registro-piloto/SKILL.md            .claude/skills/registro-piloto/
 cp "$DESCARGAS"/agentes_piloto/agente-*.md          .claude/agents/`
 
-// Comandos verificados contra este sitio (ver informes/comandos_verificados.md).
-const AXE = `# Si la versión de Chrome no coincide con la de chromedriver,
-# descarga un chromedriver de la misma versión que tu Chrome:
-npx @puppeteer/browsers install chromedriver@<versión-de-tu-Chrome>
+// Comandos como los trae la skill verificacion-accesibilidad (paso 3).
+const AXE = `# 1. Descarga un chromedriver de la misma versión que tu Chrome:
+npx @puppeteer/browsers install chromedriver@<versión> --path <carpeta>
 
-npx @axe-core/cli <url> --chromedriver-path <ruta/al/chromedriver> --exit`
+# 2. Corre axe indicando ese chromedriver (varias URL: sepáralas con espacios, no con comas):
+npx @axe-core/cli <url> --chromedriver-path <ruta/al/chromedriver>`
 const PA11Y = `npx pa11y <url>
-# Con los dos motores (axe y HTML_CodeSniffer) y avisos:
-npx pa11y --standard WCAG2AA --runner axe --runner htmlcs --include-warnings <url>`
+
+# Para usar también axe:
+npx pa11y --runner axe --runner htmlcs <url>`
+
+const MARCA = "Verificado el 2026-11-29 en macOS; puede variar según la versión de Chrome."
 
 export default function Instalacion() {
   useTituloPagina("Instalación")
@@ -119,23 +122,22 @@ export default function Instalacion() {
       <section aria-labelledby="herramientas" className="mt-10">
         <h2 id="herramientas" className="text-2xl font-semibold">Comandos de axe-core y pa11y</h2>
         <p className="mt-2">
-          La skill verificacion-accesibilidad sugiere estas herramientas. Los comandos de abajo se
-          probaron contra este sitio, servido en local (ver informes/comandos_verificados.md del
-          repositorio). Antes de usarlos en el equipo, vuelve a verificarlos en su entorno.{" "}
+          Son los mismos comandos del paso 3 de la skill verificacion-accesibilidad. Se probaron
+          contra este sitio, servido en local (ver informes/comandos_verificados.md del
+          repositorio). Verifícalos en el entorno de cada equipo.{" "}
           <code>npx</code> descarga y ejecuta código desde internet: confirma el nombre exacto del
           paquete.
         </p>
         <h3 className="mt-4 font-semibold">axe-core (CLI)</h3>
         <p className="text-sm text-muted-foreground">
-          Verificado contra este sitio el 2026-11-29 (@axe-core/cli 4.14.1). El comando corto{" "}
-          <code>npx @axe-core/cli &lt;url&gt;</code> falló porque chromedriver no coincidía con la
-          versión de Chrome; funcionó con <code>--chromedriver-path</code>.
+          <strong>{MARCA}</strong> (@axe-core/cli 4.14.1). Sin <code>--chromedriver-path</code>{" "}
+          falló porque la versión de chromedriver no coincidía con la de Chrome.
         </p>
         <Bloque>{AXE}</Bloque>
         <h3 className="mt-4 font-semibold">pa11y</h3>
         <p className="text-sm text-muted-foreground">
-          Verificado contra este sitio el 2026-11-29 (pa11y 10.0.0). Por defecto solo muestra errores
-          y usa HTML_CodeSniffer.
+          <strong>{MARCA}</strong> (pa11y 10.0.0). Funcionó tal cual; requiere el navegador que
+          descarga puppeteer. Por defecto solo muestra errores y usa HTML_CodeSniffer.
         </p>
         <Bloque>{PA11Y}</Bloque>
         <p className="mt-2">

@@ -241,7 +241,7 @@ export const GUIAS: GuiaRol[] = [
       {
         momento: "Sprint Review",
         queHaces:
-          "**P16 (a).** Antes del Review confirmas con la checklist que cada ítem a presentar trae la evidencia de la DoD. Los que no la tienen no se presentan y vuelven al Product Backlog. En el Review se muestra qué criterios se cumplieron y qué hallazgos siguen abiertos.",
+          "**P16 (a).** Antes del Review confirmas con la checklist que cada ítem a presentar trae la evidencia de la DoD. Los que no la tienen no se presentan y vuelven al Product Backlog. En el Review se muestra qué criterios se verificaron con herramientas y revisión manual, sin hallazgos pendientes, y qué hallazgos siguen abiertos (lo determinan las herramientas y la auditoría humana, no el agente).",
         comoSabes:
           "Cero ítems presentados sin evidencia. Lista de ítems devueltos al Backlog.",
       },

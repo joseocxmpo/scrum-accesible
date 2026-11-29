@@ -93,7 +93,7 @@ Respaldo: P04 es (c) PROPUESTA DE DISEÑO sin respaldo en fuentes. Responsable: 
     practicas:
       "P05 (mixta), P06 (mixta), P07 (mixta), P08 (mixta), P09 (b), P10 (c), P11 (mixta), P12 (mixta), P14 (a).",
     funcion:
-      "Preparar el paquete de verificación del ítem: subtareas, comando sugerido de la herramienta automatizada (cada comando es “ejemplo por verificar”), guía de revisión manual con teclado y lector de pantalla, y registro C4 listo para pegar. [DEP b] si se incluye P09; [DEP c] si se incluye el resumen para el Daily (P10).",
+      "Preparar el paquete de verificación del ítem: subtareas, comando sugerido de la herramienta automatizada (axe-core mediante `npx @axe-core/cli <url> --chromedriver-path <ruta>`, pa11y mediante `npx pa11y <url>`, u otra elegida por el equipo; verificados el 2026-11-29 en macOS, pueden variar según la versión de Chrome), guía de revisión manual con teclado y lector de pantalla, y registro C4 listo para pegar. [DEP b] si se incluye P09; [DEP c] si se incluye el resumen para el Daily (P10).",
     entradas: [
       "Historia con criterios (salida del agente PO).",
       "Rutas de archivos o URL local de las páginas del ítem.",
@@ -103,7 +103,7 @@ Respaldo: P04 es (c) PROPUESTA DE DISEÑO sin respaldo en fuentes. Responsable: 
       { titulo: "Subtareas para Jira, una línea cada una, con el criterio WCAG enlazado." },
       {
         titulo:
-          "Comandos sugeridos para la herramienta (la persona los ejecuta; el agente solo reporta lo que la herramienta devuelve).",
+          "Comandos sugeridos para la herramienta (la persona los ejecuta o autoriza su ejecución en Claude Code; el agente solo reporta lo que la herramienta devuelve).",
       },
       {
         titulo:
@@ -127,7 +127,7 @@ Respaldo: P10 es (c) PROPUESTA DE DISEÑO sin respaldo.`,
     skills:
       "verificacion-accesibilidad y registro-piloto. Herramientas del agente: Read, Write y Skill; sin Bash mientras la decisión 2 siga abierta.",
     limites: [
-      "No declara conformidad WCAG ni escribe “cumple” o “pasa WCAG”: solo informa lo que reporta la herramienta.",
+      "No declara conformidad WCAG ni escribe “cumple” o “pasa WCAG”: solo informa lo que reporta la herramienta y que la conformidad la deciden herramientas y auditoría humana.",
       "No marca ítems como Done.",
       "No sustituye la revisión manual: la guía la ejecuta otra persona.",
       "No supone que un informe sin errores signifique cumplimiento (las herramientas cubren subconjuntos distintos; Fuglerud et al., 2024, p. 455).",
