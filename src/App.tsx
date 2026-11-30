@@ -4,6 +4,7 @@ import { ProveedorTema } from "@/lib/tema"
 import Agentes from "@/pages/Agentes"
 import Inicio from "@/pages/Inicio"
 import Instalacion from "@/pages/Instalacion"
+import ComoSeUsa from "@/pages/ComoSeUsa"
 import Marco from "@/pages/Marco"
 import NoEncontrada from "@/pages/NoEncontrada"
 import { RolesIndice, RolGuia } from "@/pages/Roles"
@@ -22,6 +23,7 @@ export default function App() {
             <Route path="roles" element={<RolesIndice />} />
             <Route path="roles/:slug" element={<RolGuia />} />
             <Route path="agentes" element={<Agentes />} />
+            <Route path="como-se-usa" element={<ComoSeUsa />} />
             <Route path="instalacion" element={<Instalacion />} />
             <Route path="*" element={<NoEncontrada />} />
           </Route>

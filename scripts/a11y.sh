@@ -5,7 +5,7 @@ set -u
 OUT="${1:-informes/crudo}"
 BASE="${2:-http://localhost:4173}"
 mkdir -p "$OUT"
-RUTAS=(/ /marco /roles /roles/product-owner /roles/developers /roles/scrum-master /agentes /instalacion /no-existe)
+RUTAS=(/ /marco /roles /roles/product-owner /roles/developers /roles/scrum-master /agentes /como-se-usa /instalacion /no-existe)
 for tema in claro oscuro; do
   URLS=()
   for r in "${RUTAS[@]}"; do URLS+=("$BASE$r?tema=$tema"); done

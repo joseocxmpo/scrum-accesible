@@ -131,3 +131,26 @@ Resultados crudos: `informes/crudo/antes/` e `informes/crudo/despues/`. Los JSON
 Cambios: comandos de /instalacion alineados con la skill actualizada; P16, guía del Scrum Master y agente Developers sincronizados con las fuentes; Inicio dice "dos o más equipos piloto"; descargas copiadas de nuevo (idénticas a propuestas_skills/ salvo .gitkeep, comprobado con `diff -r`).
 
 Se repitieron axe, pa11y y `scripts/reflow.mjs` con los mismos comandos en las rutas que cambiaron (/, /marco, /roles/scrum-master, /agentes, /instalacion), en ambos temas. axe: 0 violaciones y 0 incompletos. pa11y: 0 errores; advertencias por ruta iguales a la tabla final. Reflow a 320 px: sin hallazgos en las 18 combinaciones. Resultados crudos: `informes/crudo/vuelta1/`. Sigue valiendo la sección "Qué no se analizó".
+
+## Página nueva /como-se-usa (2026-11-30)
+
+Cambios: página "Cómo se usa" con diagrama SVG inline de los tres agentes (versión horizontal desde 1024 px y vertical por debajo; solo una visible a la vez), leyenda con texto, descripción larga en lista ordenada, pasos 0 a 11 del flujo y recuadro de reglas clave. Enlace nuevo en la navegación entre "Los 3 agentes" e "Instalación". `/como-se-usa` se añadió a `scripts/a11y.sh` y `scripts/reflow.mjs`.
+
+Se repitieron axe, pa11y y `scripts/reflow.mjs` con los mismos comandos en las 10 rutas, en ambos temas. Resultados crudos: `informes/crudo/como-se-usa/`.
+
+| Ruta | axe: violaciones (claro / oscuro) | axe: incompletos | pa11y: errores (claro / oscuro) | pa11y: advertencias por tema | Reflow 320 px y objetivos ≥ 24 px |
+| --- | --- | --- | --- | --- | --- |
+| /como-se-usa | 0 / 0 | 37 por tema (color-contrast) | 38 / 38 (los mismos incompletos de axe que pa11y reporta como error) | 1 (`G18.Abs`, enlace de salto) | Sin hallazgos |
+| Las otras 9 rutas | 0 / 0 | 0 | 0 / 0 | sin cambios | Sin hallazgos |
+
+**Contraste del texto del diagrama (no resuelto por las herramientas).** axe no puede calcular el fondo del texto que está dentro de un SVG ("overlapped by another element"), ni con `<text>` ni con HTML en `<foreignObject>`; se probó también quitar los `rect` y `role="img"`, sin cambio. Por eso quedan como "incompletos" (axe) o "errores" (pa11y, que marca `needsFurtherReview: true`). No son violaciones confirmadas. Corrección aplicada: el texto pasó a HTML dentro de `<foreignObject>` con fondo explícito, y el indicador de botón pulsado dejó de ser un carácter de texto. Comprobación propia con puppeteer (colores calculados del navegador, fórmula de WCAG 2.x), mínimo por tipo de caja:
+
+| Fondo del texto | Claro | Oscuro |
+| --- | --- | --- |
+| Persona (`secondary`) | 16,44:1 | 14,50:1 |
+| Agente (`primary`) | 17,18:1 | 14,23:1 |
+| Skill y etiquetas de flechas (`background`) | 19,80:1 | 18,97:1 |
+| Salida (`muted`) | 18,16:1 | 14,50:1 |
+| Flechas y bordes (`foreground` sobre `background`) | 19,80:1 | 18,97:1 |
+
+Pendiente de revisión manual: medir a mano el contraste del diagrama en ambos temas; comprobar con VoiceOver y NVDA que se anuncian el título y la descripción del SVG (`role="img"`, `<title>`, `<desc>`); comprobar el diagrama en Safari (usa `<foreignObject>`); zoom al 200 % y 400 %.

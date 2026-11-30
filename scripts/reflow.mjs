@@ -2,7 +2,7 @@
 // a 320 px de ancho, ¿hay scroll horizontal de página? ¿hay objetivos interactivos de menos de 24x24 px?
 import puppeteer from "puppeteer"
 const BASE = process.argv[2] ?? "http://localhost:4173"
-const RUTAS = ["/", "/marco", "/roles", "/roles/product-owner", "/roles/developers", "/roles/scrum-master", "/agentes", "/instalacion", "/no-existe"]
+const RUTAS = ["/", "/marco", "/roles", "/roles/product-owner", "/roles/developers", "/roles/scrum-master", "/agentes", "/como-se-usa", "/instalacion", "/no-existe"]
 const browser = await puppeteer.launch()
 const page = await browser.newPage()
 await page.setViewport({ width: 320, height: 640 })

@@ -8,6 +8,7 @@ const ENLACES = [
   { a: "/marco", texto: "El marco" },
   { a: "/roles", texto: "Guía por rol" },
   { a: "/agentes", texto: "Los 3 agentes" },
+  { a: "/como-se-usa", texto: "Cómo se usa" },
   { a: "/instalacion", texto: "Instalación" },
 ]
 
