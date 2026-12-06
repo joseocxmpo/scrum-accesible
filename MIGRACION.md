@@ -87,3 +87,6 @@ Antes de integrarlo al sitio:
 - [ ] Librería (curador): banner informativo no asertivo, Select, ítem de navegación que no sea enlace, menú lateral desde la izquierda
 - [ ] Validar en la tesis la agrupación de pasos por momento (ver pendientes_para_tesis.md, 2026-12-06)
 - [ ] Cuentas reales: siguen en espera (Fase 8)
+
+## Design lab (carpeta lab/)
+App aparte (`npm run lab`, puerto 3002; `npm run build-lab` genera dist-lab/) para ver pantallas y flujos en alta fidelidad. Storybook queda solo para la librería. Su código puede ser de prueba: lo aprobado en el lab no se copia al sitio, dev lo replica en limpio en src/pages. Cómo agregar una pantalla: comentario al inicio de lab/rutas.ts.

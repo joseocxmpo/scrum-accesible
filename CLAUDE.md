@@ -48,6 +48,7 @@ Puente:
    corrección; si sigue mal, me preguntas.
 4. Trabajo en ramas, nunca directo en main. Un PR chico por componente,
    página o sincronización.
+6. Flujo de una pantalla: artefacto → lab → dev la replica en limpio en el sitio y la prueba → beta → producción.
 5. Al final dame: qué se hizo, archivos tocados, qué apruebo yo.
 
 ## Back (preparado, funciones en espera)
@@ -82,6 +83,7 @@ Puente:
 
 ## Carpetas
 - src/components/ui/     librería (Untitled UI adaptado) con sus stories
+- lab/                  design lab: pantallas en alta para explorar e iterar (npm run lab, puerto 3002); no es el sitio
 - src/components/        componentes del sitio
 - src/pages/             páginas
 - src/data/              contenido tomado de la tesis (solo sincronizador)

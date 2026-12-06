@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Design lab</title>
+    <script>
+      // Mismo criterio de tema que el sitio: ?tema=claro|oscuro, luego lo guardado, luego el sistema.
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get("tema");
+          var t = q === "claro" || q === "oscuro" ? q : localStorage.getItem("tema") || "sistema";
+          var oscuro = t === "oscuro" || (t === "sistema" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", oscuro);
+          document.documentElement.style.colorScheme = oscuro ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

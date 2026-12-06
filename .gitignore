@@ -32,3 +32,6 @@ informes/crudo/**/axe-*.json
 storybook-static
 
 storybook-static/
+
+# Design lab (build)
+dist-lab
