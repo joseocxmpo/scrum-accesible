@@ -57,8 +57,8 @@
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    /* Marca #E85002. Claro: brand-700 #C44300 con texto casi blanco (4.85:1 con oklch 0.985; 5.06:1 con blanco puro);
-       como texto sobre blanco, 5.06:1. Ver src/styles/theme.css */
+    /* Marca, claro: fondo brand-700 #C44300 con texto oklch(0.985): 4.85:1.
+       Como texto de enlace sobre blanco: 5.06:1. Tabla completa en src/styles/theme.css. */
     --primary: var(--color-brand-700);
     --primary-foreground: oklch(0.985 0 0);
     --secondary: oklch(0.97 0 0);
@@ -94,8 +94,8 @@
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.205 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    /* Oscuro: brand-600 #E85002 con texto oscuro oklch(0.145) (5.26:1); como texto sobre el fondo oscuro
-       (oklch 0.145), 5.26:1; sobre tarjetas (oklch 0.205), 4.76:1. Con texto oklch(0.205) daba 4.76:1. */
+    /* Marca, oscuro: fondo brand-600 #E85002 con texto oklch(0.145): 5.26:1.
+       Como texto de enlace: 5.26:1 sobre el fondo (oklch 0.145) y 4.76:1 sobre tarjetas (oklch 0.205). */
     --primary: var(--color-brand-600);
     --primary-foreground: oklch(0.145 0 0);
     --secondary: oklch(0.269 0 0);

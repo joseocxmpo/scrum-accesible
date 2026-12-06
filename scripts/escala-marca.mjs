@@ -23,8 +23,8 @@ const Cf={25:0.03,50:0.08,100:0.16,200:0.30,300:0.50,400:0.72,500:0.92,600:1,700
 const out={};
 for(const k in Ls){out[k]=k==600?'#E85002':k==700?'#C44300':toHex(Ls[k],o6.C*Cf[k],H)}
 console.log(JSON.stringify(out,null,1));
-const bg='#0C0E12';
+const bg='#0A0A0A'; // fondo oscuro real del sitio (neutral-950)
 for(const k in out)console.log(k,out[k],'blanco',cr(out[k],'#FFFFFF').toFixed(2),'oscuro',cr(out[k],bg).toFixed(2));
-console.log('600 vs 0C0E12 darkbtn text',cr('#E85002','#0C0E12'));
-for (const t of ['#0C0E12','#000000','#FFFFFF'])console.log('600 con',t,cr('#E85002',t).toFixed(2));
+console.log('600 vs 0A0A0A',cr('#E85002','#0A0A0A'));
+for (const t of ['#0A0A0A','#000000','#FFFFFF'])console.log('600 con',t,cr('#E85002',t).toFixed(2));
 console.log('ncolors',cr('#E85002','#FFFFFF').toFixed(2));

@@ -217,7 +217,7 @@ Zoom y contraste
 - Rama y commit: `fase-2-base`, bc83ac8 (vuelta 1 de corrección). Fecha: 2026-12-05. Sitio servido en el puerto 4174 (`npm run build` y `npx vite preview --port 4174 --strictPort`).
 - Hubo una medición previa sobre d1ee8cc con tokens de marca bajo el mínimo (texto de marca en oscuro, fondos de marca suaves); motivó la vuelta 1 y no se guarda. Esta corrida la reemplaza.
 - Herramientas: axe CLI 4.14.1 y pa11y 10.0.0 (Chrome y chromedriver 158.0.8127.108), puppeteer 25.19.0; Storybook 11.0.2, addon-a11y 11.0.2 (axe-core 4.14.1), vitest 5.1.2, playwright 1.65.2; Node 26.13.1.
-- Crudo: `informes/crudo/2026-12-05_fase2_marca_e85002/` (README.md con comandos exactos). La carpeta `informes/crudo/2026-12-05_fase2_tokens/` es de una corrida interrumpida con una paleta descartada; no se usó.
+- Crudo: `informes/crudo/2026-12-05_fase2_marca_e85002/` (README.md con comandos exactos). Hubo una corrida interrumpida con una paleta descartada (naranja de Tailwind); se borró sin entrar a Git por decisión de la autora.
 - Comparación del sitio con la corrida previa más reciente: `informes/crudo/como-se-usa/` (2026-11-30).
 
 ### Contrastes medidos (fórmula WCAG 2.x, valores resueltos por el navegador)
