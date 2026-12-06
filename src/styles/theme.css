@@ -9,31 +9,50 @@
  *  1. Tipografía: Inter variable local (@fontsource-variable/inter), sin CDN.
  *  2. Modo oscuro: el bloque `.dark-mode` pasa a `.dark`, la clase que ya usa el sitio
  *     (src/lib/tema.tsx y ?tema=claro|oscuro). Ver también el @custom-variant en untitled.css.
- *  3. Escala `brand`: naranja oficial de Untitled UI (paleta orange de Tailwind que usa su CLI,
- *     `npx untitledui init --color orange`). Esa paleta va de 50 a 950: no tiene tono 25.
- *  4. Tonos de marca elegidos para accesibilidad (contraste calculado con la fórmula de
- *     WCAG 2.2, sRGB; la revisión final la hacen axe y la persona revisora):
+ *  3. Escala `brand`: color de marca de la autora #E85002 (decisión de diseño). Es el tono 600,
+ *     el tono "sólido" por defecto de Untitled UI. La escala 25-950 es propia, no la paleta orange
+ *     de Tailwind. Método (reproducible, OKLCH con tono constante):
+ *       - Tono (hue) fijo en el de #E85002: 39.6 grados (0.6914 rad).
+ *       - 600 = #E85002 y 700 = #C44300 son anclas dadas (700 elegido para llegar a 5.06:1 con blanco).
+ *       - Luminosidad L de cada paso: 25 .985, 50 .968, 100 .935, 200 .88, 300 .81, 400 .735,
+ *         500 .665, 600 .633, 700 .559, 800 .445, 900 .36, 950 .235.
+ *       - Croma C = croma de 600 (0.1996) por un factor: 25 .03, 50 .08, 100 .16, 200 .30, 300 .50,
+ *         400 .72, 500 .92, 600 1, 700 .879, 800 .82, 900 .66, 950 .45. Si el color sale de sRGB,
+ *         se baja el croma 1% hasta que cabe. Se pasa a hex redondeando cada canal sRGB.
+ *       Resultado: 25 #FEF9F7, 50 #FFF1ED, 100 #FEE3DA, 200 #FBCBBA, 300 #F9AB90, 400 #F48761,
+ *       500 #ED622D, 600 #E85002, 700 #C44300, 800 #902E00, 900 #6B2001, 950 #3A0D00.
+ *  4. Tonos de marca por uso, con contraste calculado con la fórmula de WCAG 2.x (luminancia
+ *     relativa sRGB; la revisión final la hacen axe y la persona revisora). Mínimos: 4.5:1 texto,
+ *     3:1 componentes de interfaz y foco. Fondo oscuro del sitio: rgb(12 14 18).
  *
- *     Tono      sRGB aprox.   vs blanco   vs fondo oscuro (12 14 18)
- *     orange-500  255 105 0     2.89        6.69
- *     orange-600  245  73 0     3.60        5.37
- *     orange-700  202  53 0     5.22        3.70
- *     orange-800  159  45 0     7.37        2.62
- *     orange-900  126  42 12    9.44        2.05
+ *     Tono  hex      vs blanco   vs fondo oscuro (12 14 18)
+ *     500   #ED622D    3.29        5.87
+ *     600   #E85002    3.76        5.13
+ *     700   #C44300    5.06        3.82
+ *     800   #902E00    8.15        2.37
+ *     900   #6B2001   11.46        1.69
  *
- *     Uso en CLARO
- *       - Fondo de botón primario (bg-brand-solid): 700, texto blanco 5.22:1 (cumple 4.5).
- *         El 600 original de Untitled UI solo da 3.60:1 y NO alcanza para texto.
- *       - Hover del botón primario: 800 (7.37:1 con texto blanco).
- *       - Texto de marca sobre fondo claro (text-brand-secondary, -tertiary): 700, 5.22:1.
- *         Texto de marca hover: 800, 7.37:1. Texto de marca primario: 900, 9.44:1.
- *       - Borde de marca, anillo de foco e iconos de marca: 600, 3.60:1 (pide 3:1 para
- *         componentes de interfaz y foco). El 500 original da 2.89:1 y no alcanza.
+ *     Uso en CLARO                                         Contraste   Mínimo
+ *       - Texto blanco sobre botón primario (700)          5.06        4.5
+ *       - Texto blanco sobre hover del botón (800)         8.15        4.5
+ *       - Texto de marca (secundario, terciario) 700 sobre blanco     5.06   4.5
+ *       - Texto de marca sobre fondo de marca suave (700 sobre 50)    4.59   4.5
+ *       - Texto de marca hover (800) y primario (900) sobre blanco    8.15 y 11.46
+ *       - Borde, icono, anillo de foco y asa de slider (600) sobre blanco   3.76   3.0
+ *       - Icono de marca (600) sobre fondo de marca suave (50)         3.42   3.0
+ *       - Icono de marca (600) sobre gris claro neutral-100            3.45   3.0
  *     Uso en OSCURO
- *       - Fondo de botón primario: 700 con texto blanco, 5.22:1 (el 600 original da 3.60).
- *       - Hover del botón primario: 800 con texto blanco, 7.37:1.
- *       - Borde, foco e iconos de marca sobre fondo oscuro: 400 y 500, 8.12:1 y 6.69:1.
- *       - El texto de marca en oscuro lo define Untitled UI con neutros (no naranja).
+ *       - Texto blanco sobre botón primario (700) y hover (800)   5.06 y 8.15   4.5
+ *       - Texto de marca (600) sobre fondo (12 14 18)       5.13        4.5
+ *       - Texto de marca (600) sobre neutral-900 (superficie)  4.76     4.5
+ *       - Texto de marca hover (500) sobre fondo (12 14 18)  5.87       4.5
+ *       - Borde, icono, anillo de foco (600) sobre fondo    5.13        3.0
+ *     Texto sobre botón de marca (brand-700), ajustado respecto a Untitled UI, que daba
+ *     3.46 / 2.71 (claro) y 3.41 / 2.01 (oscuro):
+ *       - Claro: secondary_on-brand brand-25 (4.85), tertiary/quaternary brand-50 (4.59),
+ *         icono brand-200 (3.46, mínimo 3).
+ *       - Oscuro: secondary/tertiary/quaternary neutral-100 (4.64), icono neutral-300 (3.41).
+ *       Efecto: menos diferencia visual entre niveles de texto sobre el botón.
  *     Todos los tonos salen de la escala; no se inventó ningún color nuevo.
  */
 @theme {
@@ -144,17 +163,18 @@
     --color-alpha-white: rgb(255 255 255);
     --color-alpha-black: rgb(0 0 0);
 
-    --color-brand-50: var(--color-orange-50);
-    --color-brand-100: var(--color-orange-100);
-    --color-brand-200: var(--color-orange-200);
-    --color-brand-300: var(--color-orange-300);
-    --color-brand-400: var(--color-orange-400);
-    --color-brand-500: var(--color-orange-500);
-    --color-brand-600: var(--color-orange-600);
-    --color-brand-700: var(--color-orange-700);
-    --color-brand-800: var(--color-orange-800);
-    --color-brand-900: var(--color-orange-900);
-    --color-brand-950: var(--color-orange-950);
+    --color-brand-25: #FEF9F7;
+    --color-brand-50: #FFF1ED;
+    --color-brand-100: #FEE3DA;
+    --color-brand-200: #FBCBBA;
+    --color-brand-300: #F9AB90;
+    --color-brand-400: #F48761;
+    --color-brand-500: #ED622D;
+    --color-brand-600: #E85002;
+    --color-brand-700: #C44300;
+    --color-brand-800: #902E00;
+    --color-brand-900: #6B2001;
+    --color-brand-950: #3A0D00;
 
     /* LIGHT MODE VARIABLES */
 
@@ -328,9 +348,9 @@
     --color-text-quaternary: var(--color-neutral-500);
     --color-text-brand-primary: var(--color-brand-900);
     --color-text-primary_on-brand: var(--color-white);
-    --color-text-secondary_on-brand: var(--color-brand-200);
-    --color-text-tertiary_on-brand: var(--color-brand-200);
-    --color-text-quaternary_on-brand: var(--color-brand-300);
+    --color-text-secondary_on-brand: var(--color-brand-25); /* 4.85:1 sobre brand-700 */
+    --color-text-tertiary_on-brand: var(--color-brand-50); /* 4.59:1 sobre brand-700 */
+    --color-text-quaternary_on-brand: var(--color-brand-50); /* 4.59:1 sobre brand-700 */
     --color-text-brand-tertiary_alt: var(--color-brand-700);
     --color-text-error-primary_hover: var(--color-red-700);
     --color-text-brand-secondary_hover: var(--color-brand-800);
@@ -409,7 +429,7 @@
     --color-footer-button-fg: var(--color-brand-200);
     --color-footer-button-fg_hover: var(--color-white);
     --color-icon-fg-brand: var(--color-brand-600);
-    --color-icon-fg-brand_on-brand: var(--color-brand-200);
+    --color-icon-fg-brand_on-brand: var(--color-brand-200); /* 3.46:1 sobre brand-700 (icono, mínimo 3:1) */
     --color-screen-mockup-border: var(--color-neutral-900);
 
     --color-slider-handle-bg: var(--color-white);
@@ -680,25 +700,25 @@
         --color-text-secondary: var(--color-neutral-300);
         --color-text-secondary_hover: var(--color-neutral-200);
         --color-text-tertiary_hover: var(--color-neutral-300);
-        --color-text-brand-secondary: var(--color-neutral-300);
+        --color-text-brand-secondary: var(--color-brand-600);
         --color-text-placeholder: var(--color-neutral-500);
-        --color-text-brand-tertiary: var(--color-neutral-400);
+        --color-text-brand-tertiary: var(--color-brand-600);
         --color-text-editor-icon-fg: var(--color-neutral-400);
         --color-text-editor-icon-fg_active: var(--color-white);
         --color-text-quaternary: var(--color-neutral-400);
         --color-text-brand-primary: var(--color-neutral-50);
         --color-text-primary_on-brand: var(--color-neutral-50);
-        --color-text-secondary_on-brand: var(--color-neutral-300);
-        --color-text-tertiary_on-brand: var(--color-neutral-400);
-        --color-text-quaternary_on-brand: var(--color-neutral-400);
+        --color-text-secondary_on-brand: var(--color-neutral-100); /* 4.64:1 sobre brand-700 */
+        --color-text-tertiary_on-brand: var(--color-neutral-100); /* 4.64:1 sobre brand-700 */
+        --color-text-quaternary_on-brand: var(--color-neutral-100); /* 4.64:1 sobre brand-700 */
         --color-text-brand-tertiary_alt: var(--color-neutral-50);
         --color-text-error-primary_hover: var(--color-red-300);
-        --color-text-brand-secondary_hover: var(--color-neutral-200);
+        --color-text-brand-secondary_hover: var(--color-brand-500);
 
         --color-border-secondary: var(--color-neutral-800);
         --color-border-error_subtle: var(--color-red-500);
         --color-border-primary: var(--color-neutral-700);
-        --color-border-brand: var(--color-brand-400);
+        --color-border-brand: var(--color-brand-600);
         --color-border-error: var(--color-red-400);
         --color-border-tertiary: var(--color-neutral-800);
         --color-border-brand_alt: var(--color-neutral-700);
@@ -711,8 +731,8 @@
         --color-fg-success-secondary: var(--color-green-400);
         --color-fg-secondary_hover: var(--color-neutral-200);
         --color-fg-primary: var(--color-white);
-        --color-fg-brand-secondary: var(--color-brand-500);
-        --color-fg-brand-primary: var(--color-brand-500);
+        --color-fg-brand-secondary: var(--color-brand-600);
+        --color-fg-brand-primary: var(--color-brand-600);
         --color-fg-quaternary: var(--color-neutral-600);
         --color-fg-quaternary_hover: var(--color-neutral-500);
         --color-fg-error-primary: var(--color-red-500);
@@ -761,11 +781,11 @@
         --color-featured-icon-light-fg-success: var(--color-green-200);
         --color-featured-icon-light-fg-warning: var(--color-yellow-200);
         --color-focus-ring-error: var(--color-red-500);
-        --color-focus-ring: var(--color-brand-500);
+        --color-focus-ring: var(--color-brand-600);
         --color-footer-button-fg: var(--color-neutral-300);
         --color-footer-button-fg_hover: var(--color-neutral-100);
-        --color-icon-fg-brand: var(--color-neutral-400);
-        --color-icon-fg-brand_on-brand: var(--color-neutral-400);
+        --color-icon-fg-brand: var(--color-brand-600);
+        --color-icon-fg-brand_on-brand: var(--color-neutral-300); /* 3.41:1 sobre brand-700 (icono, mínimo 3:1) */
         --color-screen-mockup-border: var(--color-neutral-700);
         --color-slider-handle-bg: var(--color-fg-brand-primary);
         --color-slider-handle-border: var(--color-bg-primary);

@@ -57,8 +57,9 @@
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    /* Marca naranja: orange-700 con texto casi blanco (5.2:1); como texto sobre blanco, 5.2:1. Ver src/styles/theme.css */
-    --primary: var(--color-orange-700);
+    /* Marca #E85002. Claro: brand-700 #C44300 con texto casi blanco (4.85:1 con oklch 0.985; 5.06:1 con blanco puro);
+       como texto sobre blanco, 5.06:1. Ver src/styles/theme.css */
+    --primary: var(--color-brand-700);
     --primary-foreground: oklch(0.985 0 0);
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
@@ -69,7 +70,8 @@
     --destructive: oklch(0.577 0.245 27.325);
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    /* Anillo de foco: brand-600, 3.76:1 sobre blanco (pide 3:1). El gris anterior daba menos. */
+    --ring: var(--color-brand-600);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -92,9 +94,10 @@
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.205 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    /* Oscuro: orange-400 con texto oscuro (8.1:1); como texto sobre fondo oscuro, 8.1:1 */
-    --primary: var(--color-orange-400);
-    --primary-foreground: oklch(0.205 0 0);
+    /* Oscuro: brand-600 #E85002 con texto oscuro oklch(0.145) (5.26:1); como texto sobre el fondo oscuro
+       (oklch 0.145), 5.26:1; sobre tarjetas (oklch 0.205), 4.76:1. Con texto oklch(0.205) daba 4.76:1. */
+    --primary: var(--color-brand-600);
+    --primary-foreground: oklch(0.145 0 0);
     --secondary: oklch(0.269 0 0);
     --secondary-foreground: oklch(0.985 0 0);
     --muted: oklch(0.269 0 0);
@@ -104,7 +107,8 @@
     --destructive: oklch(0.704 0.191 22.216);
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
+    /* Anillo de foco oscuro: brand-600, 5.26:1 sobre el fondo oscuro. */
+    --ring: var(--color-brand-600);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);

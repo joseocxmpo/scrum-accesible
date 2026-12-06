@@ -3,11 +3,27 @@ import { expect, within } from 'storybook/test'
 
 /*
  * Muestra los tokens de Untitled UI que usa el sitio (src/styles/theme.css):
- * escala de marca (naranja), colores semánticos, tipografía (Inter) y radios.
+ * escala de marca (#E85002), colores semánticos, tipografía (Inter) y radios.
  * Los colores se leen de las variables CSS, no se escriben a mano.
  */
 
-const ESCALA = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const
+const ESCALA = [25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const
+
+/** Valores de la escala `brand` de theme.css, solo para mostrarlos como texto. */
+const HEX: Record<(typeof ESCALA)[number], string> = {
+  25: '#FEF9F7',
+  50: '#FFF1ED',
+  100: '#FEE3DA',
+  200: '#FBCBBA',
+  300: '#F9AB90',
+  400: '#F48761',
+  500: '#ED622D',
+  600: '#E85002',
+  700: '#C44300',
+  800: '#902E00',
+  900: '#6B2001',
+  950: '#3A0D00',
+}
 
 const SEMANTICOS: { nombre: string; variable: string }[] = [
   { nombre: 'Texto principal', variable: '--color-text-primary' },
@@ -41,8 +57,12 @@ function Panel({ oscuro = false }: { oscuro?: boolean }) {
       <h2 className="text-display-xs font-semibold">{oscuro ? 'Tema oscuro' : 'Tema claro'}</h2>
 
       <div>
-        <h3 className={titulo}>Escala de marca (naranja)</h3>
-        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-6 lg:grid-cols-11">
+        <h3 className={titulo}>Escala de marca (#E85002)</h3>
+        <p className="mb-3 text-md">
+          Color de marca: <strong>#E85002</strong> (brand-600). Botón primario y texto de marca sobre fondo claro:
+          brand-700, #C44300.
+        </p>
+        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-6 lg:grid-cols-12">
           {ESCALA.map((n) => (
             <li key={n} className="flex flex-col gap-1 text-sm">
               <span
@@ -51,6 +71,7 @@ function Panel({ oscuro = false }: { oscuro?: boolean }) {
                 aria-hidden="true"
               />
               <span>brand-{n}</span>
+              <code style={{ color: 'var(--color-text-secondary)' }}>{HEX[n]}</code>
             </li>
           ))}
         </ul>
@@ -137,7 +158,7 @@ const meta = preview.meta({
 export const Tokens = meta.story({
   render: () => <Panel />,
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByText('Escala de marca (naranja)')).toBeVisible()
+    await expect(within(canvasElement).getByText('Escala de marca (#E85002)')).toBeVisible()
   },
 })
 
