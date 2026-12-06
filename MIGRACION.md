@@ -13,10 +13,10 @@ Antes de empezar: etiqueta `v0.1` en main (estado con shadcn, citado en la tesis
 - [ ] PUERTA 1: apruebo la línea base
 
 ## Fase 2. Base de Untitled UI
-- [ ] Instalación manual para Vite (guía de Untitled UI): paquetes, theme.css, globals.css, utilidades
-- [ ] Decidir tokens: color de marca, tipografía (hoy Geist), radios
-- [ ] Unificar tema: Untitled UI + selector actual con `?tema=claro|oscuro`
-- [ ] Conectar el MCP de Untitled UI según su guía
+- [x] Instalación manual para Vite (guía de Untitled UI): paquetes, theme.css, globals.css, utilidades
+- [x] Decidir tokens: marca #E85002 (brand-600; botón #C44300), Inter, radios de Untitled UI
+- [x] Unificar tema: Untitled UI + selector actual con `?tema=claro|oscuro`
+- [x] Conectar el MCP de Untitled UI según su guía
 - [ ] PUERTA 1: apruebo tokens y tema en Storybook
 
 ## Fase 3. Componentes, uno por uno (curador-ds → qa-diseno → auditor-a11y → revisor)
