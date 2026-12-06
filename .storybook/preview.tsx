@@ -3,7 +3,7 @@ import { definePreview } from '@storybook/react-vite'
 import addonA11y from '@storybook/addon-a11y'
 import addonDocs from '@storybook/addon-docs'
 import { MemoryRouter } from 'react-router-dom'
-// Mismo CSS (Tailwind 4 y tokens) y misma fuente que usa el sitio (src/index.css importa Geist).
+// Mismo CSS (Tailwind 4 y tokens) y misma fuente que usa el sitio (src/index.css importa Inter y los tokens de Untitled UI).
 import '../src/index.css'
 
 type Tema = 'claro' | 'oscuro'

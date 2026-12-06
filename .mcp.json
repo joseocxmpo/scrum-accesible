@@ -3,6 +3,10 @@
     "storybook": {
       "type": "http",
       "url": "http://localhost:6006/mcp"
+    },
+    "untitledui": {
+      "type": "http",
+      "url": "https://www.untitledui.com/react/api/mcp"
     }
   }
 }
