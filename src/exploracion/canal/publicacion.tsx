@@ -44,7 +44,7 @@ export const PublicacionAgente = ({ p, cerrado, persona, onAprobar, onCambios, o
         {p.casoTitulo && (
           <div className="rounded-lg border border-secondary bg-(color:--color-bg-secondary) p-3">
             <p className="text-xs font-semibold text-tertiary">Caso trabajado de ejemplo</p>
-            <p className="mt-1 text-sm font-semibold text-(color:--color-text-primary)">{p.casoTitulo}</p>
+            <p className="mt-1 line-clamp-3 text-sm font-semibold text-(color:--color-text-primary)">{p.casoTitulo}</p>
             <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm text-secondary">
               {p.lineas.map((l) => (
                 <li key={l}>{l}</li>

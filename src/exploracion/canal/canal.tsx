@@ -77,12 +77,26 @@ export const CanalDelEquipo = ({
     return () => ro.disconnect()
   }, [])
 
+  // WCAG 2.4.3: al elegir un destino, el foco debe terminar en el título. Si había un panel o menú que se cierra
+  // (React Aria restaura el foco al desmontarlo, tras su animación de salida), se espera a que ya no haya
+  // ningún diálogo y entonces se enfoca el título, para que nadie lo pise.
   useEffect(() => {
-    if (enfocarTitulo.current) {
+    if (!enfocarTitulo.current) return
+    let cancelado = false
+    let intentos = 0
+    const intentar = () => {
+      if (cancelado) return
+      if (document.querySelector('[role="dialog"]') && intentos++ < 40) {
+        setTimeout(intentar, 50)
+        return
+      }
       enfocarTitulo.current = false
-      titulo.current?.focus()
+      // Un cuadro más tarde: la restauración de foco de React Aria corre al desmontar.
+      requestAnimationFrame(() => requestAnimationFrame(() => titulo.current?.focus()))
     }
-  }, [vista, hiloId])
+    intentar()
+    return () => { cancelado = true }
+  }, [vista, hiloId, menu, login, panel])
 
   const anunciar = (t: string) => {
     setAnuncio("")
@@ -171,7 +185,7 @@ export const CanalDelEquipo = ({
             {esSprint && <Hash02 aria-hidden="true" className="size-5 shrink-0 text-fg-quaternary" />}
             {txt}
           </h1>
-          <p className="text-sm text-tertiary">{desc}</p>
+          <p className="line-clamp-2 text-sm text-tertiary">{desc}</p>
         </div>
         {esSprint && !cerrado && !hilo && (
           <ButtonGroup
@@ -300,7 +314,7 @@ export const CanalDelEquipo = ({
         </div>
       )}
 
-      <main className="flex min-w-0 flex-1 flex-col">
+      <section aria-label="Contenido del canal" className="flex min-w-0 flex-1 flex-col">
         {cabecera()}
         <div role="region" aria-label="Publicaciones" tabIndex={0} className="min-h-0 flex-1 overflow-y-auto">
           {cuerpo()}
@@ -325,7 +339,7 @@ export const CanalDelEquipo = ({
             <p className="text-xs text-tertiary">El agente propone; decide la persona del rol. Las respuestas de esta demo son simuladas.</p>
           </form>
         )}
-      </main>
+      </section>
 
       {compacto && (
         <SlideoutMenu isOpen={menu} onOpenChange={setMenu} isDismissable aria-label="Navegación del canal">

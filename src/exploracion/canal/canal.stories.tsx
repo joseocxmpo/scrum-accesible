@@ -10,7 +10,16 @@ const sm: Persona = { nombre: 'Lucía Ejemplo', rol: 'SM' }
 const meta = preview.meta({
   title: 'Exploración/Canal del equipo',
   component: CanalDelEquipo,
-  parameters: { layout: 'fullscreen' },
+  parameters: {
+    layout: 'fullscreen',
+    docs: {
+      description: {
+        component:
+          'Exploración, no es una página del sitio. Los textos vienen de src/data/. La organización de cada paso del flujo en un momento del Sprint, con sus elementos de Scrum y las líneas del caso trabajado que se muestran, es de la exploración y no es contenido del marco: la autora debe aprobarla. Personas, respuestas del agente y mensajes son inventados y no se guardan.',
+      },
+    },
+  },
+  decorators: [(Story) => <main><Story /></main>],
   tags: ['exploracion'],
 })
 
@@ -198,6 +207,13 @@ export const Movil320 = meta.story({
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(cuerpo().queryByRole('dialog')).toBeNull())
     await waitFor(() => expect(abrir).toHaveFocus())
+    // Elegir un hilo desde el menú: al cerrarse, el foco debe quedar en el título del hilo (2.4.3).
+    await userEvent.click(abrir)
+    const menu = await cuerpo().findByRole('dialog', { name: 'Navegación del canal' })
+    await userEvent.click(within(menu).getByRole('button', { name: /Subtareas de verificación/ }))
+    await waitFor(() => expect(cuerpo().queryByRole('dialog')).toBeNull(), { timeout: 3000 })
+    const titulo = await c.findByRole('heading', { level: 1, name: /Sprint 4 › Sprint Planning/ })
+    await waitFor(() => expect(titulo).toHaveFocus(), { timeout: 3000 })
   },
 })
 

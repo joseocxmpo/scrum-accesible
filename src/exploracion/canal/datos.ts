@@ -43,7 +43,9 @@ export const NOMBRE_AGENTE: Record<Rol, string> = { PO: "Agente PO", Developers:
 const SLUG_ROL: Record<string, Rol> = { "product-owner": "PO", developers: "Developers", "scrum-master": "SM" }
 const CASO = Object.fromEntries(GUIAS.map((g) => [SLUG_ROL[g.slug], g.ejemplo])) as Record<Rol, (typeof GUIAS)[number]["ejemplo"]>
 
-// Mismo mapeo que la referencia funcional: momento del Sprint, elementos de Scrum y líneas del caso por paso del FLUJO.
+// ORGANIZACIÓN DE LA EXPLORACIÓN, NO ES CONTENIDO DEL MARCO: en qué momento del Sprint cae cada paso del FLUJO,
+// qué elementos de Scrum le corresponden y qué líneas del caso trabajado se muestran en cada publicación.
+// Es el mismo mapeo que usó el prototipo HTML; la autora debe aprobarlo o corregirlo. Los textos sí vienen de src/data/.
 const MOMENTO = ["Antes del primer Sprint", "Refinamiento", "Refinamiento", "Sprint Planning", "Sprint Planning", "Construcción", "Verificación", "Daily", "Antes del Review", "Sprint Review", "Retrospectiva", "Siguiente Sprint"]
 const ELEM = [["Definition of Done"], ["Product Backlog"], ["Product Backlog"], ["Sprint Planning"], ["Sprint Planning", "Sprint Backlog"], ["Sprint Backlog"], ["Incremento"], ["Daily Scrum"], ["Definition of Done"], ["Sprint Review"], ["Retrospectiva"], []]
 const CASOPASO: Record<number, [Rol, number[]]> = { 1: ["PO", [0, 1, 2, 3]], 4: ["Developers", [0]], 5: ["Developers", [1, 3]], 6: ["Developers", [2]], 8: ["Developers", [4]], 9: ["SM", [0]], 10: ["SM", [1, 2]] }
@@ -56,8 +58,6 @@ function rolesDe(txt: string): Rol[] {
   if (/\bSM\b/.test(txt)) r.push("SM")
   return r
 }
-
-export const corto = (t: string) => t.replace(/^(Historia|Ítem|Situación):\s*/, "").replace(/[“”]/g, "").slice(0, 64) + (t.length > 70 ? "…" : "")
 
 export function iniciales(p: Publicacion) {
   if (p.autores.length === 3) return "EQ"
@@ -85,7 +85,7 @@ export function armarPublicaciones(): Publicacion[] {
       id: "s" + i,
       paso: f.paso,
       titulo: f.entrega,
-      item: caso ? corto(caso.titulo) : null,
+      item: caso ? caso.titulo : null,
       momento: MOMENTO[i],
       autor,
       autores,
@@ -93,7 +93,7 @@ export function armarPublicaciones(): Publicacion[] {
       entrega: f.entrega,
       decide: f.decide,
       decidenRoles: decidenRoles.length ? decidenRoles : autores,
-      casoTitulo: caso ? corto(caso.titulo) : null,
+      casoTitulo: caso ? caso.titulo : null,
       lineas,
       practicas: [...ids].filter((x) => PRACTICAS.some((p) => p.id === x)).sort(),
       estado: "pend" as Estado,
