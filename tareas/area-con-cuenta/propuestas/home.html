@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuestas: inicio del área con cuenta</title>
+<style>
+/* Tokens copiados de src/styles/theme.css (escala Untitled, marca #E85002) y de la escala neutral/green de Tailwind que usa el tema.
+   Claro: bg-primary white, bg-secondary neutral-50, bg-tertiary neutral-100, text-primary neutral-900, text-secondary neutral-700,
+   text-tertiary neutral-600, border-primary neutral-300, border-secondary neutral-200, text-brand brand-700 #C44300, bg-brand-primary brand-50,
+   bg-brand-solid brand-700, fg-brand brand-600 #E85002. Oscuro: bg-primary neutral-950, bg-secondary neutral-900, text-primary neutral-50, etc. */
+.app{
+  --bg:#ffffff;--bg2:#fafafa;--bg3:#f5f5f5;--bg4:#e5e5e5;
+  --t1:#171717;--t2:#404040;--t3:#525252;
+  --b1:#d4d4d4;--b2:#e5e5e5;
+  --ctl:#737373; /* neutral-500: token existente (text-placeholder); no es un token de borde */
+  --brt:#C44300;--brbg:#FFF1ED;--solid:#C44300;--brfg:#E85002;--brbd:#FBCBBA;
+  --ok:#00a63e;
+  --shadow-xs:0px 1px 2px rgba(0,0,0,.05);--shadow-sm:0px 1px 3px rgba(0,0,0,.1),0px 1px 2px -1px rgba(0,0,0,.1);
+  --r:8px;--rc:12px; /* radios por defecto de Tailwind (no redefinidos en theme.css) */
+}
+.app[data-tema="oscuro"]{
+  --bg:#0a0a0a;--bg2:#171717;--bg3:#262626;--bg4:#404040;
+  --t1:#fafafa;--t2:#d4d4d4;--t3:#a1a1a1;
+  --b1:#404040;--b2:#262626;--ctl:#a1a1a1;
+  --brt:#F48761;--brbg:#3A0D00;--solid:#C44300;--brfg:#E85002;--brbd:#6B2001;
+  --ok:#05df72;
+}
+*{box-sizing:border-box}
+html{font-family:"Inter Variable","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{margin:0;background:#f5f5f5;color:#171717;font-size:14px;line-height:20px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #E85002;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---- Panel de control de la propuesta (fuera del producto) ---- */
+.ctl{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #d4d4d4;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.ctl h1{font-size:14px;line-height:20px;margin:0;font-weight:600}
+.grp{display:flex;align-items:center;gap:6px}
+.grp>span{font-size:12px;color:#525252}
+.seg{display:inline-flex;border:1px solid #737373;border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:4px 10px;min-height:28px;font-size:13px;color:#404040;border-right:1px solid #d4d4d4}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:#171717;color:#fff;font-weight:600}
+.seg button:focus-visible{outline-offset:-2px}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.ref{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#404040}
+.ref b{color:#171717}
+.opt-head{margin:8px 0 8px}
+.opt-head h2{font-size:18px;line-height:28px;margin:0}
+.opt-head p{margin:2px 0;color:#404040;max-width:80ch}
+.opt-head .insp{color:#525252;font-size:13px}
+.stage{display:flex;justify-content:center;background:#e5e5e5;border-radius:12px;padding:16px;overflow:auto}
+.stage.t-oscuro{background:#262626}
+.notas{margin-top:16px;background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:12px 16px;font-size:13px}
+.notas h3{margin:0 0 6px;font-size:14px}
+.notas table{border-collapse:collapse;width:100%;font-size:12px}
+.notas th,.notas td{border-bottom:1px solid #e5e5e5;padding:3px 6px;text-align:left;vertical-align:top}
+.notas td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.notas .bad{color:#b42318;font-weight:600}
+.notas .ok{color:#171717}
+.notas code{font-size:12px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:800px){.cols{grid-template-columns:1fr}}
+
+/* ---- El producto (cada opción) ---- */
+.app{background:var(--bg);color:var(--t1);width:100%;max-width:1100px;border:1px solid var(--b1);border-radius:var(--rc);box-shadow:var(--shadow-sm);overflow:hidden;position:relative;min-height:620px}
+.app.w375{width:375px;max-width:375px}
+.app.w320{width:320px;max-width:320px}
+.app button{border-radius:var(--r)}
+.app h2,.app h3,.app h4,.app p{margin:0}
+.app svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.app svg.i.s{width:14px;height:14px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.muted{color:var(--t3)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;font-size:14px;font-weight:600;border:1px solid var(--b1);background:var(--bg);color:var(--t1);box-shadow:var(--shadow-xs)}
+.btn:hover{background:var(--bg3)}
+.btn.pri{background:var(--solid);border-color:var(--solid);color:#fff}
+.btn.pri:hover{filter:brightness(.92)}
+.btn.sm{min-height:28px;padding:0 8px;font-size:13px}
+.btn.ghost{border-color:transparent;box-shadow:none;background:transparent;color:var(--brt)}
+.ghostbtn{border:0;background:transparent;color:var(--brt);font-weight:600;padding:4px 6px;min-height:28px}
+.ghostbtn:hover{text-decoration:underline}
+.chip{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 6px;font-size:12px;font-weight:500;border:1px solid var(--b1);border-radius:6px;color:var(--t2);background:var(--bg2);white-space:nowrap}
+.chip.br{color:var(--brt);background:var(--brbg);border-color:var(--brbd)}
+.pid{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--t3);width:32px;flex:none}
+.avatar{width:24px;height:24px;border-radius:999px;background:var(--brbg);color:var(--brt);border:1px solid var(--brbd);font-size:11px;font-weight:600;display:grid;place-items:center;flex:none}
+.bar{height:6px;border-radius:99px;background:var(--bg4);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--brfg);border-radius:99px}
+.ck{width:16px;height:16px;border:1.5px solid var(--ctl);border-radius:4px;display:grid;place-items:center;flex:none;background:var(--bg)}
+.ck.on{background:var(--solid);border-color:var(--solid);color:#fff}
+.ck svg{width:12px;height:12px}
+.rd{width:16px;height:16px;border:1.5px solid var(--ctl);border-radius:99px;flex:none;display:grid;place-items:center}
+.rd.on{border-color:var(--brfg)}
+.rd.on::after{content:"";width:8px;height:8px;border-radius:99px;background:var(--brfg)}
+.ring{width:16px;height:16px;border:1.5px dashed var(--ctl);border-radius:99px;flex:none}
+.okc{color:var(--ok)}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.box{border:1px solid var(--b2);border-radius:var(--rc);background:var(--bg);box-shadow:var(--shadow-xs)}
+.sec-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--t3);padding:0 0 6px}
+.kv{font-size:12px;font-weight:600;color:var(--t3);margin-bottom:2px}
+.det{background:var(--bg2);border:1px solid var(--b2);border-radius:var(--r);padding:10px 12px;display:grid;gap:10px;margin:2px 0 6px}
+.det p{color:var(--t2)}
+.nota-i{font-size:12px;color:var(--t3)}
+
+/* Instalación (compartido) */
+.inst{display:grid;gap:8px}
+.inst .file{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border:1px solid var(--b1);border-radius:var(--r);background:var(--bg);flex-wrap:wrap}
+.inst .file .mono{overflow-wrap:anywhere}
+
+/* ===== A: Mi Sprint hoy ===== */
+.A{display:grid;grid-template-columns:200px 1fr;min-height:620px}
+.A .side{background:var(--bg2);border-right:1px solid var(--b2);padding:10px 8px;display:flex;flex-direction:column;gap:2px}
+.A .who{display:flex;gap:8px;align-items:center;padding:4px 6px 10px}
+.A .who b{display:block;font-size:13px;line-height:16px}
+.A .who span{font-size:12px;color:var(--t3);display:block}
+.A .nav{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 8px;border:0;background:transparent;color:var(--t2);text-align:left;font-size:14px;width:100%}
+.A .nav:hover{background:var(--bg3)}
+.A .nav[aria-current="page"]{background:var(--bg3);color:var(--t1);font-weight:600}
+.A .nav .i{color:var(--t3)}
+.A .spacer{flex:1}
+.A .main{padding:0;min-width:0}
+.A .top{height:44px;border-bottom:1px solid var(--b2);display:flex;align-items:center;gap:8px;padding:0 16px}
+.A .top h2{font-size:14px;line-height:20px;font-weight:600}
+.A .body{padding:12px 16px 20px;display:grid;gap:14px}
+.A .strip{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px}
+.A .strip button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--b1);background:var(--bg);font-size:13px;color:var(--t2);white-space:nowrap;flex:none}
+.A .strip button[aria-pressed="true"]{background:var(--brbg);border-color:var(--brbd);color:var(--brt);font-weight:600}
+.A .strip .dot{width:6px;height:6px;border-radius:99px;background:var(--brfg)}
+.A .rows{border:1px solid var(--b2);border-radius:var(--rc);box-shadow:var(--shadow-xs);overflow:hidden}
+.A .rowh{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;background:var(--bg2);border-bottom:1px solid var(--b2);font-size:12px;font-weight:600;color:var(--t3)}
+.A .row{width:100%;border:0;border-radius:0!important;background:var(--bg);display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 12px;text-align:left;border-bottom:1px solid var(--b2)}
+.A .row:hover{background:var(--bg2)}
+.A .row .ti{flex:1;min-width:0;font-weight:500;overflow-wrap:anywhere}
+.A .row .ag{display:flex;gap:4px;flex:none}
+.A .rowwrap:last-child .row{border-bottom:0}
+.A .rowwrap .detw{padding:0 12px 6px 54px;background:var(--bg)}
+.A .acc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.A .acc a,.A .acc button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--b2);border-radius:var(--rc);background:var(--bg);text-align:left;box-shadow:var(--shadow-xs)}
+.A .acc button:hover{background:var(--bg2)}
+.A .step{border-bottom:1px solid var(--b2)}
+.A .step:last-child{border-bottom:0}
+.A .stephead{width:100%;display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border:0;background:transparent;text-align:left;border-radius:0!important}
+.A .stephead:hover{background:var(--bg2)}
+.A .stepbody{padding:2px 12px 12px 38px;display:grid;gap:10px}
+.A .tabbar{display:none}
+.A.narrow{grid-template-columns:1fr}
+.A.narrow .side{display:none}
+.A.narrow .tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:sticky;bottom:0;background:var(--bg2);border-top:1px solid var(--b2)}
+.A.narrow .tabbar button{border:0;background:transparent;border-radius:0;min-height:48px;display:grid;place-items:center;gap:0;font-size:12px;color:var(--t3);padding:4px}
+.A.narrow .tabbar button[aria-current="page"]{color:var(--brt);font-weight:600}
+.A.narrow .body{padding:12px}
+.A.narrow .row{flex-wrap:wrap}
+.A.narrow .row .ag{width:100%;padding-left:42px}
+.A.narrow .rowwrap .detw{padding-left:12px}
+.A.narrow .acc{grid-template-columns:1fr}
+
+/* ===== B: Guía por fase y rol ===== */
+.B .tb{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;background:var(--bg2);border-bottom:1px solid var(--b2);flex-wrap:wrap}
+.B .logo{display:flex;align-items:center;gap:8px;font-weight:600}
+.B .logo i{width:20px;height:20px;border-radius:6px;background:var(--solid);display:block}
+.B .tabs{display:flex;gap:2px;margin-left:8px}
+.B .tabs button{border:0;background:transparent;min-height:32px;padding:0 10px;color:var(--t2);font-size:14px}
+.B .tabs button[aria-current="page"]{background:var(--bg3);color:var(--t1);font-weight:600}
+.B .tb .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.B .ph{padding:14px 16px 10px;border-bottom:1px solid var(--b2)}
+.B .ph h2{font-size:16px;line-height:24px;font-weight:600}
+.B .ph p{color:var(--t2)}
+.B .grid{display:grid;grid-template-columns:232px 1fr;min-height:480px}
+.B .phases{border-right:1px solid var(--b2);padding:8px;display:flex;flex-direction:column;gap:2px;background:var(--bg)}
+.B .phases button{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 8px;border:0;background:transparent;text-align:left;color:var(--t2);width:100%}
+.B .phases button:hover{background:var(--bg3)}
+.B .phases button[aria-current="step"]{background:var(--brbg);color:var(--brt);font-weight:600}
+.B .num{width:20px;height:20px;border-radius:99px;border:1.5px solid var(--ctl);display:grid;place-items:center;font-size:11px;font-weight:600;flex:none;color:var(--t2)}
+.B .phases button[aria-current="step"] .num{border-color:var(--brfg);color:var(--brt)}
+.B .phases .sub{display:block;font-size:12px;font-weight:400;color:var(--t3)}
+.B .phases button[aria-current="step"] .sub{color:var(--brt)}
+.B .doc{padding:16px;display:grid;gap:14px;align-content:start;min-width:0}
+.B .doc h3{font-size:16px;line-height:24px}
+.B .pr{border:1px solid var(--b2);border-radius:var(--rc);box-shadow:var(--shadow-xs);background:var(--bg)}
+.B .pr header{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--b2);min-height:40px}
+.B .pr header b{font-weight:600;overflow-wrap:anywhere;flex:1}
+.B .pr .pb{padding:10px 12px;display:grid;gap:10px}
+.B .pr .pb p{color:var(--t2)}
+.B .agentbox{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:var(--r);background:var(--brbg);border:1px solid var(--brbd)}
+.B .agentbox .kv{color:var(--brt)}
+.B .wiz{max-width:640px;margin:0 auto;padding:20px 16px;display:grid;gap:14px}
+.B .stepper{display:flex;gap:6px;align-items:center}
+.B .stepper .sg{flex:1}
+.B .stepper .sg .bar{height:4px;border-radius:2px}
+.B .stepper .sg.cur .bar{background:var(--bg4)}
+.B .stepper .sg small{display:block;margin-top:4px;font-size:12px;color:var(--t3)}
+.B .stepper .sg.cur small{color:var(--t1);font-weight:600}
+.B .stepper .sg.dn .bar>i{width:100%}
+.B .stepper .sg.cur .bar>i{width:50%}
+.B .stepper .sg .bar>i{width:0}
+.B .rolopt{display:flex;gap:10px;align-items:center;min-height:40px;padding:6px 10px;border:1px solid var(--b1);border-radius:var(--r);width:100%;text-align:left;background:var(--bg)}
+.B .rolopt[aria-checked="true"]{border-color:var(--brfg);background:var(--brbg)}
+.B .actions{display:flex;justify-content:space-between;gap:8px}
+.B.narrow .grid{grid-template-columns:1fr}
+.B.narrow .phases{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--b2)}
+.B.narrow .phases button{flex:none;width:auto;white-space:nowrap;min-height:36px}
+.B.narrow .phases .sub{display:none}
+.B.narrow .tb{padding:4px 12px}
+.B.narrow .tabs{margin-left:0;width:100%;order:3;overflow-x:auto}
+.B.narrow .doc{padding:12px}
+
+/* ===== C: Checklist del rol y panel del agente ===== */
+.C .hd{padding:14px 16px 0;border-bottom:1px solid var(--b2)}
+.C .hd .l1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.C .hd h2{font-size:16px;line-height:24px;font-weight:600}
+.C .hd .l1 .r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.C .tabs{display:flex;gap:16px;margin-top:6px}
+.C .tabs button{border:0;border-bottom:2px solid transparent;border-radius:0!important;background:transparent;min-height:36px;padding:0 2px;color:var(--t2);font-size:14px}
+.C .tabs button[aria-current="page"]{border-bottom-color:var(--brfg);color:var(--t1);font-weight:600}
+.C .cols2{display:grid;grid-template-columns:1fr 288px;gap:16px;padding:16px;align-items:start}
+.C .main{display:grid;gap:12px;min-width:0}
+.C .rail{display:grid;gap:12px}
+.C .card{border:1px solid var(--b2);border-radius:var(--rc);box-shadow:var(--shadow-xs);background:var(--bg)}
+.C .card>header{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-bottom:1px solid var(--b2);font-weight:600}
+.C .card>header .r{margin-left:auto}
+.C .card .cb{padding:10px 12px;display:grid;gap:8px}
+.C .item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:transparent;border-radius:0!important;padding:8px 12px;min-height:40px;border-bottom:1px solid var(--b2)}
+.C .item:last-child{border-bottom:0}
+.C .item:hover{background:var(--bg2)}
+.C .item .ck{margin-top:2px}
+.C .item.now{box-shadow:inset 3px 0 0 var(--brfg)}
+.C .item.done .tx{color:var(--t3);text-decoration:line-through}
+.C .evs{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--b2)}
+.C .evs button{flex:none;height:28px;padding:0 10px;border:1px solid var(--b1);background:var(--bg);font-size:13px;color:var(--t2);display:inline-flex;gap:6px;align-items:center}
+.C .evs button[aria-pressed="true"]{background:var(--brbg);border-color:var(--brbd);color:var(--brt);font-weight:600}
+.C .out{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--b2);font-size:13px}
+.C .out:last-child{border-bottom:0}
+.C .out span{flex:1;overflow-wrap:anywhere}
+.C .grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.C .tile{border:1px solid var(--b2);border-radius:var(--r);padding:8px 10px;background:var(--bg2)}
+.C .tile b{font-size:13px;display:block}
+.C .tile span{font-size:12px;color:var(--t3);display:block}
+.C.narrow .cols2{grid-template-columns:1fr;padding:12px}
+.C.narrow .hd{padding:12px 12px 0}
+.C.narrow .tabs{gap:10px;overflow-x:auto}
+
+/* conmutador de ancho: texto en cuadros con 375 */
+.app.w375 .grid3,.app.w320 .grid3{grid-template-columns:1fr}
+</style>
+</head>
+<body>
+
+<div class="ctl" role="group" aria-label="Controles de la propuesta">
+  <h1>Inicio del área con cuenta</h1>
+  <div class="grp" role="group" aria-label="Opción"><span>Opción</span><div class="seg" id="c-opt"></div></div>
+  <div class="grp" role="group" aria-label="Estado"><span>Estado</span><div class="seg" id="c-est"></div></div>
+  <div class="grp" role="group" aria-label="Rol"><span>Rol</span><div class="seg" id="c-rol"></div></div>
+  <div class="grp" role="group" aria-label="Tema"><span>Tema</span><div class="seg" id="c-tema"></div></div>
+  <div class="grp" role="group" aria-label="Ancho"><span>Ancho</span><div class="seg" id="c-ancho"></div></div>
+</div>
+
+<main class="wrap">
+  <section class="ref" aria-labelledby="ref-t">
+    <h2 id="ref-t" style="font-size:14px;margin:0 0 4px">Referencia: lo que hay hoy</h2>
+    <p style="margin:0">El lab <b>/canal</b> es un listado de &ldquo;publicaciones&rdquo; para aprobar. Fue rechazado: enorme, poco intuitivo, sin propósito (brief). No se usa como base; estas tres opciones parten de otra pregunta: <b>qué necesita la persona según en qué punto está</b> (R1 primera vez, R2 durante el Sprint).</p>
+    <p style="margin:6px 0 0" class="nota-i">Datos: Marisol Ejemplo (persona inventada), &ldquo;Equipo piloto&rdquo; y &ldquo;Sprint 4&rdquo; son simulados. Prácticas, eventos, roles y agentes salen de <span class="mono">src/data/</span> con sus textos. Íconos: trazos simplificados al estilo de <span class="mono">@untitledui/icons</span> (sustituir por los reales al implementar). Los botones de descarga no descargan en esta maqueta.</p>
+  </section>
+
+  <div class="opt-head" id="opt-head"></div>
+  <div class="stage" id="stage"><div id="app"></div></div>
+  <div class="notas" id="notas"></div>
+</main>
+
+<script>
+/* ================= DATOS (copiados de src/data/, textos exactos) ================= */
+const ROLES=[{id:"PO",nombre:"Product Owner",ag:"po"},{id:"Developers",nombre:"Developers",ag:"developers"},{id:"SM",nombre:"Scrum Master",ag:"sm"}];
+const RESP={PO:{total:4,txt:"Que cada historia con pantalla llegue a la Planning diciendo qué barreras podría tener y con criterios de aceptación de accesibilidad que se puedan comprobar, y que los problemas encontrados entren al Product Backlog y se ordenen como cualquier otro trabajo."},
+Developers:{total:9,txt:"Construir cada ítem de modo que se pueda comprobar que es accesible, y no marcar nada como Done sin la evidencia que exige la DoD: informe de herramienta automática, revisión manual hecha por otra persona y, si un agente de IA propuso algo, revisión humana de esa propuesta."},
+SM:{total:6,txt:"Que la accesibilidad quede escrita en la Definition of Done (la DoD, la lista de lo que significa “terminado”), que los eventos tengan un recordatorio corto, que se retiren los impedimentos y que cada Retrospectiva use datos para decidir una mejora."}};
+const AGENTE={PO:{nombre:"Agente PO",archivo:"agente-po.md",skill:"historia-accesible",proposito:"Que cada ítem con interfaz llegue a la Planning con necesidad de accesibilidad y criterios de aceptación verificables, y que los hallazgos pendientes se conviertan en ítems del Backlog."},
+Developers:{nombre:"Agente Developers",archivo:"agente-developers.md",skill:"verificacion-accesibilidad",proposito:"Acompañar la construcción y la verificación para que cada ítem llegue a Done con evidencia: subtareas, herramienta automática, guía de revisión manual y registro."},
+SM:{nombre:"Agente SM",archivo:"agente-sm.md",skill:"dod-retro-accesible",proposito:"Mantener la DoD accesible, controlar que solo se presente lo que tiene evidencia y alimentar la Retrospectiva con datos y una acción de mejora."}};
+const COMP=[["C1","DoD accesible"],["C2","Plantilla de historia con criterios POUR"],["C3","Checklists por evento"],["C4","Registro de verificación por ítem"],["C5","Etiqueta de Jira “accesibilidad”"],["C6","Regla “el agente propone, el rol decide”"],["C7","Línea base de diagnóstico (opcional, ver D9)"]];
+const P={
+P01:{t:"Necesidad de accesibilidad en la historia",tipo:"b",q:"Al refinar un ítem que cambia la interfaz, el PO completa la línea “Necesidad de accesibilidad” de la plantilla C2. Describe las barreras posibles para los usuarios finales con discapacidad a quienes está dirigido el ítem. Son destinatarios descritos en la historia (descripción o persona ficticia), no participantes de la evaluación. No se recluta a nadie.",ev:"Campo “Necesidad de accesibilidad” en el ítem de Jira.",ag:"Historia en plantilla C2"},
+P02:{t:"Criterios de aceptación de accesibilidad por ítem",tipo:"b",q:"Cada ítem con interfaz lleva criterios de aceptación de accesibilidad, redactados de forma verificable y agrupados por Perceptible, Operable, Comprensible y Robusto (plantilla C2). Cada criterio cita un criterio WCAG de la Parte 4 con Estado “ficha”, hasta que se apruebe WCAG 2.2.",ev:"Plantilla C2 completa en el ítem de Jira.",ag:"Historia en plantilla C2"},
+P03:{t:"Hallazgos de accesibilidad como ítems ordenados",tipo:"mixta",q:"Cada hallazgo de accesibilidad que no se resuelve dentro del Sprint (de herramienta, revisión manual o auditoría externa) se registra como ítem del Product Backlog con la etiqueta C5 y el criterio WCAG fallado. El PO lo ordena junto con el resto.",ev:"Filtro “accesibilidad” del tablero de Jira, con orden visible.",ag:"Ítem de hallazgo: título, criterio WCAG fallado o “por verificar”, etiqueta accesibilidad y la línea “Respaldo: P03 mixta (que el PO ordene es diseño)”."},
+P04:{t:"Verificación de preparación en Sprint Planning",tipo:"c",q:"Antes de seleccionar un ítem con interfaz, el PO usa la checklist de Planning (C3) para confirmar que el ítem trae criterios de P02. Si faltan, se completan en la propia Planning o el ítem queda para otro Sprint por acuerdo del equipo.",ev:"Checklist de Planning (C3) registrada en el ticket o página del Sprint.",ag:"Checklist de Planning (C3) para pegar en el ticket del Sprint"},
+P05:{t:"Tareas de accesibilidad en el Sprint Backlog",tipo:"mixta",q:"Para cada ítem seleccionado, los Developers crean tareas de implementación y de verificación de accesibilidad (P07 y P08) enlazadas a los criterios de P02.",ev:"Subtareas en Jira.",ag:"Subtareas para Jira, una línea cada una, con el criterio WCAG enlazado."},
+P06:{t:"Anotaciones de accesibilidad en el diseño",tipo:"mixta",q:"Quien diseña un ítem entrega el diseño con anotaciones de accesibilidad (orden de foco, nombre accesible de controles, contraste, mensajes de error). Otra persona del equipo las revisa antes de implementar. Los diseñadores se consideran Developers (ver D6).",ev:"Archivo de diseño con anotaciones, enlazado al ítem.",ag:null},
+P07:{t:"Verificación automatizada por ítem",tipo:"mixta",q:"Antes de pasar un ítem a revisión, quien lo implementó ejecuta la herramienta automática de análisis WCAG que eligió el equipo sobre las páginas o componentes del ítem. Corrige o registra cada hallazgo (P03).",ev:"Informe adjunto al ítem (C4).",ag:"Comandos sugeridos para la herramienta (la persona los ejecuta o autoriza su ejecución en Claude Code; el agente solo reporta lo que la herramienta devuelve)."},
+P08:{t:"Revisión manual por ítem",tipo:"mixta",q:"Una persona distinta de quien implementó el ítem lo revisa con teclado y un lector de pantalla, contra los criterios de aceptación (P02) y los criterios manuales de la Parte 4. Registra aprobado o hallazgos.",ev:"Registro de verificación C4.",ag:"Guía de revisión manual: pasos con teclado (Tab, Shift+Tab, Enter, Esc) y lector de pantalla, ligados a cada criterio de aceptación; aviso de que la revisa otra persona."},
+P10:{t:"Estado de accesibilidad en el Daily Scrum",tipo:"c",q:"En el Daily, los Developers mencionan solo los hallazgos de accesibilidad abiertos que bloquean un ítem y los ajustes necesarios al Sprint Backlog. El tablero muestra con la etiqueta C5 los ítems con hallazgo abierto.",ev:"Tablero de Jira con etiquetas y tareas.",ag:"Texto de una línea para el Daily"},
+P11:{t:"Revisión humana de lo producido por un agente de IA",tipo:"mixta",q:"Todo texto alternativo, etiqueta, código o resultado de verificación propuesto por un agente de IA lo revisa y aprueba una persona antes de marcar el ítem como Done. La conformidad se decide con herramientas y revisión manual, no con el agente.",ev:"Registro de verificación C4.",ag:"Sugerencias de corrección (código o texto alternativo) marcadas “propuesta de IA: requiere revisión humana”."},
+P12:{t:"Verificación del Incremento sobre una muestra de flujos",tipo:"mixta",q:"Antes del Review, los Developers verifican el Incremento integrado, no solo los ítems nuevos, sobre una muestra definida de páginas y flujos críticos. Usan herramienta y revisión manual y registran el resultado.",ev:"Registro C4 del Incremento.",ag:"Registro C4 en tabla Markdown"},
+P13:{t:"Criterios de accesibilidad en la DoD",tipo:"a",q:"El SM facilita que el equipo Scrum agregue a su DoD, como mínimo: los criterios WCAG aplicables (Parte 4; mientras WCAG 2.2 no esté aprobada, los de Estado “ficha”), la verificación automatizada sin errores abiertos (P07), la revisión manual registrada (P08) y la revisión humana de las salidas de IA (P11). Si la organización ya tiene una DoD, estos ítems se suman.",ev:"DoD versionada (C1).",ag:"DoD con los ítems de accesibilidad añadidos, en lista Markdown para pegar en la página del equipo."},
+P14:{t:"Cumplir la DoD accesible",tipo:"a",q:"Ningún ítem se marca como Done sin enlace a la evidencia que exige la DoD (informe automático, registro manual y, si aplica, revisión de la salida de IA).",ev:"Enlaces a C4 en el ítem de Jira.",ag:"Registro C4 en tabla Markdown"},
+P16:{t:"Review solo con ítems con evidencia de la DoD",tipo:"a",q:"Antes del Review, el SM usa la checklist de Review (C3) para confirmar que cada ítem a presentar tiene la evidencia de P14. Los que no la tienen no se presentan y vuelven al Product Backlog. En el Review se muestra el estado de verificación: criterios verificados con herramientas automatizadas y revisión manual, y hallazgos pendientes. El SM no juzga la conformidad; solo comprueba que exista la evidencia.",ev:"Checklist de Review (C3) y lista de ítems devueltos al Backlog.",ag:"Checklist de Review con ítems con o sin evidencia"},
+P17:{t:"Retrospectiva: inspección de indicadores de accesibilidad",tipo:"mixta",q:"En cada Retrospectiva, el SM presenta cuatro indicadores del Sprint tomados del tablero de Jira (con la etiqueta C5) y el equipo los usa para inspeccionar el proceso y la DoD. Indicadores: hallazgos resueltos por Sprint, puntos de historia asignados a hallazgos de accesibilidad, hallazgos por criterio WCAG y porcentaje de prototipos con anotaciones.",ev:"Minuta de la Retrospectiva con indicadores.",ag:"Minuta de Retrospectiva"},
+P18:{t:"Retrospectiva: una acción de mejora con seguimiento",tipo:"b",q:"Cada Retrospectiva termina con una acción de mejora de accesibilidad como máximo, con dueño y criterio de éxito. La acción entra al Sprint Backlog y se revisa en la siguiente Retrospectiva (cumplida, no cumplida y por qué).",ev:"Minuta e ítem de Jira enlazado.",ag:"Minuta de Retrospectiva"},
+P19:{t:"Capacitación breve e impedimentos de accesibilidad",tipo:"mixta",q:"El SM detecta en la Planning las brechas de conocimiento o de herramienta que afectan a los ítems seleccionados y organiza una capacitación breve antes de que el Sprint avance. Durante el Sprint registra como impedimento cada bloqueo de accesibilidad y gestiona su remoción. Lo resuelto se informa en la Retrospectiva.",ev:"Lista de impedimentos y registro de capacitaciones.",ag:"Lista de impedimentos y capacitaciones sugeridas (texto)."}
+};
+const TIPOL={a:"(a) Ficha",mixta:"Mixta",b:"(b) Hueco de evidencia",c:"(c) Propuesta de diseño"};
+const EVS=["Refinamiento del backlog","Sprint Planning","Durante el Sprint","Daily Scrum","Sprint Review","Retrospectiva"];
+const EV_CORTO={"Refinamiento del backlog":"Refinamiento","Sprint Planning":"Planning","Durante el Sprint":"Durante el Sprint","Daily Scrum":"Daily","Sprint Review":"Review","Retrospectiva":"Retro"};
+/* prácticas por rol y momento, tomadas de los "momentos" de roles.ts y de los momentos de agentes.ts */
+const MAP={
+PO:{"Refinamiento del backlog":["P01","P02","P03"],"Sprint Planning":["P04","P02","P03"],"Durante el Sprint":["P03"],"Daily Scrum":[],"Sprint Review":[],"Retrospectiva":[]},
+Developers:{"Refinamiento del backlog":[],"Sprint Planning":["P05","P06"],"Durante el Sprint":["P07","P08","P11"],"Daily Scrum":["P10"],"Sprint Review":["P12","P14"],"Retrospectiva":[]},
+SM:{"Refinamiento del backlog":[],"Sprint Planning":["P19","P13"],"Durante el Sprint":["P19"],"Daily Scrum":["P19"],"Sprint Review":["P16"],"Retrospectiva":["P17","P18"]}};
+const NINGUNA={
+PO:{"Daily Scrum":"El marco v0.1 no te asigna una práctica aquí (P10 es de los Developers).","Sprint Review":"El marco v0.1 no te asigna una práctica aquí (P16 es del Scrum Master).","Retrospectiva":"El marco v0.1 no te asigna una práctica aquí (P17 y P18 son del Scrum Master)."},
+Developers:{"Refinamiento del backlog":"El marco v0.1 no te asigna una práctica aquí.","Retrospectiva":"El marco v0.1 no te asigna una práctica propia (P17 y P18 son del Scrum Master). Participas con los indicadores."},
+SM:{"Refinamiento del backlog":"Sin práctica propia en v0.1."}};
+const SABES={
+PO:{"Refinamiento del backlog":"Antes de la Planning, el ítem en Jira tiene la línea de necesidad completa y al menos un criterio de accesibilidad con número WCAG.","Sprint Planning":"Todos los ítems seleccionados con interfaz traen criterios. La checklist queda registrada en el ticket o página del Sprint.","Durante el Sprint":"Ningún hallazgo conocido sin ítem. El filtro “accesibilidad” del tablero muestra los ítems con su orden."},
+Developers:{"Sprint Planning":"Cada ítem con interfaz tiene al menos una subtarea de verificación con el criterio WCAG enlazado, en Jira.","Durante el Sprint":"Registro de verificación con revisor, herramienta, resultado y, para lo propuesto por IA, “aceptada, modificada o rechazada”.","Daily Scrum":"Cada bloqueo declarado tiene una tarea nueva o actualizada. El tablero muestra la etiqueta “accesibilidad”.","Sprint Review":"Lista de la muestra con resultado por página. Todos los ítems Done con interfaz tienen sus enlaces."},
+SM:{"Sprint Planning":"Capacitaciones con fecha y tema. DoD revisada.","Durante el Sprint":"Lista de impedimentos con estado.","Daily Scrum":"Lista de impedimentos con estado.","Sprint Review":"Cero ítems presentados sin evidencia. Lista de ítems devueltos al Backlog.","Retrospectiva":"Minuta con los cuatro indicadores. Acción registrada con dueño y criterio; la siguiente minuta dice si se cumplió y por qué."}};
+const CHECK={
+PO:["¿El ítem cambia la interfaz? Entonces tiene “Necesidad de accesibilidad” (P01).","Tiene al menos un criterio de aceptación de accesibilidad, redactado de forma que alguien pueda decir “sí” o “no” (P02).","Cada criterio cita su número WCAG de la lista del marco (P02). Si el número no está en la lista, escribe “por verificar”.","Los hallazgos sin resolver tienen ítem con etiqueta “accesibilidad” (P03).","En la Planning pasaste la checklist antes de elegir ítems (P04)."],
+Developers:["Hay subtarea de verificación por ítem con interfaz (P05).","El diseño trae anotaciones y alguien más las revisó (P06).","Corrí la herramienta automática y adjunté el informe (P07).","Otra persona revisó con teclado y lector de pantalla (P08).","Todo lo que propuso un agente de IA lo aprobó una persona y quedó registrado (P11).","Los bloqueos de accesibilidad se dijeron en el Daily y tienen tarea (P10).","Verifiqué la muestra del Incremento antes del Review (P12).","El ítem Done enlaza su evidencia (P14)."],
+SM:["La DoD incluye los ítems de accesibilidad y está versionada (P13).","Hay una checklist por evento y se revisa tras cada Retrospectiva (P15).","Detecté brechas de conocimiento y planeé capacitación breve (P19).","Los bloqueos de accesibilidad son impedimentos con estado (P19).","Todo ítem presentado en el Review tiene evidencia (P16).","La Retrospectiva revisó los cuatro indicadores y la acción anterior (P17, P18).","Hay una acción nueva con dueño y criterio de éxito (P18)."]};
+const SKILLS={PO:["historia-accesible","registro-piloto"],Developers:["verificacion-accesibilidad","registro-piloto"],SM:["dod-retro-accesible","registro-piloto"]};
+const AGLINK={PO:"po",Developers:"developers",SM:"sm"};
+
+/* ================= ICONOS (trazos simplificados) ================= */
+const IC={
+home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+book:'<path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2zM12 6.5v13"/>',
+bot:'<rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M12 8V4.5M9 13v1M15 13v1M2 13v2M22 13v2"/>',
+user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5"/>',
+chev:'<path d="m9 6 6 6-6 6"/>',chevd:'<path d="m6 9 6 6 6-6"/>',
+check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+dl:'<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>',
+copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+flag:'<path d="M5 21V4m0 0h11l-2 4 2 4H5"/>',
+arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+};
+const ic=(n,c="")=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${IC[n]}</svg>`;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+/* ================= ESTADO ================= */
+const S={opt:"A",est:"nuevo",rol:"PO",tema:"claro",ancho:"full",ev:"Sprint Planning",open:{},steps:{1:true,2:false,3:false},cur:2,checks:{},tab:"Inicio",bstep:2,focus:null};
+const rolObj=()=>ROLES.find(r=>r.id===S.rol);
+const prac=()=>MAP[S.rol][S.ev]||[];
+const doneN=()=>[1,2,3].filter(k=>S.steps[k]).length;
+const evIdx=()=>EVS.indexOf(S.ev);
+
+/* ================= BLOQUES COMPARTIDOS ================= */
+function marcoUnaPantalla(){
+  const r=rolObj();
+  return `<div class="det" style="margin:0">
+    <p><b>El marco en una pantalla.</b> Son 19 prácticas (P01 a P19) repartidas entre tres roles: Product Owner 4, Scrum Master 6 y Developers 9. Cada una dice en qué momento del Sprint se hace, quién decide y qué evidencia deja.</p>
+    <div><div class="kv">Tu responsabilidad como ${esc(r.nombre)}</div><p>${esc(RESP[r.id].txt)}</p></div>
+    <div><div class="kv">Siete componentes lo sostienen</div><p class="muted" style="display:flex;flex-wrap:wrap;gap:4px">${COMP.map(c=>`<span class="chip"><span class="mono">${c[0]}</span> ${esc(c[1])}</span>`).join("")}</p></div>
+    <p class="nota-i">La conformidad con WCAG la deciden las herramientas y la revisión manual de una persona; el agente propone, el rol decide (C6).</p>
+  </div>`;
+}
+function instalar(){
+  const r=rolObj(),a=AGENTE[r.id];
+  return `<div class="inst">
+    <p>Tu agente es <b>${esc(a.nombre)}</b>. ${esc(a.proposito)}</p>
+    <div class="file">${ic("dl")}<span class="mono">${a.archivo}</span><span class="muted" style="margin-left:auto">${ic("arrow","s")} <span class="mono">.claude/agents/${a.archivo}</span></span></div>
+    ${SKILLS[r.id].map(s=>`<div class="file">${ic("dl")}<span class="mono">${s}/SKILL.md</span><span class="muted" style="margin-left:auto">${ic("arrow","s")} <span class="mono">.claude/skills/${s}/SKILL.md</span></span></div>`).join("")}
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="button" data-act="descarga">${ic("dl")} Descargar agente y skills</button><button class="btn" type="button" data-act="step" data-k="3">${S.steps[3]?"Marcar como pendiente":"Ya lo instalé"}</button></div>
+  </div>`;
+}
+function rolConfirm(){
+  return `<div role="radiogroup" aria-label="Tu rol en el equipo" style="display:grid;gap:6px">${ROLES.map(r=>`<button type="button" role="radio" aria-checked="${r.id===S.rol}" class="rolopt" data-act="rol" data-v="${r.id}" id="ro-${r.id}" style="border-radius:8px"><span class="rd ${r.id===S.rol?"on":""}"></span><span><b>${r.nombre}</b> <span class="muted">· ${RESP[r.id].total} prácticas</span></span></button>`).join("")}</div>`;
+}
+function filaAgente(p){
+  const x=P[p].ag;
+  return x?x:"Sin salida propia del agente para esta práctica en el diseño v0.1 (el agente acompaña la construcción).";
+}
+function ningunaTxt(){return (NINGUNA[S.rol]||{})[S.ev]||"El marco v0.1 no te asigna una práctica aquí.";}
+function sigue(){
+  for(let i=evIdx()+1;i<EVS.length;i++){const e=EVS[i];if((MAP[S.rol][e]||[]).length)return {e,p:MAP[S.rol][e]};}
+  return null;
+}
+function evChips(attr){
+  return EVS.map(e=>`<button type="button" aria-pressed="${e===S.ev}" data-act="ev" data-v="${e}" id="ev-${EVS.indexOf(e)}">${e===S.ev?'<span class="dot"></span>':""}${e}</button>`).join("");
+}
+
+/* ================= OPCIÓN A ================= */
+function renderA(narrow){
+  const r=rolObj();
+  const navs=[["home","Inicio"],["book","Marco"],["bot","Mis agentes"]];
+  const side=`<aside class="side" aria-label="Navegación"><div class="who"><span class="avatar" aria-hidden="true">ME</span><div><b>Marisol Ejemplo</b><span>${r.nombre}</span></div></div>
+    ${navs.map(n=>`<button type="button" class="nav" ${n[1]==="Inicio"?'aria-current="page"':""} data-act="nop">${ic(n[0])}${n[1]}</button>`).join("")}
+    <div class="spacer"></div><button type="button" class="nav" data-act="nop">${ic("user")}Cuenta</button></aside>`;
+  const tab=`<nav class="tabbar" aria-label="Navegación">${navs.map(n=>`<button type="button" ${n[1]==="Inicio"?'aria-current="page"':""} data-act="nop">${ic(n[0])}${n[1]}</button>`).join("")}</nav>`;
+  let body;
+  if(S.est==="nuevo"){
+    const steps=[
+      [1,"Confirma tu rol",rolConfirm()],
+      [2,"Conoce el marco",marcoUnaPantalla()+`<div><button class="btn" type="button" data-act="step" data-k="2">${S.steps[2]?"Marcar como pendiente":"Entendido"}</button></div>`],
+      [3,"Instala tu agente",instalar()]];
+    body=`<div><h3 style="font-size:16px;line-height:24px">Primeros pasos</h3><p class="muted">Tres pasos y quedas lista para el Sprint.</p></div>
+    <div style="display:grid;gap:4px"><div style="display:flex;justify-content:space-between;font-size:12px"><b>${doneN()} de 3 listo</b><span class="muted">${Math.round(doneN()/3*100)}%</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="${doneN()}" aria-label="Avance de primeros pasos"><i style="width:${doneN()/3*100}%"></i></div></div>
+    <div class="rows">${steps.map(([k,t,c])=>{const o=S.cur===k;return `<div class="step"><button type="button" class="stephead" aria-expanded="${o}" data-act="cur" data-k="${k}" id="st-${k}">${S.steps[k]?ic("check","okc"):'<span class="ring"></span>'}<b style="flex:1">${k}. ${t}</b><span class="muted">${S.steps[k]?"Listo":(o?"":"Pendiente")}</span>${ic(o?"chevd":"chev","s")}</button>${o?`<div class="stepbody">${c}</div>`:""}</div>`}).join("")}</div>`;
+  }else{
+    const ps=prac(),sg=sigue();
+    body=`<div class="strip" role="group" aria-label="Evento en el que está el equipo (simulado)">${evChips()}</div>
+    <div class="rows"><div class="rowh">${ic("flag","s")} Te toca ahora · ${S.ev}<span style="margin-left:auto;font-weight:400">${ps.length} ${ps.length===1?"práctica":"prácticas"}</span></div>
+    ${ps.length?ps.map(p=>{const o=S.open[p];return `<div class="rowwrap"><button type="button" class="row" aria-expanded="${!!o}" data-act="open" data-v="${p}" id="rw-${p}"><span class="ring"></span><span class="pid">${p}</span><span class="ti">${esc(P[p].t)}</span><span class="ag"><span class="chip">${TIPOL[P[p].tipo]}</span><span class="chip br">${ic("bot","s")}${AGENTE[S.rol].nombre}</span></span>${ic(o?"chevd":"chev","s")}</button>
+      ${o?`<div class="detw"><div class="det"><div><div class="kv">Qué hacer</div><p>${esc(P[p].q)}</p></div><div><div class="kv">Cómo te apoya ${AGENTE[S.rol].nombre}</div><p>${esc(filaAgente(p))}</p></div><div><div class="kv">Evidencia</div><p>${esc(P[p].ev)}</p></div></div></div>`:""}</div>`}).join(""):`<div style="padding:12px"><p>${esc(ningunaTxt())}</p></div>`}
+    </div>
+    ${sg?`<div class="rows"><div class="rowh">${ic("clock","s")} Sigue · ${sg.e}</div>${sg.p.slice(0,2).map(p=>`<div class="row" style="cursor:default;color:var(--t2)"><span class="ring"></span><span class="pid">${p}</span><span class="ti">${esc(P[p].t)}</span></div>`).join("")}</div>`:""}
+    <div class="acc"><button type="button" data-act="nop">${ic("book")}<span><b>Marco para ${r.nombre}</b><br><span class="muted" style="font-size:12px">${RESP[S.rol].total} prácticas</span></span></button><button type="button" data-act="nop">${ic("bot")}<span><b>Mis agentes</b><br><span class="muted" style="font-size:12px">${AGENTE[S.rol].nombre} y los otros dos</span></span></button></div>`;
+  }
+  return `<div class="app A ${narrow?"narrow":""}" ${attrs()}>${side}<div class="main"><div class="top"><h2>${S.est==="nuevo"?"Bienvenida":"Mi Sprint hoy"}</h2><span class="chip" style="margin-left:auto">Equipo piloto · Sprint 4</span></div><div class="body">${body}</div>${tab}</div></div>`;
+}
+
+/* ================= OPCIÓN B ================= */
+function renderB(narrow){
+  const r=rolObj();
+  const tb=`<div class="tb"><span class="logo"><i></i>Scrum Accesible</span><nav class="tabs" aria-label="Secciones">${["Inicio","Marco","Mis agentes"].map(t=>`<button type="button" ${t==="Inicio"?'aria-current="page"':""} data-act="nop">${t}</button>`).join("")}</nav><span class="right"><span class="chip br">${r.nombre}</span><span class="avatar" aria-label="Marisol Ejemplo" role="img">ME</span></span></div>`;
+  let body;
+  if(S.est==="nuevo"){
+    const k=S.bstep,titles=["Confirma tu rol","Conoce el marco","Instala tu agente"];
+    const c=[rolConfirm(),marcoUnaPantalla(),instalar()][k-1];
+    body=`<div class="wiz"><div class="stepper" aria-label="Avance">${titles.map((t,i)=>`<div class="sg ${i+1<k?"dn":i+1===k?"cur":""}"><div class="bar"><i></i></div><small>${i+1}. ${t}</small></div>`).join("")}</div>
+    <div><p class="muted" aria-live="polite">Paso ${k} de 3 · ${k-1} de 3 listo</p><h2 style="font-size:18px;line-height:28px;font-weight:600">${titles[k-1]}</h2></div>${c}
+    <div class="actions"><button class="btn" type="button" data-act="bprev" ${k===1?"disabled style='opacity:.5'":""}>Atrás</button>${k<3?`<button class="btn pri" type="button" data-act="bnext">Continuar</button>`:`<button class="btn pri" type="button" data-act="bnext">Terminar</button>`}</div></div>`;
+  }else{
+    const ps=prac(),sab=(SABES[S.rol]||{})[S.ev];
+    body=`<div class="ph"><h2>Guía de ${r.nombre} por fase del Sprint</h2><p>El equipo está en <b>${"Sprint Planning"}</b>. Elige una fase para ver qué te toca.</p></div>
+    <div class="grid"><nav class="phases" aria-label="Fases del Sprint">${EVS.map((e,i)=>{const n=(MAP[S.rol][e]||[]).length;return `<button type="button" ${e===S.ev?'aria-current="step"':""} data-act="ev" data-v="${e}" id="ev-${i}"><span class="num">${i+1}</span><span><span>${e}</span><span class="sub">${e==="Sprint Planning"?"El equipo está aquí · ":""}${n?n+(n===1?" práctica":" prácticas"):"Sin práctica"}</span></span></button>`}).join("")}</nav>
+    <div class="doc"><div><h3>${S.ev}</h3><p class="muted">${S.ev==="Sprint Planning"?"Fase actual del equipo.":"Fase "+(evIdx()+1)+" de 6. El equipo está en Sprint Planning."}</p></div>
+    ${ps.length?ps.map((p,i)=>`<article class="pr"><header><span class="pid">${p}</span><b>${esc(P[p].t)}</b><span class="chip">${TIPOL[P[p].tipo]}</span></header><div class="pb"><div><div class="kv">Qué hacer</div><p>${esc(P[p].q)}</p></div><div><div class="kv">Cómo sabes que está hecho</div><p>${esc(P[p].ev)}</p></div><div class="agentbox">${ic("bot")}<div><div class="kv">${AGENTE[S.rol].nombre} te prepara</div><p>${esc(filaAgente(p))}</p></div></div></div></article>`).join(""):`<div class="pr"><div class="pb"><p>${esc(ningunaTxt())}</p></div></div>`}
+    ${sab&&ps.length?`<p class="nota-i">Resultado esperado en esta fase: ${esc(sab)}</p>`:""}</div></div>`;
+  }
+  return `<div class="app B ${narrow?"narrow":""}" ${attrs()}>${tb}${body}</div>`;
+}
+
+/* ================= OPCIÓN C ================= */
+function renderC(narrow){
+  const r=rolObj(),a=AGENTE[r.id];
+  const head=`<div class="hd"><div class="l1"><span class="avatar" aria-hidden="true">ME</span><h2>Hola, Marisol</h2><span class="chip br">${r.nombre}</span><span class="r"><span class="chip">Equipo piloto · Sprint 4</span></span></div><nav class="tabs" aria-label="Secciones">${["Inicio","Marco","Mis agentes"].map(t=>`<button type="button" ${t==="Inicio"?'aria-current="page"':""} data-act="nop">${t}</button>`).join("")}</nav></div>`;
+  let main,rail;
+  if(S.est==="nuevo"){
+    main=`<div class="card"><header>${ic("book")} El marco en una pantalla<span class="r"><button class="btn sm" type="button" data-act="step" data-k="2">${S.steps[2]?"Marcar como pendiente":"Entendido"}</button></span></header><div class="cb">${marcoUnaPantalla()}</div></div>`;
+    const it=[[1,"Confirmar tu rol",null],[2,"Conocer el marco",null],[3,"Instalar tu agente",null]];
+    rail=`<div class="card"><header>Primeros pasos <span class="r muted" style="font-weight:600">${doneN()} de 3</span></header><div class="cb"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="${doneN()}" aria-label="Avance de primeros pasos"><i style="width:${doneN()/3*100}%"></i></div></div>
+    ${it.map(([k,t])=>`<button type="button" class="item ${S.steps[k]?"done":""}" data-act="step" data-k="${k}" id="it-${k}" aria-pressed="${S.steps[k]}"><span class="ck ${S.steps[k]?"on":""}">${S.steps[k]?ic("check"):""}</span><span class="tx">${k}. ${t}</span></button>`).join("")}</div>
+    <div class="card"><header>${ic("bot")} Tu agente</header><div class="cb">${instalar()}</div></div>
+    <div class="card"><header>Tu rol</header><div class="cb">${rolConfirm()}</div></div>`;
+  }else{
+    const ps=prac(),items=CHECK[S.rol].map((t,i)=>{const m=t.match(/P\d\d/g)||[];return {i,t,m,now:m.some(x=>ps.includes(x))}});
+    const hechos=items.filter(x=>S.checks[S.rol+x.i]).length;
+    const ord=[...items.filter(x=>x.now),...items.filter(x=>!x.now)];
+    main=`<div class="card"><div class="evs" role="group" aria-label="Evento en el que está el equipo (simulado)">${EVS.map((e,i)=>`<button type="button" aria-pressed="${e===S.ev}" data-act="ev" data-v="${e}" id="ev-${i}">${EV_CORTO[e]}</button>`).join("")}</div>
+    <header style="border-top:0">Checklist de ${r.nombre} · ${S.ev}<span class="r muted" style="font-weight:600">${hechos} de ${items.length}</span></header>
+    ${ps.length?"":`<div class="cb"><p>${esc(ningunaTxt())}</p></div>`}
+    ${ord.map(x=>`<button type="button" class="item ${x.now?"now":""} ${S.checks[S.rol+x.i]?"done":""}" data-act="chk" data-v="${S.rol+x.i}" id="ck-${x.i}" aria-pressed="${!!S.checks[S.rol+x.i]}"><span class="ck ${S.checks[S.rol+x.i]?"on":""}">${S.checks[S.rol+x.i]?ic("check"):""}</span><span style="flex:1;min-width:0"><span class="tx" style="overflow-wrap:anywhere">${esc(x.t)}</span>${x.now?`<br><span class="chip br" style="margin-top:2px">Toca ahora</span>`:""}</span></button>`).join("")}</div>
+    <div class="card"><header>Qué hacer ahora</header><div class="cb">${ps.length?ps.map(p=>`<div><div style="display:flex;gap:8px;align-items:baseline"><span class="pid">${p}</span><b style="overflow-wrap:anywhere">${esc(P[p].t)}</b></div><p class="clamp2 muted" style="margin-left:40px">${esc(P[p].q)}</p></div>`).join(""):`<p class="muted">Nada asignado en este evento.</p>`}</div></div>`;
+    rail=`<div class="card"><header>${ic("bot")} ${a.nombre}<span class="r chip">Instalado</span></header><div class="cb"><p class="muted" style="font-size:12px">Te prepara para ${S.ev}:</p>${ps.length?ps.map(p=>`<div class="out"><span class="pid" style="width:auto">${p}</span><span>${esc(filaAgente(p))}</span></div>`).join(""):`<p class="muted">Sin salidas para este evento.</p>`}<button class="btn sm" type="button" data-act="nop">Mis agentes ${ic("arrow","s")}</button></div></div>
+    <div class="card"><header>Marco</header><div class="cb"><div class="grid3"><button class="tile" type="button" data-act="nop" style="text-align:left"><b>Guía de ${r.id==="Developers"?"Developers":r.id}</b><span>${RESP[S.rol].total} prácticas</span></button><button class="tile" type="button" data-act="nop" style="text-align:left"><b>Por evento</b><span>6 momentos</span></button></div></div></div>`;
+  }
+  return `<div class="app C ${narrow?"narrow":""}" ${attrs()}>${head}<div class="cols2"><div class="main">${main}</div><div class="rail">${rail}</div></div></div>`;
+}
+function attrs(){return `data-tema="${S.tema}"`}
+
+/* ================= TEXTOS DE CADA OPCIÓN ================= */
+const OPTS={
+A:{n:"Opción A · Mi Sprint hoy",d:"Barra lateral estrecha y una sola lista: &ldquo;lo que te toca ahora&rdquo;, con una línea de eventos arriba. Cada fila se abre en el mismo sitio para ver qué hacer, cómo te apoya el agente y la evidencia. Primera vez: lista de tres pasos con avance.",i:"Inspiración: Linear My Issues (Focus) y la home de GitHub."},
+B:{n:"Opción B · Guía por fase y rol",d:"Sin barra lateral: barra superior y dos columnas. A la izquierda las seis fases del Sprint; a la derecha, la guía de tu rol en esa fase, como documento. Primera vez: asistente de tres pasos, uno por pantalla.",i:"Inspiración: GOV.UK Service Manual (por fase) y W3C ARRM (por rol)."},
+C:{n:"Opción C · Checklist del rol y panel del agente",d:"Propuesta propia: la home es la checklist de tu rol (la que ya trae la guía del marco), ordenada con lo de este evento arriba; a la derecha, el panel de tu agente con lo que te prepara. Primera vez: el marco ocupa el centro y el avance 1 de 3 va a la derecha.",i:"Inspiración: tablero de GitHub (centro más panel lateral) y las checklists de la guía por rol del propio marco."}};
+
+/* ================= CONTRASTE (calculado en la página con los hex de los tokens) ================= */
+const PAL={claro:{bg:"#ffffff",bg2:"#fafafa",bg3:"#f5f5f5",t1:"#171717",t2:"#404040",t3:"#525252",b1:"#d4d4d4",ctl:"#737373",brt:"#C44300",brbg:"#FFF1ED",solid:"#C44300",brfg:"#E85002",ok:"#00a63e",bar:"#e5e5e5",w:"#ffffff"},
+oscuro:{bg:"#0a0a0a",bg2:"#171717",bg3:"#262626",t1:"#fafafa",t2:"#d4d4d4",t3:"#a1a1a1",b1:"#404040",ctl:"#a1a1a1",brt:"#F48761",brbg:"#3A0D00",solid:"#C44300",brfg:"#E85002",ok:"#05df72",bar:"#404040",w:"#ffffff"}};
+function lum(h){const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function cr(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+const BASE=[["Texto principal (títulos de fila)","t1","bg",4.5],["Texto secundario (descripciones)","t2","bg",4.5],["Texto terciario (metadatos, ID Pxx)","t3","bg",4.5],["Texto de marca (chips, evento actual)","brt","brbg",4.5],["Texto blanco sobre botón de marca","w","solid",4.5],["Foco (brand-600) sobre fondo","brfg","bg",3],["Borde de checkbox/radio (neutral-500 claro, neutral-400 oscuro)","ctl","bg",3],["Borde border-primary (botón secundario, chips)","b1","bg",3]];
+const EXTRA={
+A:[["Barra lateral: texto terciario/secundario","t3","bg2",4.5],["Fila con hover: texto secundario","t2","bg3",4.5],["Cabecera de grupo: texto terciario","t3","bg2",4.5],["Icono &ldquo;hecho&rdquo; (verde)","ok","bg",3]],
+B:[["Fase actual: texto de marca sobre fondo de marca","brt","brbg",4.5],["Barra superior: texto secundario","t2","bg2",4.5],["Cuadro del agente: texto de marca sobre fondo de marca","brt","brbg",4.5],["Barra de avance del asistente (brand-600 sobre pista)","brfg","bar",3]],
+C:[["Item hecho (texto terciario tachado)","t3","bg",4.5],["Item &ldquo;ahora&rdquo;: franja de marca (brand-600) sobre fondo","brfg","bg",3],["Panel lateral: texto terciario sobre bg-secondary","t3","bg2",4.5],["Barra de avance (brand-600 sobre pista)","brfg","bar",3]]};
+function tablaContraste(opt,tema){
+  const p=PAL[tema];
+  return `<table><thead><tr><th>Par texto/fondo</th><th>Colores</th><th>Razón</th><th>Mínimo</th></tr></thead><tbody>${[...BASE,...EXTRA[opt]].map(([l,f,b,m])=>{const v=cr(p[f],p[b]);const ok=v>=m;return `<tr><td>${l}</td><td class="mono">${p[f]} / ${p[b]}</td><td class="n ${ok?"ok":"bad"}">${v.toFixed(2)}:1</td><td class="n">${m}:1 ${ok?"(alcanza)":"<b>(no alcanza)</b>"}</td></tr>`}).join("")}</tbody></table>`;
+}
+
+/* ================= RENDER ================= */
+function render(){
+  const narrow=S.ancho!=="full";
+  const html=S.opt==="A"?renderA(narrow):S.opt==="B"?renderB(narrow):renderC(narrow);
+  const app=document.getElementById("app");
+  const act=document.activeElement&&document.activeElement.id;
+  app.outerHTML=html.replace('class="app','id="app" class="app'+(S.ancho==="375"?" w375":S.ancho==="320"?" w320":""));
+  document.getElementById("stage").className="stage t-"+S.tema;
+  const o=OPTS[S.opt];
+  document.getElementById("opt-head").innerHTML=`<h2>${o.n}</h2><p>${o.d}</p><p class="insp">${o.i}</p>`;
+  const a=S.opt;
+  document.getElementById("notas").innerHTML=`<h3>Contraste calculado (opción ${a}, tema ${S.tema})</h3>
+  <p class="nota-i" style="margin:0 0 6px">Razones calculadas en esta página con los hex de los tokens (fórmula de luminancia relativa de WCAG). Texto: mínimo 4.5:1 (3:1 en texto grande); bordes de controles y foco: 3:1. Es un cálculo de apoyo: la conformidad la deciden herramientas y revisión manual de una persona.</p>
+  <div class="cols"><div><b>Claro</b>${tablaContraste(a,"claro")}</div><div><b>Oscuro</b>${tablaContraste(a,"oscuro")}</div></div>
+  <p class="nota-i" style="margin-top:8px"><b>Valores que piden decisión.</b> (1) El borde <span class="mono">border-primary</span> (neutral-300 / neutral-700) no llega a 3:1 como límite de un control; en las tres opciones los casilleros y radios usan neutral-500 (claro) y neutral-400 (oscuro): son colores existentes pero no son un token semántico de borde, así que si se aprueba hace falta un token nuevo (por ejemplo &ldquo;border-control&rdquo;). (2) Botón principal con texto blanco sobre brand-700 (#C44300), como pide el brief. (3) Radios 8 y 12 px y la fuente son los del tema; ningún otro valor es nuevo.</p>`;
+  if(act){const el=document.getElementById(act);if(el)el.focus()}
+}
+function seg(id,list,key,labels){
+  const el=document.getElementById(id);
+  el.innerHTML=list.map((v,i)=>`<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${S[key]===v}">${labels?labels[i]:v}</button>`).join("");
+}
+function ctl(){
+  seg("c-opt",["A","B","C"],"opt");
+  seg("c-est",["nuevo","sprint"],"est",["Primera vez","Durante el Sprint"]);
+  seg("c-rol",["PO","Developers","SM"],"rol",["PO","Developers","SM"]);
+  seg("c-tema",["claro","oscuro"],"tema",["Claro","Oscuro"]);
+  seg("c-ancho",["full","375","320"],"ancho",["Escritorio","375 px","320 px"]);
+}
+document.querySelector(".ctl").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-k]");if(!b)return;
+  S[b.dataset.k]=b.dataset.v;
+  if(b.dataset.k==="est"||b.dataset.k==="rol"){S.bstep=2;S.cur=2}
+  ctl();render();
+});
+document.getElementById("stage").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act,v=b.dataset.v,k=b.dataset.k;
+  if(a==="ev"){S.ev=v;S.open={}}
+  else if(a==="open"){S.open[v]=!S.open[v]}
+  else if(a==="rol"){S.rol=v;ctl()}
+  else if(a==="step"){S.steps[k]=!S.steps[k]}
+  else if(a==="cur"){S.cur=+k}
+  else if(a==="chk"){S.checks[v]=!S.checks[v]}
+  else if(a==="bnext"){if(S.bstep<3)S.bstep++;}
+  else if(a==="bprev"){if(S.bstep>1)S.bstep--;}
+  else return;
+  render();
+});
+ctl();render();
+</script>
+</body>
+</html>
