@@ -59,3 +59,13 @@ Se puede hacer en paralelo a las fases 3 y 4. No construye cuentas ni guarda dat
 - [ ] Diseño de roles y permisos (dev-back con la skill cambio-datos)
 - [ ] Pantallas de acceso y por rol (curador, diseñador UI, QA, auditor a11y)
 - [ ] PUERTA 3: aplico las migraciones yo
+
+## Pendientes del kit (.claude/, bloqueado para Claude por `Edit(/.claude/**)`)
+Los aplica la autora a mano, o quita un momento esa regla y se los pide al jefe.
+- [ ] `.claude/settings.json`, dentro de `deny`, agregar:
+      `"Bash(*supabase*db push*)"`, `"Bash(*supabase*db reset*--linked*)"`,
+      `"Bash(*supabase*migration up*)"`, `"Bash(*supabase*migration repair*)"`
+      (las reglas actuales no cubren variantes como `npx supabase@latest db push`).
+- [ ] `.claude/agents/sincronizador.md` y `.claude/skills/sincronizar-tesis/SKILL.md` (paso 2):
+      leer la tesis con `git -C ../tesis-accesibilidad show <versión>:<ruta>`,
+      nunca con `git checkout`, para no cambiar la carpeta de la tesis.
