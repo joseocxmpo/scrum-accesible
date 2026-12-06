@@ -1,0 +1,15 @@
+{
+  "model": "opus",
+  "permissions": {
+    "deny": [
+      "Edit(/.claude/**)",
+      "Edit(/informes/crudo/**)",
+      "Edit(~/Documents/Escuela/MTI/APACVDS/tesis-accesibilidad/**)",
+      "Read(/.env*)",
+      "Bash(supabase db push:*)",
+      "Bash(npx supabase db push:*)",
+      "Bash(supabase db reset --linked:*)",
+      "Bash(npx supabase db reset --linked:*)"
+    ]
+  }
+}

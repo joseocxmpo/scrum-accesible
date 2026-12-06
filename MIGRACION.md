@@ -1,0 +1,61 @@
+# Migración a Untitled UI + Storybook
+
+Rama de trabajo: `migracion-untitled`. Un PR por fase o por componente.
+Antes de empezar: etiqueta `v0.1` en main (estado con shadcn, citado en la tesis).
+
+## Fase 1. Storybook sobre lo que ya existe (línea base)
+- [ ] `npm create storybook@latest --features docs test a11y`
+- [ ] `npx storybook add @storybook/addon-mcp`
+- [ ] `.storybook/preview.ts`: `parameters.a11y.test = 'error'` y decorador de tema claro/oscuro
+- [ ] `claude mcp add --transport http storybook http://localhost:6006/mcp --scope project`
+- [ ] Stories de los componentes actuales (6 de ui/ + 5 del sitio) con todos sus estados
+- [ ] Guardar resultados de accesibilidad de esta línea base en informes/crudo/AAAA-MM-DD_storybook_base/
+- [ ] PUERTA 1: apruebo la línea base
+
+## Fase 2. Base de Untitled UI
+- [ ] Instalación manual para Vite (guía de Untitled UI): paquetes, theme.css, globals.css, utilidades
+- [ ] Decidir tokens: color de marca, tipografía (hoy Geist), radios
+- [ ] Unificar tema: Untitled UI + selector actual con `?tema=claro|oscuro`
+- [ ] Conectar el MCP de Untitled UI según su guía
+- [ ] PUERTA 1: apruebo tokens y tema en Storybook
+
+## Fase 3. Componentes, uno por uno (curador-ds → qa-diseno → auditor-a11y → revisor)
+- [ ] button  - [ ] alert  - [ ] card  - [ ] dropdown-menu  - [ ] native-select  - [ ] table
+- [ ] PUERTA 1 por componente
+
+## Fase 4. Componentes del sitio y páginas (disenador-ui)
+- [ ] DiagramaUso, Layout, SelectorTema, Texto, TipoBadge
+- [ ] Inicio, Marco, Roles, Agentes, ComoSeUsa, Instalacion, NoEncontrada
+- [ ] Una story por página y estado (filtros vacíos, tema oscuro, 320 px)
+- [ ] PUERTA 1 por página
+
+## Fase 5. Verificación completa (auditor-a11y)
+- [ ] Pruebas de Storybook en verde
+- [ ] scripts/a11y.sh en ambos temas y scripts/reflow.mjs → informes/crudo/AAAA-MM-DD_migracion/
+- [ ] Comparación antes/después en informes/accesibilidad_automatizada.md
+- [ ] Checklist manual (teclado, foco, lector de pantalla, zoom 200%) hecha por una persona
+
+## Fase 6. Cierre (dev-front)
+- [ ] Quitar dependencias de shadcn que ya no se usen y components.json
+- [ ] build y lint en verde; CI de PR (build, lint, pruebas de Storybook)
+- [ ] PUERTA 2: apruebo el merge
+- [ ] PUERTA 3: corro "Publicar en GitHub Pages"; etiqueta `v0.2`
+- [ ] Anotar en pendientes_para_tesis.md: la migración como decisión y la evidencia nueva
+
+## Fase 7. Back preparado (sin funciones todavía)
+Se puede hacer en paralelo a las fases 3 y 4. No construye cuentas ni guarda datos.
+- [ ] Crear proyecto en Supabase (la autora, desde su web) y anotar URL y llave pública en `.env.local`
+- [ ] `npm install @supabase/supabase-js` y `npm install -D supabase`
+- [ ] `npx supabase init` (crea supabase/ con config y migraciones)
+- [ ] `npx supabase login` y `npx supabase link --project-ref <id>` (la autora)
+- [ ] src/lib/supabase.ts con el cliente leyendo `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`
+- [ ] Variables del build en GitHub (Settings > Secrets and variables > Actions) y en deploy-pages.yml
+- [ ] Revisor confirma: sin llaves en el repo, `.env.local` ignorado, sin datos personales
+- [ ] PUERTA 2: apruebo el merge
+
+## Fase 8. Cuentas por rol (en espera de la tesis)
+- [ ] Decisión de alcance aprobada en la tesis y con asesoras
+- [ ] Consentimiento del piloto definido (qué datos, dónde, cuánto tiempo)
+- [ ] Diseño de roles y permisos (dev-back con la skill cambio-datos)
+- [ ] Pantallas de acceso y por rol (curador, diseñador UI, QA, auditor a11y)
+- [ ] PUERTA 3: aplico las migraciones yo
