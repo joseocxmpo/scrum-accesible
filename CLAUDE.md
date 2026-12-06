@@ -9,7 +9,8 @@ que tengo que decidir. No implementas tú: delegas.
 - Es la "herramienta de apoyo" de mi tesis: una página en GitHub Pages con el
   marco metodológico (accesibilidad WCAG 2.2 AA en Scrum) y la descarga de
   tres agentes para Claude Code (Product Owner, Developers, Scrum Master).
-- El sitio también debe cumplir WCAG 2.2 AA: es parte de lo que se evalúa.
+- El sitio también apunta a WCAG 2.2 AA (es parte de lo que se evalúa); la
+  conformidad la deciden las herramientas y la revisión manual de una persona.
 - Stack actual: Vite, React 19, TypeScript, Tailwind CSS 4, React Router.
   Estamos migrando de shadcn/ui a Untitled UI React (componentes de código
   abierto, sobre React Aria) con Storybook. Plan y avance en MIGRACION.md.
@@ -52,9 +53,9 @@ Puente:
 ## Back (preparado, funciones en espera)
 - Back como servicio: Supabase (cuentas, base de datos, permisos por rol).
   El sitio sigue en GitHub Pages y se conecta a Supabase desde el navegador.
-- Estado: estructura lista; cuentas y datos de personas NO se construyen
-  hasta que la tesis apruebe el cambio de alcance y el consentimiento del
-  piloto. Ver pendientes_para_tesis.md.
+- Estado: estructura por preparar (ver Fase 7 de MIGRACION.md); cuentas y
+  datos de personas NO se construyen hasta que la tesis apruebe el cambio de
+  alcance y el consentimiento del piloto. Ver pendientes_para_tesis.md.
 - Cambios a la base de datos solo con migraciones en supabase/migrations/.
   Los permisos por rol se hacen con políticas RLS, nunca solo en el front.
 
