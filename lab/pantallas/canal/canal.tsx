@@ -29,7 +29,7 @@ export interface CanalProps {
   practicaInicial?: string | null
   loginInicial?: boolean
   menuInicial?: boolean
-  /** Alto del contenedor en la story. */
+  /** Alto del contenedor en la pantalla del lab. */
   className?: string
 }
 
@@ -66,7 +66,7 @@ export const CanalDelEquipo = ({
   const [mensaje, setMensaje] = useState("")
   const [anuncio, setAnuncio] = useState("")
 
-  // El diseño responde al ancho del contenedor (no de la ventana), así se prueba a 320 px en Storybook.
+  // El diseño responde al ancho del contenedor (no de la ventana), así se prueba a 320 px achicando la ventana del lab.
   useLayoutEffect(() => {
     const el = raiz.current
     if (!el) return

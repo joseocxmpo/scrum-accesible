@@ -48,8 +48,8 @@ Puente:
    corrección; si sigue mal, me preguntas.
 4. Trabajo en ramas, nunca directo en main. Un PR chico por componente,
    página o sincronización.
-6. Flujo de una pantalla: artefacto → lab → dev la replica en limpio en el sitio y la prueba → beta → producción.
-5. Al final dame: qué se hizo, archivos tocados, qué apruebo yo.
+5. Flujo de una pantalla: artefacto → lab → dev la replica en limpio en el sitio y la prueba → beta → producción.
+6. Al final dame: qué se hizo, archivos tocados, qué apruebo yo.
 
 ## Back (preparado, funciones en espera)
 - Back como servicio: Supabase (cuentas, base de datos, permisos por rol).
@@ -61,7 +61,7 @@ Puente:
   Los permisos por rol se hacen con políticas RLS, nunca solo en el front.
 
 ## Puertas (decido yo)
-1. Cierre de diseño: componentes y páginas aprobados en Storybook.
+1. Cierre de diseño: componentes aprobados en Storybook y pantallas aprobadas en el design lab.
 2. Cierre de desarrollo: apruebo el merge del PR.
 3. Cambios de base de datos: yo aplico las migraciones (`supabase db push`).
 4. Publicación: yo corro el workflow "Publicar en GitHub Pages".

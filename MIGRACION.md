@@ -84,6 +84,7 @@ Prototipo ahora en el design lab (lab/pantallas/canal/; rutas /canal y /canal-en
 Antes de integrarlo al sitio:
 - [ ] Foco tras cerrar menú/modal con la API de React Aria (hoy: sondeo de [role=dialog], solo para exploración)
 - [ ] Pruebas de teclado y foco que eran stories: lab/pantallas/canal/PRUEBAS.md (checklist manual para la réplica de dev)
+- [ ] Un solo h1 por página (en el lab hay dos: el de la pantalla del lab y el del canal)
 - [ ] Auditor: teclado y lector de pantalla a 320 px y zoom 400 %, con evidencia
 - [ ] Librería (curador): banner informativo no asertivo, Select, ítem de navegación que no sea enlace, menú lateral desde la izquierda
 - [ ] Validar en la tesis la agrupación de pasos por momento (ver pendientes_para_tesis.md, 2026-12-06)
