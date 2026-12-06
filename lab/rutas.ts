@@ -28,6 +28,24 @@ export interface Pantalla {
  */
 export const pantallas: Pantalla[] = [
   {
+    ruta: 'canal-a',
+    titulo: 'Canal · versión A',
+    descripcion: 'Barra lateral con secciones y subtítulos: Sprint actual con hilos por momento, Pendiente de ti y tarjeta de cuenta. Rol y escenario por URL (?rol=po|dev|sm, ?escenario=pendiente|hilo|panel|sprint-cerrado|vacio).',
+    componente: lazy(() => import('./pantallas/canal-app/pantalla-canal-a')),
+  },
+  {
+    ruta: 'canal-b',
+    titulo: 'Canal · versión B',
+    descripcion: 'Riel de íconos (Canal, Marco, Agentes, Ajustes) y segundo nivel con Sprints e hilos. Mismos parámetros de URL que la versión A.',
+    componente: lazy(() => import('./pantallas/canal-app/pantalla-canal-b')),
+  },
+  {
+    ruta: 'canal-c',
+    titulo: 'Canal · versión C',
+    descripcion: 'Riel delgado y encabezado superior con selector de Sprint, rol y pestañas Todo / Mi rol / Pendiente de mí. Mismos parámetros de URL que la versión A.',
+    componente: lazy(() => import('./pantallas/canal-app/pantalla-canal-c')),
+  },
+  {
     ruta: 'canal',
     titulo: 'Canal del equipo',
     descripcion: 'Canal con publicaciones de los agentes. Elige rol y escenario (?rol=po|dev|sm, ?escenario=pendiente|hilo|panel|sprint-cerrado|login|menu).',
