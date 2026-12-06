@@ -91,6 +91,7 @@ Antes de integrarlo al sitio:
 - [ ] Cuentas reales: siguen en espera (Fase 8)
 
 ## Design lab (carpeta lab/)
+Deuda de la librería: la barra superior con pestañas de Untitled (header-navigation, stories ConPestanas / EncabezadoConPestanas en a11y 'todo') usa role="tab" sin paneles; no usarla en el sitio hasta rehacerla con enlaces.
 Pendiente de la librería: Select con `supportingText` en las opciones da `label-content-name-mismatch` en axe (src/components/ui/untitled/select-item.tsx); no usarlo hasta resolverlo.
 
 App aparte (`npm run lab`, puerto 3002; `npm run build-lab` genera dist-lab/) para ver pantallas y flujos en alta fidelidad. Storybook queda solo para la librería. Su código puede ser de prueba: lo aprobado en el lab no se copia al sitio, dev lo replica en limpio en src/pages. Cómo agregar una pantalla: comentario al inicio de lab/rutas.ts.
