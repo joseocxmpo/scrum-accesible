@@ -1,0 +1,7 @@
+NUEVA Tokens.stories.tsx :: Tokens: passed
+NUEVA Tokens.stories.tsx :: Claro: passed
+NUEVA Tokens.stories.tsx :: Oscuro: passed
+NUEVA Tokens.stories.tsx :: Claro Y Oscuro: passed
+Base: 79 stories, 63 pasan, 16 fallan
+Nuevo: 83 stories, 67 pasan, 16 fallan
+Stories de la base con cambio de estado o de regla: 0

@@ -1,0 +1,216 @@
+│
+▲  Storybook found TypeScript 7.0.2 as the `typescript` package.
+│  TypeScript 7 does not include the compiler API that Storybook uses to
+│  read your component types for Controls and the Docs args table.
+│
+│  If package.json has no `typescript` entry, your package manager
+│  installed TypeScript 7 for Storybook's peer dependency. Add
+│  `typescript@^6` to the devDependencies in package.json.
+│
+│  If your project uses TypeScript 7, install TypeScript 7 and TypeScript
+│  6 side by side. In package.json, replace the `typescript` entry in
+│  devDependencies with these two entries:
+│
+│  "@typescript/native": "npm:typescript@^7.0.2",
+│  "typescript": "npm:@typescript/typescript6@^6.0.2"
+│
+│  `tsc` stays on TypeScript 7, and the `typescript` package is
+│  TypeScript 6. Both entries are necessary.
+│
+│  Then install dependencies and restart Storybook.
+│
+│  Until then, Storybook falls back to the deprecated builder docgen with
+│  `react-docgen`, which will be removed in Storybook 12.
+│
+│  More info:
+│  https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7
+│
+│
+▲  No story files found for the specified pattern: src/**/*.mdx
+
+ RUN  v5.1.2 /Users/joseocampo/Documents/Escuela/MTI/APACVDS/scrum-accesible
+
+ ✓ |storybook (chromium)| src/components/ui/card.stories.tsx (6 tests) 446ms
+   ✓ Predeterminado 331ms
+ ✓ |storybook (chromium)| src/components/ui/Tokens.stories.tsx (4 tests) 577ms
+   ✓ Tokens 416ms
+ ✓ |storybook (chromium)| src/components/Layout.stories.tsx (7 tests) 606ms
+   ✓ Contenido Corto 338ms
+ ✓ |storybook (chromium)| src/components/DiagramaUso.stories.tsx (4 tests) 650ms
+   ✓ Normal 438ms
+ ❯ |storybook (chromium)| src/components/ui/button.stories.tsx (10 tests | 1 failed) 974ms
+   ✓ Predeterminado 353ms
+   × Variantes 511ms
+   ✓ Tamanos 14ms
+   ✓ Solo Icono 12ms
+   ✓ Con Icono 11ms
+   ✓ Deshabilitado 16ms
+   ✓ Invalido 13ms
+   ✓ Texto Largo 12ms
+   ✓ Como Enlace 12ms
+   ✓ Tema Oscuro 20ms
+ ❯ |storybook (chromium)| src/components/ui/alert.stories.tsx (8 tests | 2 failed) 975ms
+   ✓ Predeterminado 373ms
+   × Destructiva 485ms
+   × Con Icono 45ms
+   ✓ Con Accion 14ms
+   ✓ Solo Titulo 11ms
+   ✓ Con Enlace 11ms
+   ✓ Texto Largo 14ms
+   ✓ Tema Oscuro 21ms
+ ❯ |storybook (chromium)| src/components/ui/dropdown-menu.stories.tsx (7 tests | 5 failed) 1201ms
+   ✓ Cerrado 271ms
+   ✓ Abrir Con Teclado 346ms
+   × Abierto 282ms
+   × Con Casillas Y Opciones 67ms
+   × Con Submenu 73ms
+   × Texto Largo 86ms
+   × Tema Oscuro 76ms
+ ❯ |storybook (chromium)| src/components/ui/table.stories.tsx (7 tests | 2 failed) 1153ms
+   ✓ Predeterminado 420ms
+   ✓ Con Pie 22ms
+   ✓ Fila Seleccionada 17ms
+   ✓ Sin Datos 19ms
+   × Movil 320 412ms
+   × Contenido Largo 247ms
+   ✓ Tema Oscuro 14ms
+ ✓ |storybook (chromium)| src/components/ui/native-select.stories.tsx (7 tests) 125ms
+ ✓ |storybook (chromium)| src/components/TipoBadge.stories.tsx (7 tests) 136ms
+ ✓ |storybook (chromium)| src/components/Texto.stories.tsx (8 tests) 198ms
+ ❯ |storybook (chromium)| src/components/SelectorTema.stories.tsx (8 tests | 6 failed) 2141ms
+   ✓ Cerrado 369ms
+   × Menu Abierto Con Teclado 519ms
+   × Elegir Oscuro Con Teclado 222ms
+   × Elegir Claro Con Teclado 147ms
+   × Elegir Sistema Con Teclado 405ms
+   ✓ Cerrar Con Escape 258ms
+   × Tema Oscuro 102ms
+   × Movil 320 119ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |storybook (chromium)| src/components/SelectorTema.stories.tsx > Menu Abierto Con Teclado
+ FAIL  |storybook (chromium)| src/components/SelectorTema.stories.tsx > Elegir Oscuro Con Teclado
+ FAIL  |storybook (chromium)| src/components/SelectorTema.stories.tsx > Elegir Claro Con Teclado
+ FAIL  |storybook (chromium)| src/components/SelectorTema.stories.tsx > Elegir Sistema Con Teclado
+ FAIL  |storybook (chromium)| src/components/SelectorTema.stories.tsx > Tema Oscuro
+ FAIL  |storybook (chromium)| src/components/SelectorTema.stories.tsx > Movil 320
+ FAIL  |storybook (chromium)| src/components/ui/dropdown-menu.stories.tsx > Abierto
+ FAIL  |storybook (chromium)| src/components/ui/dropdown-menu.stories.tsx > Con Casillas Y Opciones
+ FAIL  |storybook (chromium)| src/components/ui/dropdown-menu.stories.tsx > Con Submenu
+ FAIL  |storybook (chromium)| src/components/ui/dropdown-menu.stories.tsx > Texto Largo
+ FAIL  |storybook (chromium)| src/components/ui/dropdown-menu.stories.tsx > Tema Oscuro
+Error: 
+[34mClick to debug the error directly in Storybook: http://localhost:6006/?path=/story/sitio-selectortema--menu-abierto-con-teclado&addonPanel=storybook/interactions/panel[39m
+
+[2mexpect([22m[31mreceived[39m[2m).toHaveNoViolations([22m[32mexpected[39m[2m)[22m
+
+Expected the HTML found at $('div[data-aria-hidden="true"][aria-hidden="true"]:nth-child(6)') to have no violations:
+
+[90m<div data-aria-hidden="true" aria-hidden="true">[39m
+
+Received:
+
+[31m"ARIA hidden element must not be focusable or contain focusable elements (aria-hidden-focus)"[39m
+
+[33mFix all of the following:[39m
+[33m  Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden[39m
+
+You can find more information on this issue here: 
+[34mhttps://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus?application=axeAPI[39m
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |storybook (chromium)| src/components/ui/alert.stories.tsx > Destructiva
+Error: 
+[34mClick to debug the error directly in Storybook: http://localhost:6006/?path=/story/línea-base-shadcn-alert--destructiva&addonPanel=storybook/interactions/panel[39m
+
+[2mexpect([22m[31mreceived[39m[2m).toHaveNoViolations([22m[32mexpected[39m[2m)[22m
+
+Expected the HTML found at $('.text-balance') to have no violations:
+
+[90m<div data-slot="alert-description" class="text-sm text-balance text-muted-foreground md:text-pretty [&amp;_a]:underline [&amp;_a]:underline-offset-3 [&amp;_a]:hover:text-foreground [&amp;_p:not(:last-child)]:mb-4">Revisa tu conexión e inténtalo de nuevo.</div>[39m
+
+Received:
+
+[31m"Elements must meet minimum color contrast ratio thresholds (color-contrast)"[39m
+
+[33mFix any of the following:[39m
+[33m  Element has insufficient color contrast of 4.49 (foreground color: #ea1a23, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1[39m
+
+You can find more information on this issue here: 
+[34mhttps://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI[39m
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |storybook (chromium)| src/components/ui/alert.stories.tsx > Con Icono
+Error: 
+[34mClick to debug the error directly in Storybook: http://localhost:6006/?path=/story/línea-base-shadcn-alert--con-icono&addonPanel=storybook/interactions/panel[39m
+
+[2mexpect([22m[31mreceived[39m[2m).toHaveNoViolations([22m[32mexpected[39m[2m)[22m
+
+Expected the HTML found at $('.text-destructive > .text-balance.text-muted-foreground.md\:text-pretty') to have no violations:
+
+[90m<div data-slot="alert-description" class="text-sm text-balance text-muted-foreground md:text-pretty [&amp;_a]:underline [&amp;_a]:underline-offset-3 [&amp;_a]:hover:text-foreground [&amp;_p:not(:last-child)]:mb-4">Falta completar un campo obligatorio.</div>[39m
+
+Received:
+
+[31m"Elements must meet minimum color contrast ratio thresholds (color-contrast)"[39m
+
+[33mFix any of the following:[39m
+[33m  Element has insufficient color contrast of 4.49 (foreground color: #ea1a23, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1[39m
+
+You can find more information on this issue here: 
+[34mhttps://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI[39m
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |storybook (chromium)| src/components/ui/button.stories.tsx > Variantes
+Error: 
+[34mClick to debug the error directly in Storybook: http://localhost:6006/?path=/story/línea-base-shadcn-button--variantes&addonPanel=storybook/interactions/panel[39m
+
+[2mexpect([22m[31mreceived[39m[2m).toHaveNoViolations([22m[32mexpected[39m[2m)[22m
+
+Expected the HTML found at $('.bg-destructive\/10') to have no violations:
+
+[90m<button data-slot="button" data-variant="destructive" data-size="default" class="group/button inline-...">[39m
+
+Received:
+
+[31m"Elements must meet minimum color contrast ratio thresholds (color-contrast)"[39m
+
+[33mFix any of the following:[39m
+[33m  Element has insufficient color contrast of 4 (foreground color: #e7000b, background color: #fde6e7, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1[39m
+
+You can find more information on this issue here: 
+[34mhttps://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI[39m
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |storybook (chromium)| src/components/ui/table.stories.tsx > Movil 320
+ FAIL  |storybook (chromium)| src/components/ui/table.stories.tsx > Contenido Largo
+Error: 
+[34mClick to debug the error directly in Storybook: http://localhost:6006/?path=/story/línea-base-shadcn-table--movil-320&addonPanel=storybook/interactions/panel[39m
+
+[2mexpect([22m[31mreceived[39m[2m).toHaveNoViolations([22m[32mexpected[39m[2m)[22m
+
+Expected the HTML found at $('.relative') to have no violations:
+
+[90m<div data-slot="table-container" class="relative w-full overflow-x-auto">[39m
+
+Received:
+
+[31m"Scrollable region must have keyboard access (scrollable-region-focusable)"[39m
+
+[33mFix any of the following:[39m
+[33m  Element should have focusable content[39m
+[33m  Element should be focusable[39m
+
+You can find more information on this issue here: 
+[34mhttps://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=axeAPI[39m
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  5 failed | 7 passed (12)
+      Tests  16 failed | 67 passed (83)
+   Start at  21:45:58
+   Duration  4.14s (tests 36%, setup 31%, worker 28%, import 5%)
+
+JSON report written to /private/tmp/claude-501/s/682832020222/scratchpad/fin/storybook-repeticion2.json
+exit=1

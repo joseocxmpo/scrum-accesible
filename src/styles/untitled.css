@@ -1,0 +1,68 @@
+/*
+ * Globales de Untitled UI React adaptados al sitio.
+ *
+ * Origen: https://github.com/untitleduico/react (styles/globals.css), licencia MIT,
+ *   Copyright (c) 2025 Untitled UI. Commit bff7606f3ce705f0ba5984f383f11f865024e1f7.
+ *
+ * Cambios respecto al original:
+ *  - No importa "tailwindcss" (lo hace src/index.css) ni typography.css (no se usa .prose).
+ *  - El variante `dark` reacciona a la clase `dark` de <html> (la que pone src/lib/tema.tsx)
+ *    en lugar de `dark-mode`. Reemplaza al variante de shadcn: cubre también a `.dark` mismo.
+ *  - No se fija font-family en html/body: lo hace index.css con Inter.
+ */
+@import "./theme.css";
+
+@plugin "tailwindcss-react-aria-components";
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant label (& [data-label]);
+@custom-variant focus-input-within (&:has(input:focus));
+
+@utility scrollbar-hide {
+    /* Chrome, Safari y Opera */
+    &::-webkit-scrollbar {
+        display: none;
+        -webkit-appearance: none;
+    }
+
+    /* IE, Edge y Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+@utility transition-inherit-all {
+    transition-property: inherit;
+    transition-duration: inherit;
+    transition-timing-function: inherit;
+}
+
+html,
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-variant-ligatures: contextual;
+    font-variant-ligatures: contextual;
+    -webkit-font-kerning: normal;
+    font-kerning: normal;
+}
+
+/* Oculta la flecha por defecto de details/summary en Safari. */
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Oculta las flechas de los campos numéricos. */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* Oculta el botón de borrar (X) de los campos de búsqueda. */
+input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}

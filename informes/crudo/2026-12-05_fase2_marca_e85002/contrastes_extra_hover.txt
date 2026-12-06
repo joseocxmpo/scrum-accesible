@@ -1,0 +1,3 @@
+| claro | Boton shadcn default hover (bg-primary/80 sobre --background): texto --primary-foreground | 3.50 | 4.5 |
+| oscuro | Boton shadcn default hover (bg-primary/80 sobre --background): texto --primary-foreground | 3.70 | 4.5 |
+| oscuro | Idem sobre --card | 3.81 | 4.5 |

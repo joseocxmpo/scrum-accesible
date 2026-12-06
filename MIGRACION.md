@@ -13,10 +13,10 @@ Antes de empezar: etiqueta `v0.1` en main (estado con shadcn, citado en la tesis
 - [ ] PUERTA 1: apruebo la línea base
 
 ## Fase 2. Base de Untitled UI
-- [ ] Instalación manual para Vite (guía de Untitled UI): paquetes, theme.css, globals.css, utilidades
-- [ ] Decidir tokens: color de marca, tipografía (hoy Geist), radios
-- [ ] Unificar tema: Untitled UI + selector actual con `?tema=claro|oscuro`
-- [ ] Conectar el MCP de Untitled UI según su guía
+- [x] Instalación manual para Vite (guía de Untitled UI): paquetes, theme.css, globals.css, utilidades
+- [x] Decidir tokens: marca #E85002 (brand-600; botón #C44300), Inter, radios de Untitled UI
+- [x] Unificar tema: Untitled UI + selector actual con `?tema=claro|oscuro`
+- [x] Conectar el MCP de Untitled UI según su guía
 - [ ] PUERTA 1: apruebo tokens y tema en Storybook
 
 ## Fase 3. Componentes, uno por uno (curador-ds → qa-diseno → auditor-a11y → revisor)
@@ -69,3 +69,12 @@ Los aplica la autora a mano, o quita un momento esa regla y se los pide al jefe.
 - [ ] `.claude/agents/sincronizador.md` y `.claude/skills/sincronizar-tesis/SKILL.md` (paso 2):
       leer la tesis con `git -C ../tesis-accesibilidad show <versión>:<ruta>`,
       nunca con `git checkout`, para no cambiar la carpeta de la tesis.
+- [ ] `.claude/skills/story-estados/SKILL.md`, agregar: "Formato de las stories:
+      CSF Next de Storybook 11. Importa `preview` desde `.storybook/preview`,
+      define `const meta = preview.meta({ title, component, ... })` y cada story
+      como `export const Estado = meta.story({ ... })`. No uses `Meta`, `StoryObj`,
+      `satisfies` ni `export default`. Para reutilizar el render de otra story usa
+      `Otra.input.render`."
+- [ ] `.claude/settings.json`: `Edit(/informes/crudo/**)` también impide CREAR carpetas nuevas
+      de evidencia (el auditor no pudo guardar la Fase 2). Decidir si se cambia para que
+      proteja solo lo existente o si la autora copia cada corrida a mano.

@@ -1,13 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '../../../.storybook/preview'
 import { expect, userEvent, within } from 'storybook/test'
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from './native-select'
 
-const meta = {
+const meta = preview.meta({
   title: 'Línea base (shadcn)/NativeSelect',
   component: NativeSelect,
-} satisfies Meta<typeof NativeSelect>
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 const opciones = (
   <>
@@ -17,7 +15,7 @@ const opciones = (
   </>
 )
 
-export const Predeterminado: Story = {
+export const Predeterminado = meta.story({
   render: (args) => (
     <div className="flex flex-col gap-1.5 p-4">
       <label htmlFor="rol">Rol de ejemplo</label>
@@ -33,9 +31,9 @@ export const Predeterminado: Story = {
     await userEvent.selectOptions(sel, 'dev')
     await expect(sel).toHaveValue('dev')
   },
-}
+})
 
-export const Pequeno: Story = {
+export const Pequeno = meta.story({
   args: { size: 'sm' },
   render: (args) => (
     <div className="flex flex-col gap-1.5 p-4">
@@ -45,9 +43,9 @@ export const Pequeno: Story = {
       </NativeSelect>
     </div>
   ),
-}
+})
 
-export const Deshabilitado: Story = {
+export const Deshabilitado = meta.story({
   render: () => (
     <div className="flex flex-col gap-1.5 p-4">
       <label htmlFor="rol-dis">Rol (deshabilitado)</label>
@@ -59,9 +57,9 @@ export const Deshabilitado: Story = {
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByLabelText('Rol (deshabilitado)')).toBeDisabled()
   },
-}
+})
 
-export const Invalido: Story = {
+export const Invalido = meta.story({
   render: () => (
     <div className="flex flex-col gap-1.5 p-4">
       <label htmlFor="rol-inv">Rol (inválido)</label>
@@ -72,9 +70,9 @@ export const Invalido: Story = {
       <p id="rol-inv-ayuda" className="text-sm text-destructive">Selecciona un rol para continuar.</p>
     </div>
   ),
-}
+})
 
-export const ConGrupos: Story = {
+export const ConGrupos = meta.story({
   render: () => (
     <div className="flex flex-col gap-1.5 p-4">
       <label htmlFor="rol-grp">Rol agrupado</label>
@@ -89,9 +87,9 @@ export const ConGrupos: Story = {
       </NativeSelect>
     </div>
   ),
-}
+})
 
-export const TextoLargo: Story = {
+export const TextoLargo = meta.story({
   render: () => (
     <div className="flex w-56 flex-col gap-1.5 p-4">
       <label htmlFor="rol-lg">Opción con texto largo</label>
@@ -103,10 +101,10 @@ export const TextoLargo: Story = {
       </NativeSelect>
     </div>
   ),
-}
+})
 
-export const TemaOscuro: Story = {
+export const TemaOscuro = meta.story({
   globals: { tema: 'oscuro' },
-  render: Predeterminado.render,
+  render: Predeterminado.input.render,
   args: {},
-}
+})

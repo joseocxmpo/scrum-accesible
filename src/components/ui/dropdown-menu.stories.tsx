@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '../../../.storybook/preview'
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test'
 import {
   DropdownMenu,
@@ -19,13 +19,11 @@ import {
 } from './dropdown-menu'
 import { Button } from './button'
 
-const meta = {
+const meta = preview.meta({
   title: 'Línea base (shadcn)/DropdownMenu',
   component: DropdownMenu,
   decorators: [(Story) => <div className="min-h-64 p-4"><Story /></div>],
-} satisfies Meta<typeof DropdownMenu>
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 const Basico = ({ abierto = false }: { abierto?: boolean }) => (
   <DropdownMenu defaultOpen={abierto}>
@@ -47,11 +45,11 @@ const Basico = ({ abierto = false }: { abierto?: boolean }) => (
   </DropdownMenu>
 )
 
-export const Cerrado: Story = {
+export const Cerrado = meta.story({
   render: () => <Basico />,
-}
+})
 
-export const AbrirConTeclado: Story = {
+export const AbrirConTeclado = meta.story({
   render: () => <Basico />,
   play: async ({ canvasElement }) => {
     const disparador = within(canvasElement).getByRole('button', { name: 'Acciones' })
@@ -69,13 +67,13 @@ export const AbrirConTeclado: Story = {
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument())
     await expect(disparador).toHaveFocus()
   },
-}
+})
 
-export const Abierto: Story = {
+export const Abierto = meta.story({
   render: () => <Basico abierto />,
-}
+})
 
-export const ConCasillasYOpciones: Story = {
+export const ConCasillasYOpciones = meta.story({
   render: function Render() {
     const [ver, setVer] = useState(true)
     const [orden, setOrden] = useState('fecha')
@@ -104,9 +102,9 @@ export const ConCasillasYOpciones: Story = {
     await expect(casilla).toHaveAttribute('aria-checked', 'true')
     await userEvent.click(screen.getByRole('menuitemradio', { name: 'Nombre' }))
   },
-}
+})
 
-export const ConSubmenu: Story = {
+export const ConSubmenu = meta.story({
   render: () => (
     <DropdownMenu defaultOpen>
       <DropdownMenuTrigger asChild>
@@ -124,9 +122,9 @@ export const ConSubmenu: Story = {
       </DropdownMenuContent>
     </DropdownMenu>
   ),
-}
+})
 
-export const TextoLargo: Story = {
+export const TextoLargo = meta.story({
   render: () => (
     <DropdownMenu defaultOpen>
       <DropdownMenuTrigger asChild>
@@ -138,9 +136,9 @@ export const TextoLargo: Story = {
       </DropdownMenuContent>
     </DropdownMenu>
   ),
-}
+})
 
-export const TemaOscuro: Story = {
+export const TemaOscuro = meta.story({
   globals: { tema: 'oscuro' },
   render: () => <Basico abierto />,
-}
+})
