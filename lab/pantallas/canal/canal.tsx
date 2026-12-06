@@ -1,5 +1,5 @@
 /*
- * EXPLORACIÓN del "canal del equipo" (parte con cuenta del sitio). No es una página: no se enruta.
+ * EXPLORACIÓN del "canal del equipo" (parte con cuenta del sitio). Vive en el design lab (lab/pantallas/canal/); no es una página del sitio.
  * Todo es simulado: la persona, las respuestas del agente y los mensajes son inventados y no se guardan.
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"

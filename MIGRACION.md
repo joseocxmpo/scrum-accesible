@@ -80,9 +80,10 @@ Los aplica la autora a mano, o quita un momento esa regla y se los pide al jefe.
       proteja solo lo existente o si la autora copia cada corrida a mano.
 
 ## Exploración: canal del equipo (rama exploracion/canal-del-equipo)
-Prototipo en Storybook (Exploración/Canal del equipo) para iterar la dirección creativa de la parte con cuenta.
+Prototipo ahora en el design lab (lab/pantallas/canal/; rutas /canal y /canal-entrar con ?rol= y ?escenario=; ya no está en Storybook) para iterar la dirección creativa de la parte con cuenta.
 Antes de integrarlo al sitio:
 - [ ] Foco tras cerrar menú/modal con la API de React Aria (hoy: sondeo de [role=dialog], solo para exploración)
+- [ ] Pruebas de teclado y foco que eran stories: lab/pantallas/canal/PRUEBAS.md (checklist manual para la réplica de dev)
 - [ ] Auditor: teclado y lector de pantalla a 320 px y zoom 400 %, con evidencia
 - [ ] Librería (curador): banner informativo no asertivo, Select, ítem de navegación que no sea enlace, menú lateral desde la izquierda
 - [ ] Validar en la tesis la agrupación de pasos por momento (ver pendientes_para_tesis.md, 2026-12-06)
