@@ -1,0 +1,49 @@
+[1mRunning axe-core 4.14.1 in chrome-headless[22m
+[1m[22m
+[1mTesting [4m[34mhttp://localhost:4174/?tema=claro[39m[24m[22m ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+[32m 0 violations found![39m
+[1m[22m
+[1mTesting [4m[34mhttp://localhost:4174/marco?tema=claro[39m[24m[22m ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+[32m 0 violations found![39m
+[1m[22m
+[1mTesting [4m[34mhttp://localhost:4174/roles?tema=claro[39m[24m[22m ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+[32m 0 violations found![39m
+[1m[22m
+[1mTesting [4m[34mhttp://localhost:4174/roles/product-owner?tema=claro[39m[24m[22m ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+[32m 0 violations found![39m
+[1m[22m
+[1mTesting [4m[34mhttp://localhost:4174/roles/developers?tema=claro[39m[24m[22m ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+[32m 0 violations found![39m
+[1m[22m
+[1mTesting [4m[34mhttp://localhost:4174/roles/scrum-master?tema=claro[39m[24m[22m ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+[32m 0 violations found![39m
+[1m[22m
+[1mTesting [4m[34mhttp://localhost:4174/agentes?tema=claro[39m[24m[22m ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+[32m 0 violations found![39m
+[1m[22m
+[1mTesting [4m[34mhttp://localhost:4174/como-se-usa?tema=claro[39m[24m[22m ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+[32m 0 violations found![39m
+[1m[22m
+[1mTesting [4m[34mhttp://localhost:4174/instalacion?tema=claro[39m[24m[22m ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+[32m 0 violations found![39m
+[1m[22m
+[1mTesting [4m[34mhttp://localhost:4174/no-existe?tema=claro[39m[24m[22m ... please wait, this may take a minute.
+Waiting for 1000 milliseconds after page loads...
+[32m 0 violations found![39m
+[1mTesting complete of 10 pages[22m
+[1m[22m
+Saved file at /private/tmp/claude-501/s/682832020222/scratchpad/fin/sitio/axe-claro.json 
+
+[3mPlease note that only 20% to 50% of all accessibility issues can automatically be detected. [23m
+[3mManual testing is always required. For more information see:[23m
+[3m[4m[34mhttps://dequeuniversity.com/class/testing[39m[24m[23m
+[3m[23m

@@ -1,0 +1,28 @@
+== claro
+a "Saltar al contenido" outline=3px solid oklch(0.145 0 0) bg=rgb(196, 67, 0) boxShadow=none
+a "Scrum Accesible" outline=3px solid oklch(0.145 0 0) bg=rgba(0, 0, 0, 0) boxShadow=none
+button "Tema: Claro" outline=3px solid oklab(0.633183 0.153765 0.127269 / 0.5) bg=oklch(1 0 0) boxShadow=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0
+a "Inicio" outline=3px solid oklch(0.145 0 0) bg=oklch(0.97 0 0) boxShadow=none
+a "El marco" outline=3px solid oklch(0.145 0 0) bg=oklch(0.97 0 0) boxShadow=none
+a "Guía por rol" outline=3px solid oklch(0.145 0 0) bg=oklch(0.97 0 0) boxShadow=none
+a "Los 3 agentes" outline=3px solid oklch(0.145 0 0) bg=oklch(0.97 0 0) boxShadow=none
+a "Cómo se usa" outline=3px solid oklch(0.145 0 0) bg=oklch(0.97 0 0) boxShadow=none
+a "Instalación" outline=3px solid oklch(0.145 0 0) bg=rgb(196, 67, 0) boxShadow=none
+a "Descargar historia-acc" outline=3px solid oklch(0.145 0 0) bg=oklch(0.97 0 0) boxShadow=none
+a "Descargar verificacion" outline=3px solid oklch(0.145 0 0) bg=oklch(0.97 0 0) boxShadow=none
+a "Descargar dod-retro-ac" outline=3px solid oklch(0.145 0 0) bg=oklch(0.97 0 0) boxShadow=none
+== oscuro
+a "Saltar al contenido" outline=3px solid oklch(0.985 0 0) bg=rgb(232, 80, 2) boxShadow=none
+a "Scrum Accesible" outline=3px solid oklch(0.985 0 0) bg=rgba(0, 0, 0, 0) boxShadow=none
+button "Tema: Oscuro" outline=3px solid oklab(0.633183 0.153765 0.127269 / 0.5) bg=oklab(1 0 0 / 0.045) boxShadow=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0
+a "Inicio" outline=3px solid oklch(0.985 0 0) bg=oklch(0.269 0 0) boxShadow=none
+a "El marco" outline=3px solid oklch(0.985 0 0) bg=oklch(0.269 0 0) boxShadow=none
+a "Guía por rol" outline=3px solid oklch(0.985 0 0) bg=oklch(0.269 0 0) boxShadow=none
+a "Los 3 agentes" outline=3px solid oklch(0.985 0 0) bg=oklch(0.269 0 0) boxShadow=none
+a "Cómo se usa" outline=3px solid oklch(0.985 0 0) bg=oklch(0.269 0 0) boxShadow=none
+a "Instalación" outline=3px solid oklch(0.985 0 0) bg=rgb(232, 80, 2) boxShadow=none
+a "Descargar historia-acc" outline=3px solid oklch(0.985 0 0) bg=oklch(0.269 0 0) boxShadow=none
+a "Descargar verificacion" outline=3px solid oklch(0.985 0 0) bg=oklch(0.269 0 0) boxShadow=none
+a "Descargar dod-retro-ac" outline=3px solid oklch(0.985 0 0) bg=oklch(0.269 0 0) boxShadow=none
+claro BUTTON "Tema: Claro" outline=3px solid oklch(0.145 0 0) focus-visible=true
+oscuro BUTTON "Tema: Oscuro" outline=3px solid oklch(0.985 0 0) focus-visible=true
