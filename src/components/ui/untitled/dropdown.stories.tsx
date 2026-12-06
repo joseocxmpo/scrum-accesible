@@ -13,6 +13,7 @@ import { DropdownAccountCardXS } from './dropdown-account-card-xs'
 import { DropdownAccountCardSM } from './dropdown-account-card-sm'
 import { DropdownAccountCardMD } from './dropdown-account-card-md'
 import { DropdownAccountBreadcrumb } from './dropdown-account-breadcrumb'
+import { accionesEjemplo, cuentasEjemplo } from './ejemplos-navegacion'
 
 const meta = preview.meta({
   title: 'Librería (Untitled)/Dropdown',
@@ -30,7 +31,7 @@ const abrirYCerrar = (nombre: string | RegExp, elemento = 'button') =>
     const menu = await within(document.body).findByRole('menu')
     await waitFor(() => expect(menu).toBeVisible())
     await userEvent.keyboard('{ArrowDown}')
-    await expect(within(menu).getAllByRole('menuitem').some((i) => i === document.activeElement)).toBe(true)
+    await expect([...within(menu).queryAllByRole('menuitem'), ...within(menu).queryAllByRole('menuitemradio')].some((i) => i === document.activeElement)).toBe(true)
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(within(document.body).queryByRole('menu')).toBeNull())
     await expect(disparador).toHaveFocus()
@@ -54,7 +55,22 @@ export const ConBuscador = meta.story({
 })
 export const BotonEnlace = meta.story({ render: () => <DropdownButtonLink /> })
 export const Avatar = meta.story({ render: () => <DropdownAvatar /> })
-export const CuentaBoton = meta.story({ render: () => <DropdownAccountButton />, play: abrirYCerrar('Cuenta') })
+export const CuentaBoton = meta.story({
+  render: () => <DropdownAccountButton items={cuentasEjemplo} acciones={accionesEjemplo()} />,
+  play: abrirYCerrar('Cuenta'),
+})
+export const CuentaBotonSinCuentas = meta.story({
+  render: () => <DropdownAccountButton acciones={accionesEjemplo()} />,
+  play: abrirYCerrar('Cuenta'),
+})
+export const CuentaAvatar = meta.story({
+  render: () => <DropdownAccountButton variante="avatar" items={cuentasEjemplo} acciones={accionesEjemplo()} />,
+  play: abrirYCerrar(/Menú de la cuenta de Ana Torres/),
+})
+export const CuentaBotonTemaOscuro = meta.story({
+  globals: { tema: 'oscuro' },
+  render: () => <DropdownAccountButton items={cuentasEjemplo} acciones={accionesEjemplo()} />,
+})
 export const CuentaTarjetaXS = meta.story({ render: () => <DropdownAccountCardXS /> })
 export const CuentaTarjetaSM = meta.story({ render: () => <DropdownAccountCardSM /> })
 export const CuentaTarjetaMD = meta.story({ render: () => <DropdownAccountCardMD /> })

@@ -18,6 +18,7 @@ import {
     LayoutAlt01,
     LifeBuoy01,
     LineChartUp03,
+    LogOut01,
     MessageChatCircle,
     NotificationBox,
     Package,
@@ -31,6 +32,7 @@ import {
     UsersPlus,
 } from "@untitledui/icons";
 import { Badge, BadgeWithDot } from "@/components/ui/untitled/badge";
+import type { NavAccountAction, NavAccountType } from "@/components/ui/untitled/nav-account-card";
 import type { NavItemDividerType, NavItemType } from "@/components/ui/untitled/nav-config";
 
 export const navItemsSimple: NavItemType[] = [
@@ -191,4 +193,16 @@ export const footerItemsSimple: NavItemType[] = [
 export const footerItemsDualTier: (NavItemType & { icon: NonNullable<NavItemType["icon"]> })[] = [
     { label: "Soporte", href: "/soporte", icon: LifeBuoy01 },
     { label: "Configuración", href: "/configuracion", icon: Settings01 },
+];
+
+/** Cuentas de ejemplo (inventadas) para el menú de la cuenta. */
+export const cuentasEjemplo: NavAccountType[] = [
+    { id: "ana", nombre: "Ana Torres", detalle: "ana@ejemplo.test", iniciales: "AT", estado: "online" },
+    { id: "mateo", nombre: "Mateo Vargas", detalle: "mateo@ejemplo.test", iniciales: "MV", estado: "offline" },
+];
+
+/** Acciones de ejemplo para el menú de la cuenta; los llamados reciben una función de registro. */
+export const accionesEjemplo = (alActivar: (id: string) => void = () => {}): NavAccountAction[] => [
+    { id: "perfil", label: "Ver perfil", icon: User01, onAction: () => alActivar("perfil") },
+    { id: "salir", label: "Cerrar sesión", icon: LogOut01, onAction: () => alActivar("salir") },
 ];

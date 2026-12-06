@@ -1,7 +1,9 @@
 /*
  * Origen: https://github.com/untitleduico/react (components/base/badges/badges.tsx), licencia MIT,
  *   Copyright (c) 2025 Untitled UI. Commit bff7606f3ce705f0ba5984f383f11f865024e1f7.
- * Adaptación: solo rutas de importación (cx, utilidades y componentes hermanos de esta carpeta).
+ * Adaptación: rutas de importación (cx, utilidades y componentes hermanos de esta carpeta).
+ * Quitado: la variante BadgeWithFlag (y el tipo FlagTypes), porque cargaba banderas desde https://www.untitledui.com/images/flags/ (recurso externo)
+ *   y su texto alternativo estaba en inglés.
  * Tokens: los de src/styles/theme.css (marca naranja). Sin PRO.
  * Puente shadcn: bg-primary, bg-secondary y text-primary se escriben como bg-(color:--color-bg-primary), etc.,
  *   porque src/index.css los redirige a shadcn mientras convivan (quitar al terminar la Fase 6).
@@ -12,7 +14,7 @@ import type { MouseEventHandler, ReactNode } from "react";
 import { X as CloseX } from "@untitledui/icons";
 import { Dot } from "@/components/ui/untitled/dot-icon";
 import { cx } from "@/lib/cx";
-import type { BadgeColors, BadgeTypeToColorMap, BadgeTypes, FlagTypes, IconComponentType, Sizes } from "./badge-types";
+import type { BadgeColors, BadgeTypeToColorMap, BadgeTypes, IconComponentType, Sizes } from "./badge-types";
 import { badgeTypes } from "./badge-types";
 
 export const filledColors: Record<BadgeColors, { root: string; addon: string; addonButton: string }> = {
@@ -266,49 +268,6 @@ export const BadgeWithIcon = <T extends BadgeTypes>(props: BadgeWithIconProps<T>
             {IconLeading && <IconLeading className={cx(colors.styles[color].addon, "size-3 stroke-3")} />}
             {children}
             {IconTrailing && <IconTrailing className={cx(colors.styles[color].addon, "size-3 stroke-3")} />}
-        </span>
-    );
-};
-
-interface BadgeWithFlagProps<T extends BadgeTypes> {
-    /** The shape and treatment of the badge: `pill-color` is fully rounded, `color` is a rounded rectangle, and `modern` is a white badge with a border and a subtle shadow. */
-    type?: T;
-    /** Controls the gap, padding, and font size of the badge. */
-    size?: Sizes;
-    /** The ISO country code of the flag shown before the label. It is loaded as a circular SVG from the Untitled UI flag CDN and also used for the image alt text. */
-    flag?: FlagTypes;
-    /** The color palette used for the badge background, text, and ring. The `modern` type only supports `gray`. */
-    color?: BadgeTypeToColorMap<typeof withPillTypes>[T];
-    /** The content shown after the flag, usually a country or region name. */
-    children: ReactNode;
-}
-
-export const BadgeWithFlag = <T extends BadgeTypes>(props: BadgeWithFlagProps<T>) => {
-    const { size = "md", color = "gray", flag = "AU", type = "pill-color", children } = props;
-
-    const colors = withPillTypes[type];
-
-    const pillSizes = {
-        sm: "gap-1 py-0.5 pl-0.75 pr-2 text-xs font-medium",
-        md: "gap-1.5 py-0.5 pl-1 pr-2.5 text-sm font-medium",
-        lg: "gap-1.5 py-1 pl-1.5 pr-3 text-sm font-medium",
-    };
-    const badgeSizes = {
-        sm: "gap-1 py-0.5 pl-1 pr-1.5 text-xs font-medium",
-        md: "gap-1.5 py-0.5 pl-1.5 pr-2 text-sm font-medium",
-        lg: "gap-1.5 py-1 pl-2 pr-2.5 text-sm font-medium rounded-lg",
-    };
-
-    const sizes = {
-        [badgeTypes.pillColor]: pillSizes,
-        [badgeTypes.badgeColor]: badgeSizes,
-        [badgeTypes.badgeModern]: badgeSizes,
-    };
-
-    return (
-        <span className={cx(colors.common, sizes[type][size], colors.styles[color].root)}>
-            <img src={`https://www.untitledui.com/images/flags/${flag}.svg`} className="size-4 max-w-none rounded-full" alt={`${flag} flag`} />
-            {children}
         </span>
     );
 };

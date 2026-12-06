@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/untitled/input";
 import { LogoSitio } from "@/components/ui/untitled/logo-sitio";
 import { cx } from "@/lib/cx";
 import { MobileNavigationHeader } from "@/components/ui/untitled/mobile-header";
-import { NavAccountCard } from "@/components/ui/untitled/nav-account-card";
+import { NavAccountCard, type NavAccountAction, type NavAccountType } from "@/components/ui/untitled/nav-account-card";
 import { NavItemBase } from "@/components/ui/untitled/nav-item";
 import { NavList } from "@/components/ui/untitled/nav-list";
 import type { NavItemType } from "@/components/ui/untitled/nav-config";
@@ -37,6 +37,14 @@ interface SidebarNavigationProps {
     className?: string;
     /** Whether to round the account card avatar. */
     avatarRounded?: boolean;
+    /** Cuentas de la tarjeta de cuenta. Sin cuentas no se dibuja. */
+    accountItems?: NavAccountType[];
+    /** `id` de la cuenta actual. */
+    selectedAccountId?: string;
+    /** Se llama con el `id` de la cuenta elegida. */
+    onSelectAccount?: (id: string) => void;
+    /** Acciones opcionales del menú de la cuenta. */
+    accountActions?: NavAccountAction[];
 }
 
 export const SidebarNavigationSimple = ({
@@ -47,6 +55,10 @@ export const SidebarNavigationSimple = ({
     showAccountCard = true,
     hideBorder = false,
     className,
+    accountItems,
+    selectedAccountId,
+    onSelectAccount,
+    accountActions,
 }: SidebarNavigationProps) => {
     const MAIN_SIDEBAR_WIDTH = 280;
 
@@ -90,7 +102,7 @@ export const SidebarNavigationSimple = ({
 
                 {featureCard}
 
-                {showAccountCard && <NavAccountCard />}
+                {showAccountCard && <NavAccountCard items={accountItems} selectedId={selectedAccountId} onSelect={onSelectAccount} acciones={accountActions} />}
             </div>
         </aside>
     );

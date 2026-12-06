@@ -13,7 +13,7 @@ import { SearchLg } from "@untitledui/icons";
 import { Input } from "@/components/ui/untitled/input";
 import { LogoSitio } from "@/components/ui/untitled/logo-sitio";
 import { MobileNavigationHeader } from "@/components/ui/untitled/mobile-header";
-import { NavAccountCard } from "@/components/ui/untitled/nav-account-card";
+import { NavAccountCard, type NavAccountAction, type NavAccountType } from "@/components/ui/untitled/nav-account-card";
 import { NavList } from "@/components/ui/untitled/nav-list";
 import type { NavItemDividerType, NavItemType } from "@/components/ui/untitled/nav-config";
 
@@ -22,9 +22,17 @@ interface SidebarNavigationSectionDividersProps {
     activeUrl?: string;
     /** List of items to display. */
     items: (NavItemType | NavItemDividerType)[];
+    /** Cuentas de la tarjeta de cuenta. Sin cuentas no se dibuja. */
+    accountItems?: NavAccountType[];
+    /** `id` de la cuenta actual. */
+    selectedAccountId?: string;
+    /** Se llama con el `id` de la cuenta elegida. */
+    onSelectAccount?: (id: string) => void;
+    /** Acciones opcionales del menú de la cuenta. */
+    accountActions?: NavAccountAction[];
 }
 
-export const SidebarNavigationSectionDividers = ({ activeUrl, items }: SidebarNavigationSectionDividersProps) => {
+export const SidebarNavigationSectionDividers = ({ activeUrl, items, accountItems, selectedAccountId, onSelectAccount, accountActions }: SidebarNavigationSectionDividersProps) => {
     const MAIN_SIDEBAR_WIDTH = 276;
 
     const content = (
@@ -49,7 +57,7 @@ export const SidebarNavigationSectionDividers = ({ activeUrl, items }: SidebarNa
             <NavList activeUrl={activeUrl} items={items} />
 
             <div className="mt-auto flex flex-col gap-5 px-2 py-4 lg:gap-6 lg:px-4 lg:py-4">
-                <NavAccountCard />
+                <NavAccountCard items={accountItems} selectedId={selectedAccountId} onSelect={onSelectAccount} acciones={accountActions} />
             </div>
         </aside>
     );

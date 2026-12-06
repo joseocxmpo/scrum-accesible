@@ -3,6 +3,7 @@
  *   Copyright (c) 2025 Untitled UI. Commit bff7606f3ce705f0ba5984f383f11f865024e1f7.
  * Adaptación: rutas de importación (cx, utilidades y componentes hermanos de esta carpeta) y clases puente de tokens; textos de interfaz
  *   traducidos al español y datos de ejemplo inventados (sin fotos ni personas reales) donde el original traía inglés o muestras; la marca de Untitled se cambia por logo-sitio.
+ * Cambio de API (propio): `accountItems`, `selectedAccountId`, `onSelectAccount` y `accountActions` configuran la tarjeta de cuenta (antes fija).
  * Tokens: los de src/styles/theme.css (marca naranja). Sin PRO.
  * Puente shadcn: bg-primary, bg-secondary y text-primary se escriben como bg-(color:--color-bg-primary), etc.,
  *   porque src/index.css los redirige a shadcn mientras convivan (quitar al terminar la Fase 6).
@@ -13,7 +14,7 @@ import { SearchLg } from "@untitledui/icons";
 import { ButtonUtility } from "@/components/ui/untitled/button-utility";
 import { LogoSitio } from "@/components/ui/untitled/logo-sitio";
 import { MobileNavigationHeader } from "@/components/ui/untitled/mobile-header";
-import { NavAccountCard } from "@/components/ui/untitled/nav-account-card";
+import { NavAccountCard, type NavAccountAction, type NavAccountType } from "@/components/ui/untitled/nav-account-card";
 import { NavItemBase } from "@/components/ui/untitled/nav-item";
 import type { NavItemType } from "@/components/ui/untitled/nav-config";
 
@@ -22,9 +23,17 @@ interface SidebarNavigationSectionsSubheadingsProps {
     activeUrl?: string;
     /** List of items to display. */
     items: Array<{ label: string; items: NavItemType[] }>;
+    /** Cuentas de la tarjeta de cuenta. Sin cuentas no se dibuja la tarjeta. */
+    accountItems?: NavAccountType[];
+    /** `id` de la cuenta actual. */
+    selectedAccountId?: string;
+    /** Se llama con el `id` de la cuenta elegida. */
+    onSelectAccount?: (id: string) => void;
+    /** Acciones opcionales del menú de la cuenta. */
+    accountActions?: NavAccountAction[];
 }
 
-export const SidebarNavigationSectionsSubheadings = ({ activeUrl = "/", items }: SidebarNavigationSectionsSubheadingsProps) => {
+export const SidebarNavigationSectionsSubheadings = ({ activeUrl = "/", items, accountItems, selectedAccountId, onSelectAccount, accountActions }: SidebarNavigationSectionsSubheadingsProps) => {
     const MAIN_SIDEBAR_WIDTH = 276;
 
     const content = (
@@ -61,7 +70,7 @@ export const SidebarNavigationSectionsSubheadings = ({ activeUrl = "/", items }:
             </ul>
 
             <div className="mt-auto flex flex-col gap-5 px-2 py-4 lg:gap-6 lg:px-4 lg:py-4">
-                <NavAccountCard />
+                <NavAccountCard items={accountItems} selectedId={selectedAccountId} onSelect={onSelectAccount} acciones={accountActions} />
             </div>
         </aside>
     );

@@ -3,6 +3,7 @@
  *   Copyright (c) 2025 Untitled UI. Commit bff7606f3ce705f0ba5984f383f11f865024e1f7.
  * Adaptación: rutas de importación (cx, utilidades y componentes hermanos de esta carpeta) y clases puente de tokens; textos de interfaz
  *   traducidos al español y datos de ejemplo inventados (sin fotos ni personas reales) donde el original traía inglés o muestras; la marca de Untitled se cambia por logo-sitio.
+ * Cambio de API (propio): `accountItems`, `selectedAccountId`, `onSelectAccount` y `accountActions` configuran la tarjeta de cuenta; `segundoNivelFijo` deja el segundo nivel visible sin puntero.
  * Tokens: los de src/styles/theme.css (marca naranja). Sin PRO.
  * Puente shadcn: bg-primary, bg-secondary y text-primary se escriben como bg-(color:--color-bg-primary), etc.,
  *   porque src/index.css los redirige a shadcn mientras convivan (quitar al terminar la Fase 6).
@@ -17,7 +18,7 @@ import { Input } from "@/components/ui/untitled/input";
 import { LogoSitio } from "@/components/ui/untitled/logo-sitio";
 import { cx } from "@/lib/cx";
 import { MobileNavigationHeader } from "@/components/ui/untitled/mobile-header";
-import { NavAccountCard, type NavAccountType } from "@/components/ui/untitled/nav-account-card";
+import { NavAccountCard, type NavAccountAction, type NavAccountType } from "@/components/ui/untitled/nav-account-card";
 import { NavItemBase } from "@/components/ui/untitled/nav-item";
 import { NavList } from "@/components/ui/untitled/nav-list";
 import type { NavItemType } from "@/components/ui/untitled/nav-config";
@@ -37,6 +38,15 @@ interface SidebarNavigationDualTierProps {
     selectedAccountId?: string;
     /** The items of the nav account card. */
     accountItems?: NavAccountType[];
+    /** Se llama con el `id` de la cuenta elegida. */
+    onSelectAccount?: (id: string) => void;
+    /** Acciones opcionales del menú de la cuenta. */
+    accountActions?: NavAccountAction[];
+    /**
+     * Deja el segundo nivel siempre visible (sin depender del puntero) para la sección activa.
+     * Así es alcanzable con teclado y en pantallas táctiles.
+     */
+    segundoNivelFijo?: boolean;
 }
 
 export const SidebarNavigationDualTier = ({
@@ -47,12 +57,15 @@ export const SidebarNavigationDualTier = ({
     featureCard,
     selectedAccountId,
     accountItems,
+    onSelectAccount,
+    accountActions,
+    segundoNivelFijo = false,
 }: SidebarNavigationDualTierProps) => {
     const activeItem = [...items, ...footerItems].find((item) => item.href === activeUrl || item.items?.some((subItem) => subItem.href === activeUrl));
     const [currentItem, setCurrentItem] = useState(activeItem ?? items[1] ?? items[0]);
     const [isHovering, setIsHovering] = useState(false);
 
-    const isSecondarySidebarVisible = isHovering && Boolean(currentItem?.items?.length);
+    const isSecondarySidebarVisible = (segundoNivelFijo || isHovering) && Boolean(currentItem?.items?.length);
 
     const MAIN_SIDEBAR_WIDTH = 280;
     const SECONDARY_SIDEBAR_WIDTH = 256;
@@ -120,7 +133,7 @@ export const SidebarNavigationDualTier = ({
 
                     {featureCard}
 
-                    <NavAccountCard selectedAccountId={selectedAccountId} items={accountItems} />
+                    <NavAccountCard selectedId={selectedAccountId} items={accountItems} onSelect={onSelectAccount} acciones={accountActions} />
                 </div>
             </div>
         </aside>

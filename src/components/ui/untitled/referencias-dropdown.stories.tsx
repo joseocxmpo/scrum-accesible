@@ -8,6 +8,7 @@ import { DropdownSearchSimple } from './dropdown-search-simple'
 import { DropdownButtonLink } from './dropdown-button-link'
 import { DropdownAvatar } from './dropdown-avatar'
 import { DropdownAccountButton } from './dropdown-account-button'
+import { accionesEjemplo, cuentasEjemplo } from './ejemplos-navegacion'
 import { DropdownAccountCardXS } from './dropdown-account-card-xs'
 import { DropdownAccountCardSM } from './dropdown-account-card-sm'
 import { DropdownAccountCardMD } from './dropdown-account-card-md'
@@ -33,7 +34,7 @@ const Todas = () => (
     <Caso titulo="Botón de enlace"><DropdownButtonLink /></Caso>
     <Caso titulo="Menú contextual"><DropdownContextMenuSimple /></Caso>
     <Caso titulo="Avatar"><DropdownAvatar /></Caso>
-    <Caso titulo="Cuenta con botón"><DropdownAccountButton /></Caso>
+    <Caso titulo="Cuenta con botón"><DropdownAccountButton items={cuentasEjemplo} acciones={accionesEjemplo()} /></Caso>
     <Caso titulo="Cuenta, tarjeta XS"><DropdownAccountCardXS /></Caso>
     <Caso titulo="Cuenta, tarjeta SM"><DropdownAccountCardSM /></Caso>
     <Caso titulo="Cuenta, tarjeta MD"><DropdownAccountCardMD /></Caso>

@@ -4,6 +4,7 @@
  * Adaptación: rutas de importación (cx, utilidades y componentes hermanos de esta carpeta) y clases puente de tokens; textos de interfaz
  *   traducidos al español y datos de ejemplo inventados (sin fotos ni personas reales) donde el original traía inglés o muestras; la marca de Untitled se cambia por logo-sitio.
  * Cambio de accesibilidad: el botón del avatar lleva aria-label (axe: button-name).
+ * Cambio de API (propio): `accountItems`, `selectedAccountId`, `onSelectAccount` y `accountActions` reemplazan la cuenta fija; el avatar usa DropdownAccountButton.
  * Tokens: los de src/styles/theme.css (marca naranja). Sin PRO.
  * Puente shadcn: bg-primary, bg-secondary y text-primary se escriben como bg-(color:--color-bg-primary), etc.,
  *   porque src/index.css los redirige a shadcn mientras convivan (quitar al terminar la Fase 6).
@@ -14,13 +15,12 @@ import type { FC } from "react";
 import { useState } from "react";
 import { DotsVertical, LifeBuoy01, Settings01 } from "@untitledui/icons";
 import { AnimatePresence, motion } from "motion/react";
-import { Button as AriaButton, DialogTrigger as AriaDialogTrigger, Popover as AriaPopover } from "react-aria-components";
-import { Avatar } from "@/components/ui/untitled/avatar";
+import { DropdownAccountButton } from "@/components/ui/untitled/dropdown-account-button";
 import { ButtonUtility } from "@/components/ui/untitled/button-utility";
 import { LogoSitio, LogoSitioMinimo } from "@/components/ui/untitled/logo-sitio";
 import { cx } from "@/lib/cx";
 import { MobileNavigationHeader } from "@/components/ui/untitled/mobile-header";
-import { NavAccountCard, NavAccountMenu } from "@/components/ui/untitled/nav-account-card";
+import { NavAccountCard, type NavAccountAction, type NavAccountType } from "@/components/ui/untitled/nav-account-card";
 import { NavButton } from "@/components/ui/untitled/nav-button";
 import { NavItemBase } from "@/components/ui/untitled/nav-item";
 import { NavList } from "@/components/ui/untitled/nav-list";
@@ -37,12 +37,26 @@ interface SidebarNavigationSlimProps {
     hideBorder?: boolean;
     /** Whether to hide the right side border. */
     hideRightBorder?: boolean;
+    /** Cuentas del menú de la cuenta (avatar de la barra delgada y tarjeta móvil). Sin cuentas no se dibuja. */
+    accountItems?: NavAccountType[];
+    /** `id` de la cuenta actual. */
+    selectedAccountId?: string;
+    /** Se llama con el `id` de la cuenta elegida. */
+    onSelectAccount?: (id: string) => void;
+    /** Acciones opcionales del menú de la cuenta. */
+    accountActions?: NavAccountAction[];
 }
 
-export const SidebarNavigationSlim = ({ activeUrl, items, footerItems = [], hideBorder, hideRightBorder }: SidebarNavigationSlimProps) => {
+export const SidebarNavigationSlim = ({ activeUrl, items, footerItems = [], hideBorder, hideRightBorder, accountItems = [], selectedAccountId, onSelectAccount, accountActions }: SidebarNavigationSlimProps) => {
     const activeItem = [...items, ...footerItems].find((item) => item.href === activeUrl || item.items?.some((subItem) => subItem.href === activeUrl));
     const [currentItem, setCurrentItem] = useState(activeItem ?? items[1] ?? items[0]);
     const [isHovering, setIsHovering] = useState(false);
+    const [cuentaInterna, setCuentaInterna] = useState<string | undefined>(undefined);
+    const cuentaActual = accountItems.find((c) => c.id === (selectedAccountId ?? cuentaInterna)) ?? accountItems[0];
+    const elegirCuenta = (id: string) => {
+        setCuentaInterna(id);
+        onSelectAccount?.(id);
+    };
 
     const isSecondarySidebarVisible = isHovering && Boolean(currentItem?.items?.length);
 
@@ -99,33 +113,15 @@ export const SidebarNavigationSlim = ({ activeUrl, items, footerItems = [], hide
                         </ul>
                     )}
 
-                    <AriaDialogTrigger>
-                        <AriaButton
-                            aria-label="Menú de la cuenta"
-                            className={({ isPressed, isFocused }) =>
-                                cx("group relative inline-flex rounded-full", (isPressed || isFocused) && "outline-2 outline-offset-2 outline-focus-ring")
-                            }
-                        >
-                            {/* Sin iniciales: el texto visible de un botón debe estar en su nombre accesible (axe: label-content-name-mismatch); queda el ícono de persona. */}
-                            <Avatar border status="online" size="md" alt="Ana Torres" />
-                        </AriaButton>
-                        <AriaPopover
-                            placement="right bottom"
-                            offset={8}
-                            crossOffset={6}
-                            className={({ isEntering, isExiting }) =>
-                                cx(
-                                    "will-change-transform",
-                                    isEntering &&
-                                        "duration-300 ease-out animate-in fade-in placement-right:slide-in-from-left-2 placement-top:slide-in-from-bottom-2 placement-bottom:slide-in-from-top-2",
-                                    isExiting &&
-                                        "duration-150 ease-in animate-out fade-out placement-right:slide-out-to-left-2 placement-top:slide-out-to-bottom-2 placement-bottom:slide-out-to-top-2",
-                                )
-                            }
-                        >
-                            <NavAccountMenu />
-                        </AriaPopover>
-                    </AriaDialogTrigger>
+                    {accountItems.length > 0 && (
+                        <DropdownAccountButton
+                            variante="avatar"
+                            items={accountItems}
+                            selectedId={cuentaActual?.id}
+                            onSelect={elegirCuenta}
+                            acciones={accountActions}
+                        />
+                    )}
                 </div>
             </div>
         </aside>
@@ -156,10 +152,12 @@ export const SidebarNavigationSlim = ({ activeUrl, items, footerItems = [], hide
                             ))}
                         </ul>
                         <div className="sticky bottom-0 mt-auto flex justify-between bg-(color:--color-bg-primary) pb-5">
-                            <div>
-                                <p className="text-sm font-semibold text-(color:--color-text-primary)">Ana Torres</p>
-                                <p className="text-sm text-tertiary">ana@ejemplo.test</p>
-                            </div>
+                            {cuentaActual && (
+                                <div>
+                                    <p className="text-sm font-semibold text-(color:--color-text-primary)">{cuentaActual.nombre}</p>
+                                    <p className="text-sm text-tertiary">{cuentaActual.detalle}</p>
+                                </div>
+                            )}
                             <div className="absolute -top-1 right-0">
                                 <ButtonUtility size="xs" color="tertiary" tooltip="Cerrar sesión" icon={DotsVertical} />
                             </div>
@@ -209,7 +207,7 @@ export const SidebarNavigationSlim = ({ activeUrl, items, footerItems = [], hide
                             </NavItemBase>
                         </div>
 
-                        <NavAccountCard />
+                        <NavAccountCard items={accountItems} selectedId={cuentaActual?.id} onSelect={elegirCuenta} acciones={accountActions} />
                     </div>
                 </aside>
             </MobileNavigationHeader>

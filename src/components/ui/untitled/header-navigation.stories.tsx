@@ -7,6 +7,7 @@ import { Button } from './button'
 import { DropdownAvatar } from './dropdown-avatar'
 import { DropdownAccountCardSM } from './dropdown-account-card-sm'
 import { MarcoApp } from './ayudas-stories'
+import { accionesEjemplo, cuentasEjemplo } from './ejemplos-navegacion'
 
 const subItems = [
   { label: 'Resumen', href: '/tablero/resumen' },
@@ -49,7 +50,7 @@ const meta = preview.meta({
 export const Simple = meta.story({
   render: () => (
     <MarcoApp alto={240}>
-      <HeaderNavigationBase activeUrl="/tablero" items={itemsSimples} />
+      <HeaderNavigationBase activeUrl="/tablero" items={itemsSimples} accountItems={cuentasEjemplo} accountActions={accionesEjemplo()} />
     </MarcoApp>
   ),
   play: async ({ canvasElement }) => {
@@ -159,7 +160,7 @@ export const Movil320 = meta.story({
   globals: { viewport: { value: 'mobile1', isRotated: false } },
   render: () => (
     <MarcoApp alto={240}>
-      <HeaderNavigationBase activeUrl="/tablero" items={itemsSimples} />
+      <HeaderNavigationBase activeUrl="/tablero" items={itemsSimples} accountItems={cuentasEjemplo} accountActions={accionesEjemplo()} />
     </MarcoApp>
   ),
   play: async ({ canvasElement }) => {

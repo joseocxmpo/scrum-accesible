@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/untitled/input";
 import { LogoSitio } from "@/components/ui/untitled/logo-sitio";
 import { cx } from "@/lib/cx";
 import { MobileNavigationHeader } from "@/components/ui/untitled/mobile-header";
-import { NavAccountCard } from "@/components/ui/untitled/nav-account-card";
+import { NavAccountCard, type NavAccountAction, type NavAccountType } from "@/components/ui/untitled/nav-account-card";
 import { NavButton } from "@/components/ui/untitled/nav-button";
 import { NavItemBase } from "@/components/ui/untitled/nav-item";
 import { NavList } from "@/components/ui/untitled/nav-list";
@@ -76,9 +76,17 @@ interface HeaderNavigationBaseProps {
      * @default "buttons"
      */
     secondaryType?: "buttons" | "tabs";
+    /** Cuentas de la tarjeta de cuenta. Sin cuentas no se dibuja. */
+    accountItems?: NavAccountType[];
+    /** `id` de la cuenta actual. */
+    selectedAccountId?: string;
+    /** Se llama con el `id` de la cuenta elegida. */
+    onSelectAccount?: (id: string) => void;
+    /** Acciones opcionales del menú de la cuenta. */
+    accountActions?: NavAccountAction[];
 }
 
-const DefaultActions = ({ activeUrl }: { activeUrl?: string }) => {
+const DefaultActions = ({ activeUrl, accountItems, selectedAccountId, onSelectAccount, accountActions }: Pick<HeaderNavigationBaseProps, "activeUrl" | "accountItems" | "selectedAccountId" | "onSelectAccount" | "accountActions">) => {
     return (
         <>
             <div className="flex gap-0.5">
@@ -99,7 +107,9 @@ const DefaultActions = ({ activeUrl }: { activeUrl?: string }) => {
                 </div>
             </div>
 
-            <DropdownAccountButton />
+            {accountItems && accountItems.length > 0 && (
+                <DropdownAccountButton items={accountItems} selectedId={selectedAccountId} onSelect={onSelectAccount} acciones={accountActions} />
+            )}
         </>
     );
 };
@@ -112,6 +122,10 @@ export const HeaderNavigationBase = ({
     actions,
     centered = false,
     secondaryType = "buttons",
+    accountItems,
+    selectedAccountId,
+    onSelectAccount,
+    accountActions,
 }: HeaderNavigationBaseProps) => {
     const isActive = (item: NavItem) => item.current ?? isItemActive(item.href, activeUrl);
 
@@ -165,7 +179,7 @@ export const HeaderNavigationBase = ({
                             </NavItemBase>
                         </div>
 
-                        <NavAccountCard />
+                        <NavAccountCard items={accountItems} selectedId={selectedAccountId} onSelect={onSelectAccount} acciones={accountActions} />
                     </div>
                 </aside>
             </MobileNavigationHeader>
@@ -198,7 +212,7 @@ export const HeaderNavigationBase = ({
                         </nav>
 
                         <div className={cx("flex items-center gap-3", centered ? "flex-1 justify-end" : "ml-auto")}>
-                            {hasCustomActions ? actions : <DefaultActions activeUrl={activeUrl} />}
+                            {hasCustomActions ? actions : <DefaultActions activeUrl={activeUrl} accountItems={accountItems} selectedAccountId={selectedAccountId} onSelectAccount={onSelectAccount} accountActions={accountActions} />}
                         </div>
                     </div>
                 </section>
