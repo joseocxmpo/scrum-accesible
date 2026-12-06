@@ -27,3 +27,8 @@ dist-ssr
 informes/crudo/**/axe-*.json
 .env
 .env.*
+
+*storybook.log
+storybook-static
+
+storybook-static/
