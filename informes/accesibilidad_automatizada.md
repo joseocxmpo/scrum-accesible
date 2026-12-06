@@ -209,3 +209,65 @@ Zoom y contraste
 - [ ] Zoom al 200 % y a 320 px de ancho: sin pérdida de contenido ni de funciones; sin scroll horizontal de página (las tablas pueden desplazarse dentro de su región).
 - [ ] Medir a mano el contraste del rojo destructive en Alert y Button, en tema claro y oscuro.
 - [ ] Espaciado de texto aumentado: no se corta texto.
+
+## Fase 2: tokens y marca #E85002 (2026-12-05)
+
+**Una prueba automática no establece conformidad con WCAG; falta revisión manual.** Verificación de los tokens y el tema nuevos (base de Untitled UI, Inter, radios, marca #E85002; brand-700 #C44300 como tono sólido). Esta sección no afirma que el sitio sea conforme.
+
+- Rama y commit: `fase-2-base`, bc83ac8 (vuelta 1 de corrección). Fecha: 2026-12-05. Sitio servido en el puerto 4174 (`npm run build` y `npx vite preview --port 4174 --strictPort`).
+- Hubo una medición previa sobre d1ee8cc con tokens de marca bajo el mínimo (texto de marca en oscuro, fondos de marca suaves); motivó la vuelta 1 y no se guarda. Esta corrida la reemplaza.
+- Herramientas: axe CLI 4.14.1 y pa11y 10.0.0 (Chrome y chromedriver 158.0.8127.108), puppeteer 25.19.0; Storybook 11.0.2, addon-a11y 11.0.2 (axe-core 4.14.1), vitest 5.1.2, playwright 1.65.2; Node 26.13.1.
+- Crudo: `informes/crudo/2026-12-05_fase2_marca_e85002/` (README.md con comandos exactos). La carpeta `informes/crudo/2026-12-05_fase2_tokens/` es de una corrida interrumpida con una paleta descartada; no se usó.
+- Comparación del sitio con la corrida previa más reciente: `informes/crudo/como-se-usa/` (2026-11-30).
+
+### Contrastes medidos (fórmula WCAG 2.x, valores resueltos por el navegador)
+
+Tabla completa en `contrastes.md` (176 filas, claro y oscuro). Todos los pares de la tabla de cabecera de `src/styles/theme.css` se midieron y coinciden con ella (mismo valor a dos decimales); ninguno queda bajo su mínimo (4.5 texto, 3 componentes y foco). Pares clave:
+
+| Par | Claro | Oscuro | Mínimo |
+| --- | --- | --- | --- |
+| Texto sobre botón primario (brand-700) | 5.06 (blanco) | 4.85 (neutral-50) | 4.5 |
+| Idem sobre hover (brand-800) | 8.15 | 7.81 | 4.5 |
+| Textos secundario, terciario, cuaternario sobre el botón | 4.85, 4.59, 4.59 | 4.64 | 4.5 |
+| Icono sobre el botón (icon-fg-brand_on-brand) | 3.46 | 3.41 | 3 |
+| Texto de marca sobre fondo / neutral-900 / neutral-800 | 5.06 / 4.85 / 4.64 | 8.00 / 7.24 / 6.11 | 4.5 |
+| Texto de marca sobre bg-brand-primary / bg-brand-secondary | 4.59 / 4.59 (ambos brand-50) | 6.86 (brand-950) / 4.63 (brand-900) | 4.5 |
+| Texto de marca hover sobre fondo / brand-primary / brand-secondary / neutral-800 | 8.15 / 7.40 / 7.40 / 7.48 | 10.61 / 9.10 / 6.14 / 8.11 | 4.5 |
+| Borde, icono y anillo de marca (brand-600) sobre fondo | 3.76 | 5.26 | 3 |
+| Icono de marca sobre brand-50 / neutral-100 (claro); neutral-800 / brand-950 / brand-900 (oscuro) | 3.42 / 3.45 | 4.02 / 4.51 / 3.05 | 3 |
+| Contorno de foco real (`--foreground`) sobre fondo | 19.80 | 18.97 | 3 |
+| Contorno de foco real sobre botón de marca | 3.91 | 4.85 | 3 |
+
+Diferencias con la tabla de cabecera de `theme.css`: ninguna en los pares que la tabla lista. Puntos que la tabla no cubre y siguen igual que antes de la vuelta 1:
+1. El anillo de foco de marca (brand-600) sobre el botón de marca mide 1.34 (Untitled, claro y oscuro) y 1.00 (botón shadcn en oscuro, mismo color). No es el indicador que se ve: `src/index.css` impone `:focus-visible { outline: 3px solid var(--foreground) !important }` y al tabular el navegador devuelve ese contorno (`foco_real.txt`). Un componente que pintara el anillo como sombra quedaría bajo 3 (no probado).
+2. Texto shadcn `--primary` (brand-600 en oscuro) sobre `--muted` (neutral-800): 4.02, bajo 4.5. La vuelta 1 cambió los tokens Untitled, no `--primary`. En el código no aparece `text-primary` sobre `bg-muted`; solo `Button` variante `link` usa `text-primary` (sin fondo propio) y se midió sobre fondo (5.26) y tarjeta (4.76). Verificar en uso real.
+3. Hover del botón shadcn por defecto (`hover:bg-primary/80`, calculado con mezcla alfa, no medido en navegador): 3.50 claro y 3.70 oscuro para el texto (mín. 4.5). Pendiente declarado para la Fase 3.
+4. Bordes neutros (no son de marca): `border-primary` de Untitled 1.48 claro y 1.91 oscuro; `--input` y `--border` de shadcn 1.26 claro y 1.48 / 1.26 oscuro, frente a 3 si el borde es lo único que identifica un control (1.4.11). Decisión de diseño pendiente.
+5. Insignia `utility-brand-600` sobre `utility-brand-50` en claro: 3.42 (mín. 4.5 si lleva texto).
+
+Pares utility-brand sueltos (400/500/600 sobre brand-800 en oscuro, que valen brand-600/500/400 sobre #902E00): 2.17 / 2.48 / 3.29. Confirmado que no se usan: ninguna clase `utility-brand`, `bg-brand-primary`, `bg-brand-secondary` ni `text-brand-*` aparece en `src/` fuera de `theme.css` (solo la story Tokens muestra `--color-text-brand-secondary` y `--color-bg-brand-solid`). No son bloqueo mientras no se usen.
+
+Tokens no emitidos: Tailwind 4 solo incluye en el CSS las variables usadas. Las filas de `icon-fg-brand_on-brand`, `fg-brand-primary_alt` y `utility-brand-*` en claro se resolvieron leyendo theme.css, no el build.
+
+### Storybook (npm run test-storybook) frente a la línea base
+
+- Dos corridas idénticas: 83 stories en 12 archivos; 67 pasan y 16 fallan. Línea base (566b192): 79 stories, 63 pasan y 16 fallan. Las 79 stories de la línea base: 0 cambios de estado ni de regla en ambas corridas. Las 4 nuevas (Diseño/Tokens: Tokens, Claro, Oscuro, Claro Y Oscuro) pasan.
+- Fallas: aria-hidden-focus 11, color-contrast 3 (Alert, dos con 4.49, y Button Variantes con 4.0; el rojo destructive, ajeno a la marca), scrollable-region-focusable 2; las mismas que la línea base. La intermitencia conocida de SelectorTema (`aria-hidden-focus`) no apareció en estas dos corridas: las 4 stories de teclado fallaron en ambas, como en la línea base. No se infiere que la intermitencia esté resuelta.
+
+### Sitio completo (10 rutas, claro y oscuro)
+
+Sin diferencias con `informes/crudo/como-se-usa/` (resumen por ruta idéntico): axe 0 violaciones en las 20 combinaciones; /como-se-usa con 1 regla incompleta (color-contrast, texto dentro del SVG) por tema y pa11y con 38 errores en esa ruta (los mismos incompletos de axe; pa11y sale con código 2 ahí, como antes); advertencias de pa11y por ruta iguales (1, 67, 1, 1, 1, 1, 13, 1, 5, 1). Reflow a 320 px: sin scroll horizontal ni objetivos menores de 24 px en las 20 combinaciones. Esto no muestra diferencias medibles por estas herramientas; no descarta cambios visuales ni de diseño tras la fuente, los radios y los tokens.
+
+### Qué NO se analizó
+- Solo el estado inicial de cada ruta y stories aisladas. No se abrieron `<details>`, filtros de /marco ni menús; no hay medición en navegador de hover, activo, deshabilitado ni del anillo de marca como sombra.
+- Contraste del texto del SVG de /como-se-usa (axe no lo calcula); tokens no emitidos solo calculados desde theme.css; transparencias con composición simple; hover del botón shadcn solo calculado.
+- Lector de pantalla, teclado de punta a punta, zoom 200 %, espaciado de texto: sin hacer. Carga real de Inter y su efecto en el diseño no revisados.
+
+### Revisión manual pendiente (ninguna marcada como hecha)
+- [ ] Teclado en todas las rutas con la fuente Inter y los radios nuevos: foco visible (contorno de 3 px) sobre botón de marca, enlaces y menú de tema, en claro y oscuro.
+- [ ] Contraste a mano en tema oscuro: botón de marca (dos versiones: Untitled brand-700 con texto claro y shadcn brand-600 con texto oscuro), texto de marca sobre tarjetas y superficies grises, insignias, fondos de marca suaves (brand-950 y brand-900).
+- [ ] Hover y foco del botón por defecto (3.50 y 3.70 calculados) y de enlaces de marca; `--primary` sobre `--muted` (4.02) si algún componente lo combina.
+- [ ] Decidir si los bordes neutros de controles (1.26 a 1.91) necesitan más contraste (1.4.11).
+- [ ] Lector de pantalla en Inicio, Marco (filtros) e Instalación; zoom 200 % y 320 px (con Inter más ancha que la fuente anterior); espaciado de texto aumentado.
+- [ ] Estados que las herramientas no ven: menús abiertos, `<details>`, filtros.
+- [ ] Intermitencia de `aria-hidden-focus` en SelectorTema: decidir si es real o falso positivo del arnés (pendiente desde la línea base).
