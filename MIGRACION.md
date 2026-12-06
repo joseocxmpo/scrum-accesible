@@ -75,3 +75,6 @@ Los aplica la autora a mano, o quita un momento esa regla y se los pide al jefe.
       como `export const Estado = meta.story({ ... })`. No uses `Meta`, `StoryObj`,
       `satisfies` ni `export default`. Para reutilizar el render de otra story usa
       `Otra.input.render`."
+- [ ] `.claude/settings.json`: `Edit(/informes/crudo/**)` también impide CREAR carpetas nuevas
+      de evidencia (el auditor no pudo guardar la Fase 2). Decidir si se cambia para que
+      proteja solo lo existente o si la autora copia cada corrida a mano.
