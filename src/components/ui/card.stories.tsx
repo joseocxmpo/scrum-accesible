@@ -1,16 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '../../../.storybook/preview'
 import { expect, within } from 'storybook/test'
 import { Button } from './button'
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './card'
 
-const meta = {
+const meta = preview.meta({
   title: 'Línea base (shadcn)/Card',
   component: Card,
-} satisfies Meta<typeof Card>
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
-export const Predeterminado: Story = {
+export const Predeterminado = meta.story({
   render: (args) => (
     <Card {...args} className="w-80">
       <CardHeader>
@@ -23,9 +21,9 @@ export const Predeterminado: Story = {
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByText('Planificación del sprint')).toBeVisible()
   },
-}
+})
 
-export const Pequena: Story = {
+export const Pequena = meta.story({
   args: { size: 'sm' },
   render: (args) => (
     <Card {...args} className="w-80">
@@ -36,9 +34,9 @@ export const Pequena: Story = {
       <CardContent>Contenido de ejemplo.</CardContent>
     </Card>
   ),
-}
+})
 
-export const ConAccionYPie: Story = {
+export const ConAccionYPie = meta.story({
   render: () => (
     <Card className="w-80">
       <CardHeader>
@@ -54,17 +52,17 @@ export const ConAccionYPie: Story = {
       </CardFooter>
     </Card>
   ),
-}
+})
 
-export const SoloContenido: Story = {
+export const SoloContenido = meta.story({
   render: () => (
     <Card className="w-80">
       <CardContent>Tarjeta sin encabezado ni pie.</CardContent>
     </Card>
   ),
-}
+})
 
-export const TextoLargo: Story = {
+export const TextoLargo = meta.story({
   render: () => (
     <Card className="w-64">
       <CardHeader>
@@ -78,9 +76,9 @@ export const TextoLargo: Story = {
       </CardContent>
     </Card>
   ),
-}
+})
 
-export const TemaOscuro: Story = {
+export const TemaOscuro = meta.story({
   globals: { tema: 'oscuro' },
-  render: ConAccionYPie.render,
-}
+  render: ConAccionYPie.input.render,
+})

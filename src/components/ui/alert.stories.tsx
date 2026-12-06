@@ -1,17 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '../../../.storybook/preview'
 import { expect, within } from 'storybook/test'
 import { InfoIcon, TriangleAlertIcon } from 'lucide-react'
 import { Alert, AlertAction, AlertDescription, AlertTitle } from './alert'
 import { Button } from './button'
 
-const meta = {
+const meta = preview.meta({
   title: 'Línea base (shadcn)/Alert',
   component: Alert,
-} satisfies Meta<typeof Alert>
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
-export const Predeterminado: Story = {
+export const Predeterminado = meta.story({
   render: (args) => (
     <Alert {...args}>
       <AlertTitle>Cambios guardados</AlertTitle>
@@ -21,9 +19,9 @@ export const Predeterminado: Story = {
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('alert')).toBeVisible()
   },
-}
+})
 
-export const Destructiva: Story = {
+export const Destructiva = meta.story({
   args: { variant: 'destructive' },
   render: (args) => (
     <Alert {...args}>
@@ -31,9 +29,9 @@ export const Destructiva: Story = {
       <AlertDescription>Revisa tu conexión e inténtalo de nuevo.</AlertDescription>
     </Alert>
   ),
-}
+})
 
-export const ConIcono: Story = {
+export const ConIcono = meta.story({
   render: () => (
     <div className="flex flex-col gap-4">
       <Alert>
@@ -48,9 +46,9 @@ export const ConIcono: Story = {
       </Alert>
     </div>
   ),
-}
+})
 
-export const ConAccion: Story = {
+export const ConAccion = meta.story({
   render: () => (
     <Alert>
       <AlertTitle>Nueva versión disponible</AlertTitle>
@@ -60,17 +58,17 @@ export const ConAccion: Story = {
       </AlertAction>
     </Alert>
   ),
-}
+})
 
-export const SoloTitulo: Story = {
+export const SoloTitulo = meta.story({
   render: () => (
     <Alert>
       <AlertTitle>Mensaje breve sin descripción</AlertTitle>
     </Alert>
   ),
-}
+})
 
-export const ConEnlace: Story = {
+export const ConEnlace = meta.story({
   render: () => (
     <Alert>
       <AlertTitle>Material de apoyo</AlertTitle>
@@ -79,9 +77,9 @@ export const ConEnlace: Story = {
       </AlertDescription>
     </Alert>
   ),
-}
+})
 
-export const TextoLargo: Story = {
+export const TextoLargo = meta.story({
   render: () => (
     <div className="w-72">
       <Alert>
@@ -92,9 +90,9 @@ export const TextoLargo: Story = {
       </Alert>
     </div>
   ),
-}
+})
 
-export const TemaOscuro: Story = {
+export const TemaOscuro = meta.story({
   globals: { tema: 'oscuro' },
   render: () => (
     <div className="flex flex-col gap-4">
@@ -108,4 +106,4 @@ export const TemaOscuro: Story = {
       </Alert>
     </div>
   ),
-}
+})

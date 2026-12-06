@@ -69,3 +69,9 @@ Los aplica la autora a mano, o quita un momento esa regla y se los pide al jefe.
 - [ ] `.claude/agents/sincronizador.md` y `.claude/skills/sincronizar-tesis/SKILL.md` (paso 2):
       leer la tesis con `git -C ../tesis-accesibilidad show <versión>:<ruta>`,
       nunca con `git checkout`, para no cambiar la carpeta de la tesis.
+- [ ] `.claude/skills/story-estados/SKILL.md`, agregar: "Formato de las stories:
+      CSF Next de Storybook 11. Importa `preview` desde `.storybook/preview`,
+      define `const meta = preview.meta({ title, component, ... })` y cada story
+      como `export const Estado = meta.story({ ... })`. No uses `Meta`, `StoryObj`,
+      `satisfies` ni `export default`. Para reutilizar el render de otra story usa
+      `Otra.input.render`."

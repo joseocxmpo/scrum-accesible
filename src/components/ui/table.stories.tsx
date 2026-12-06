@@ -1,13 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '../../../.storybook/preview'
 import { expect, within } from 'storybook/test'
 import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from './table'
 
-const meta = {
+const meta = preview.meta({
   title: 'Línea base (shadcn)/Table',
   component: Table,
-} satisfies Meta<typeof Table>
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 const filas = [
   { tarea: 'Definir criterios de aceptación', rol: 'Product Owner', estado: 'Hecha' },
@@ -45,7 +43,7 @@ const tabla = (extra?: { pie?: boolean; seleccionada?: boolean }) => (
   </Table>
 )
 
-export const Predeterminado: Story = {
+export const Predeterminado = meta.story({
   render: () => tabla(),
   play: async ({ canvasElement }) => {
     const c = within(canvasElement)
@@ -53,13 +51,13 @@ export const Predeterminado: Story = {
     await expect(c.getAllByRole('columnheader')).toHaveLength(3)
     await expect(c.getAllByRole('row')).toHaveLength(4)
   },
-}
+})
 
-export const ConPie: Story = { render: () => tabla({ pie: true }) }
+export const ConPie = meta.story({ render: () => tabla({ pie: true }) })
 
-export const FilaSeleccionada: Story = { render: () => tabla({ seleccionada: true }) }
+export const FilaSeleccionada = meta.story({ render: () => tabla({ seleccionada: true }) })
 
-export const SinDatos: Story = {
+export const SinDatos = meta.story({
   render: () => (
     <Table>
       <TableCaption>Tareas de ejemplo (sin resultados)</TableCaption>
@@ -76,19 +74,18 @@ export const SinDatos: Story = {
       </TableBody>
     </Table>
   ),
-}
+})
 
-export const Movil320: Story = {
+export const Movil320 = meta.story({
   globals: { viewport: { value: 'mobile1', isRotated: false } },
-  parameters: { viewport: { defaultViewport: 'mobile1' } },
   render: () => (
     <div className="w-[320px]">
       {tabla({ pie: true })}
     </div>
   ),
-}
+})
 
-export const ContenidoLargo: Story = {
+export const ContenidoLargo = meta.story({
   render: () => (
     <div className="w-[320px]">
       <Table>
@@ -108,9 +105,9 @@ export const ContenidoLargo: Story = {
       </Table>
     </div>
   ),
-}
+})
 
-export const TemaOscuro: Story = {
+export const TemaOscuro = meta.story({
   globals: { tema: 'oscuro' },
   render: () => tabla({ pie: true, seleccionada: true }),
-}
+})
