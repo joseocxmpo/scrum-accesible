@@ -1,15 +1,15 @@
 # Migración a Untitled UI + Storybook
 
 Rama de trabajo: `migracion-untitled`. Un PR por fase o por componente.
-Antes de empezar: etiqueta `v0.1` en main (estado con shadcn, citado en la tesis).
+Antes de empezar: etiqueta `v0.1` en main (estado con shadcn, citado en la tesis). Hecho el 2026-12-05 sobre 54e1f23.
 
 ## Fase 1. Storybook sobre lo que ya existe (línea base)
-- [ ] `npm create storybook@latest --features docs test a11y`
-- [ ] `npx storybook add @storybook/addon-mcp`
-- [ ] `.storybook/preview.ts`: `parameters.a11y.test = 'error'` y decorador de tema claro/oscuro
-- [ ] `claude mcp add --transport http storybook http://localhost:6006/mcp --scope project`
-- [ ] Stories de los componentes actuales (6 de ui/ + 5 del sitio) con todos sus estados
-- [ ] Guardar resultados de accesibilidad de esta línea base en informes/crudo/AAAA-MM-DD_storybook_base/
+- [x] `npm create storybook@latest --features docs test a11y`
+- [x] `npx storybook add @storybook/addon-mcp`
+- [x] `.storybook/preview.ts`: `parameters.a11y.test = 'error'` y decorador de tema claro/oscuro
+- [x] `claude mcp add --transport http storybook http://localhost:6006/mcp --scope project`
+- [x] Stories de los componentes actuales (6 de ui/ + 5 del sitio) con todos sus estados
+- [x] Guardar resultados de accesibilidad de esta línea base en informes/crudo/AAAA-MM-DD_storybook_base/
 - [ ] PUERTA 1: apruebo la línea base
 
 ## Fase 2. Base de Untitled UI
@@ -59,3 +59,13 @@ Se puede hacer en paralelo a las fases 3 y 4. No construye cuentas ni guarda dat
 - [ ] Diseño de roles y permisos (dev-back con la skill cambio-datos)
 - [ ] Pantallas de acceso y por rol (curador, diseñador UI, QA, auditor a11y)
 - [ ] PUERTA 3: aplico las migraciones yo
+
+## Pendientes del kit (.claude/, bloqueado para Claude por `Edit(/.claude/**)`)
+Los aplica la autora a mano, o quita un momento esa regla y se los pide al jefe.
+- [ ] `.claude/settings.json`, dentro de `deny`, agregar:
+      `"Bash(*supabase*db push*)"`, `"Bash(*supabase*db reset*--linked*)"`,
+      `"Bash(*supabase*migration up*)"`, `"Bash(*supabase*migration repair*)"`
+      (las reglas actuales no cubren variantes como `npx supabase@latest db push`).
+- [ ] `.claude/agents/sincronizador.md` y `.claude/skills/sincronizar-tesis/SKILL.md` (paso 2):
+      leer la tesis con `git -C ../tesis-accesibilidad show <versión>:<ruta>`,
+      nunca con `git checkout`, para no cambiar la carpeta de la tesis.

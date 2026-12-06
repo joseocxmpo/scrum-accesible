@@ -154,3 +154,58 @@ Se repitieron axe, pa11y y `scripts/reflow.mjs` con los mismos comandos en las 1
 | Flechas y bordes (`foreground` sobre `background`) | 19,80:1 | 18,97:1 |
 
 Pendiente de revisión manual: medir a mano el contraste del diagrama en ambos temas; comprobar con VoiceOver y NVDA que se anuncian el título y la descripción del SVG (`role="img"`, `<title>`, `<desc>`); comprobar el diagrama en Safari (usa `<foreignObject>`); zoom al 200 % y 400 %.
+
+## Línea base Storybook 2026-12-05
+
+**Una prueba automática no establece conformidad con WCAG; falta revisión manual.** Esta es la línea base del "antes" de la migración de shadcn/ui a Untitled UI (Fase 1 de MIGRACION.md). Las fallas NO se corrigen en esta fase.
+
+- Rama y commit: `migracion-untitled`, 566b192. Fecha: 2026-12-05.
+- Herramientas: Storybook 11.0.2, @storybook/addon-a11y 11.0.2 (axe-core 4.14.1), vitest 5.1.2 con @vitest/browser-playwright (playwright 1.65.2, Chromium), Node 26.13.1.
+- Configuración: `.storybook/preview.tsx` con `a11y: { test: 'error' }` (cualquier violación de axe hace fallar la story).
+- Comando: `npx vitest run --project=storybook --reporter=default --reporter=json --outputFile.json=informes/crudo/2026-12-05_storybook_base/resultado.json` (equivale a `npm run test-storybook` más reporte JSON).
+- Resultado: 79 stories en 11 archivos; 63 pasan y 16 fallan. Todas las fallas son de axe, una regla por story.
+- Crudo: `informes/crudo/2026-12-05_storybook_base/` (resultado.json, salida.txt, README.md).
+
+| Componente | Stories | Pasan | Fallan | Reglas de axe que fallan |
+| --- | --- | --- | --- | --- |
+| ui/Alert | 8 | 6 | 2 | color-contrast (Destructiva, Con Icono) |
+| ui/Button | 10 | 9 | 1 | color-contrast (Variantes) |
+| ui/Card | 6 | 6 | 0 | ninguna |
+| ui/DropdownMenu | 7 | 2 | 5 | aria-hidden-focus (Abierto, Con Casillas Y Opciones, Con Submenu, Texto Largo, Tema Oscuro) |
+| ui/NativeSelect | 7 | 7 | 0 | ninguna |
+| ui/Table | 7 | 5 | 2 | scrollable-region-focusable (Movil 320, Contenido Largo) |
+| DiagramaUso | 4 | 4 | 0 | ninguna |
+| Layout | 7 | 7 | 0 | ninguna |
+| SelectorTema | 8 | 2 | 6 | aria-hidden-focus (Menu Abierto Con Teclado, Elegir Oscuro/Claro/Sistema Con Teclado, Tema Oscuro, Movil 320) |
+| Texto | 8 | 8 | 0 | ninguna |
+| TipoBadge | 7 | 7 | 0 | ninguna |
+| **Total** | **79** | **63** | **16** | color-contrast 3, aria-hidden-focus 11, scrollable-region-focusable 2 |
+
+Detalle de las fallas:
+- color-contrast: el rojo destructive sobre su fondo claro mide 4:1 en Button (Variantes) y 4,49:1 en Alert (mínimo exigido 4,5:1 para texto normal).
+- aria-hidden-focus (11): con un menú abierto, el arnés marca elementos ocultos con `aria-hidden` que aún contienen elementos enfocables. Puede ser el efecto de Radix al ocultar el resto de la página mientras el menú está abierto, o un falso positivo del arnés. No está resuelto: queda marcado para revisión manual con lector de pantalla.
+- scrollable-region-focusable (2): el contenedor de la tabla con scroll horizontal (`data-slot="table-container"`) no es enfocable ni tiene contenido enfocable, así que un usuario de teclado podría no poder desplazarlo.
+
+**Qué no se analizó.** Solo stories aisladas de componentes (estado fijo de cada una), no el sitio completo ni sus rutas; esas corridas están en las secciones anteriores. No se evalúa lector de pantalla, uso real del teclado, zoom, ni el contraste de estados no cubiertos por una story. Las stories que pasan no demuestran ausencia de problemas: axe detecta solo una parte.
+
+### Lista de comprobación manual pendiente (ninguna marcada como hecha)
+
+Teclado
+- [ ] DropdownMenu y SelectorTema: abrir con Enter y Espacio, mover con flechas, cerrar con Esc y comprobar que el foco vuelve al botón.
+- [ ] Submenú de DropdownMenu: abrir y cerrar con flecha derecha e izquierda.
+- [ ] Table con scroll horizontal (320 px y contenido largo): comprobar si se puede desplazar con teclado (Tab hasta la región y flechas). Registrar si no se puede.
+- [ ] Ningún componente atrapa el foco; el orden de Tab es lógico.
+
+Foco visible
+- [ ] Contorno de foco visible en Button, NativeSelect, elementos de menú, enlaces y región de la tabla, en tema claro y oscuro.
+
+Lector de pantalla (VoiceOver con Safari y NVDA con Firefox o Chrome)
+- [ ] Con un menú abierto (DropdownMenu y SelectorTema): ¿se anuncia el menú, sus opciones y el estado marcado? ¿Se puede llegar a algún elemento oculto con `aria-hidden`? Decidir si aria-hidden-focus es real o falso positivo del arnés.
+- [ ] Alert: se anuncia el rol y el contenido (también el icono decorativo).
+- [ ] Table: se anuncian título, encabezados y celdas.
+- [ ] NativeSelect: se anuncia la opción elegida.
+
+Zoom y contraste
+- [ ] Zoom al 200 % y a 320 px de ancho: sin pérdida de contenido ni de funciones; sin scroll horizontal de página (las tablas pueden desplazarse dentro de su región).
+- [ ] Medir a mano el contraste del rojo destructive en Alert y Button, en tema claro y oscuro.
+- [ ] Espaciado de texto aumentado: no se corta texto.
