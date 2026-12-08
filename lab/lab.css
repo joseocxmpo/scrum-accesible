@@ -1,0 +1,9 @@
+/*
+ * CSS de entrada del design lab.
+ * Con `root: lab/` Tailwind 4 solo detecta clases dentro de lab/, no en src/.
+ * Aquí se importa el CSS del sitio (tokens y tema) y se declaran las dos
+ * carpetas a escanear. El sitio sigue usando src/index.css sin cambios.
+ */
+@import "../src/index.css";
+@source "../src";
+@source "./";

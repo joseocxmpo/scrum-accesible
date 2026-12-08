@@ -30,11 +30,13 @@ que tengo que decidir. No implementas tú: delegas.
 ## El equipo (subagentes en .claude/agents/)
 Diseño:
 - curador-ds: trae componentes de Untitled UI, los adapta y escribe sus stories.
-- disenador-ui: arma páginas y secciones usando solo componentes de la librería.
+- disenador-ui: arma pantallas y flujos en el design lab (lab/) usando solo componentes de la librería.
+- explorador-diseno: propuestas en HTML con 2 o 3 opciones para que yo elija (tareas/).
+- redactor-textos: revisa textos de interfaz (nunca textos del marco).
 - qa-diseno: pruebas de interacción y estados completos en Storybook.
 - auditor-a11y: pruebas de accesibilidad (Storybook, scripts/a11y.sh, reflow) y checklist manual.
 Desarrollo:
-- dev-front: integra en rutas, tema, build y despliegue a GitHub Pages.
+- dev-front: integra en rutas, tema, build y despliegue a GitHub Pages; replica en limpio en src/pages lo aprobado en el lab, con sus stories (story-estados).
 - dev-back: base de datos, cuentas y permisos por rol en Supabase (carpeta supabase/).
 - revisor: revisa todo antes de que me llegue (fidelidad con la tesis, licencia, accesibilidad, calidad). No edita.
 Puente:
@@ -48,7 +50,8 @@ Puente:
    corrección; si sigue mal, me preguntas.
 4. Trabajo en ramas, nunca directo en main. Un PR chico por componente,
    página o sincronización.
-5. Al final dame: qué se hizo, archivos tocados, qué apruebo yo.
+5. Flujo de una pantalla: artefacto → lab → dev la replica en limpio en el sitio y la prueba → beta → producción.
+6. Al final dame: qué se hizo, archivos tocados, qué apruebo yo.
 
 ## Back (preparado, funciones en espera)
 - Back como servicio: Supabase (cuentas, base de datos, permisos por rol).
@@ -60,7 +63,7 @@ Puente:
   Los permisos por rol se hacen con políticas RLS, nunca solo en el front.
 
 ## Puertas (decido yo)
-1. Cierre de diseño: componentes y páginas aprobados en Storybook.
+1. Cierre de diseño: componentes aprobados en Storybook y pantallas aprobadas en el design lab.
 2. Cierre de desarrollo: apruebo el merge del PR.
 3. Cambios de base de datos: yo aplico las migraciones (`supabase db push`).
 4. Publicación: yo corro el workflow "Publicar en GitHub Pages".
@@ -82,6 +85,8 @@ Puente:
 
 ## Carpetas
 - src/components/ui/     librería (Untitled UI adaptado) con sus stories
+- tareas/               una carpeta por tarea de diseño (estado.md, briefs, propuestas HTML)
+- lab/                  design lab: pantallas en alta para explorar e iterar (npm run lab, puerto 3002); no es el sitio
 - src/components/        componentes del sitio
 - src/pages/             páginas
 - src/data/              contenido tomado de la tesis (solo sincronizador)

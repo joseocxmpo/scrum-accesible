@@ -78,3 +78,20 @@ Los aplica la autora a mano, o quita un momento esa regla y se los pide al jefe.
 - [ ] `.claude/settings.json`: `Edit(/informes/crudo/**)` también impide CREAR carpetas nuevas
       de evidencia (el auditor no pudo guardar la Fase 2). Decidir si se cambia para que
       proteja solo lo existente o si la autora copia cada corrida a mano.
+
+## Exploración: canal del equipo (rama exploracion/canal-del-equipo)
+Prototipo ahora en el design lab (lab/pantallas/canal/; rutas /canal y /canal-entrar con ?rol= y ?escenario=; ya no está en Storybook) para iterar la dirección creativa de la parte con cuenta.
+Antes de integrarlo al sitio:
+- [ ] Foco tras cerrar menú/modal con la API de React Aria (hoy: sondeo de [role=dialog], solo para exploración)
+- [ ] Pruebas de teclado y foco que eran stories: lab/pantallas/canal/PRUEBAS.md (checklist manual para la réplica de dev)
+- [ ] Un solo h1 por página (en el lab hay dos: el de la pantalla del lab y el del canal)
+- [ ] Auditor: teclado y lector de pantalla a 320 px y zoom 400 %, con evidencia
+- [ ] Librería (curador): banner informativo no asertivo, Select, ítem de navegación que no sea enlace, menú lateral desde la izquierda
+- [ ] Validar en la tesis la agrupación de pasos por momento (ver pendientes_para_tesis.md, 2026-12-06)
+- [ ] Cuentas reales: siguen en espera (Fase 8)
+
+## Design lab (carpeta lab/)
+Deuda de la librería: la barra superior con pestañas de Untitled (header-navigation, stories ConPestanas / EncabezadoConPestanas en a11y 'todo') usa role="tab" sin paneles; no usarla en el sitio hasta rehacerla con enlaces.
+Pendiente de la librería: Select con `supportingText` en las opciones da `label-content-name-mismatch` en axe (src/components/ui/untitled/select-item.tsx); no usarlo hasta resolverlo.
+
+App aparte (`npm run lab`, puerto 3002; `npm run build-lab` genera dist-lab/) para ver pantallas y flujos en alta fidelidad. Storybook queda solo para la librería. Su código puede ser de prueba: lo aprobado en el lab no se copia al sitio, dev lo replica en limpio en src/pages. Cómo agregar una pantalla: comentario al inicio de lab/rutas.ts.
